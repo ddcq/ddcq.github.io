@@ -1,6 +1,6 @@
 'use client'
 
-import ProjectCard from '../components/ProjectCard'
+import ProjectCaseStudy from '../components/ProjectCaseStudy'
 import Section from '../components/Section'
 import { projects } from '../../data/projects'
 
@@ -12,9 +12,9 @@ export default function Portfolio() {
       title="Études de cas"
       subtitle="Solutions réelles, résultats concrets"
     >
-      <div className="space-y-16">
+      <div className="space-y-24">
         {projects.map((project, index) => (
-          <ProjectCard key={project.slug} project={project} index={index} />
+          <ProjectCaseStudy key={project.slug} project={project} index={index} />
         ))}
       </div>
     </Section>
