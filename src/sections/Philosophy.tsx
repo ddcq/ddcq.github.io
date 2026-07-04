@@ -1,37 +1,81 @@
 'use client'
 
-import { ReactNode } from 'react'
 import cx from '../utils/classnames'
 import Card from '../components/Card'
 import Section from '../components/Section'
-import { useReveal } from '../hooks/useReveal'
 
-interface PhilosophyCardProps {
-  icon: ReactNode
-  title: string
-  phrase: string
-}
-
-function PhilosophyCard({ icon, title, phrase }: PhilosophyCardProps) {
-  const { ref, revealed } = useReveal()
-
-  return (
-    <Card
-      innerRef={ref}
-      className={cx(
-        'p-6 sm:p-8 lg:p-10 flex flex-col gap-5',
-        'reveal reveal-slide-up',
-        revealed && 'reveal-visible'
-      )}
-    >
-      <div className="w-10 h-10 flex items-center justify-center text-primary">
-        {icon}
-      </div>
-      <h3 className="text-heading-3">{title}</h3>
-      <p className="text-body text-text/60 leading-relaxed">{phrase}</p>
-    </Card>
-  )
-}
+const principles = [
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
+        <path d="M9.75 17.25v-.75A2.25 2.25 0 0 1 12 14.25h0a2.25 2.25 0 0 1 2.25 2.25v.75M9.75 17.25h4.5M9.75 17.25a9.726 9.726 0 0 1-2.25-1.5M14.25 17.25a9.726 9.726 0 0 0 2.25-1.5" />
+        <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+        <path d="M12 2.25v1.5M2.25 12h1.5M20.25 12h1.5M12 20.25v1.5" />
+        <circle cx="12" cy="9.75" r="1.5" fill="currentColor" stroke="none" />
+      </svg>
+    ),
+    title: 'Comprendre avant de coder',
+    text: 'Je commence par comprendre le besoin, les usages et les contraintes avant de chercher une solution technique.',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
+        <path d="M3.75 21V8.25l8.25-5.25 8.25 5.25V21" />
+        <path d="M3.75 13.5 12 18.75l8.25-5.25" />
+        <path d="M12 18.75V21" />
+        <path d="M8.25 12 12 10.5 15.75 12" />
+        <path d="M8.25 15 12 13.5 15.75 15" />
+      </svg>
+    ),
+    title: 'Concevoir pour durer',
+    text: 'Je privilégie des architectures simples, modulaires et maintenables afin de faciliter les évolutions futures.',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
+        <path d="M3.75 13.5l6-6 3.75 3.75 6-6" />
+        <path d="M21 9.75v-6h-6" />
+        <path d="M16.5 16.5A7.5 7.5 0 1 1 21 12" strokeLinecap="round" />
+      </svg>
+    ),
+    title: 'La performance compte',
+    text: 'Une interface fluide et réactive fait partie intégrante de l\'expérience utilisateur.',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
+        <path d="M9.75 3.75v3m0 0-2.25-2.25m2.25 2.25 2.25-2.25" />
+        <path d="M14.25 20.25v-3m0 0 2.25 2.25m-2.25-2.25-2.25 2.25" />
+        <path d="M3.75 14.25h3m0 0-2.25-2.25m2.25 2.25-2.25 2.25" />
+        <path d="M20.25 9.75h-3m0 0 2.25-2.25m-2.25 2.25 2.25 2.25" />
+        <circle cx="12" cy="12" r="2.25" />
+      </svg>
+    ),
+    title: 'Expérimenter en continu',
+    text: 'Je consacre du temps à explorer de nouvelles technologies afin d\'enrichir mes pratiques professionnelles.',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
+        <path d="M21 12a9 9 0 1 1-9-9" strokeLinecap="round" />
+        <path d="M12 12 21 3" />
+        <path d="m15.75 3 5.25-.001v5.251" />
+      </svg>
+    ),
+    title: 'Penser produit',
+    text: 'Je cherche toujours à créer des logiciels utiles, agréables à utiliser et adaptés aux besoins réels.',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
+        <path d="M12 4.5v15m0 0-3.75-3.75M12 19.5l3.75-3.75" />
+        <path d="M4.5 12h15m0 0-3.75-3.75M19.5 12l-3.75 3.75" />
+      </svg>
+    ),
+    title: 'Partager et transmettre',
+    text: 'J\'accorde une grande importance au code lisible, à la documentation et au partage de connaissances.',
+  },
+]
 
 export default function Philosophy() {
   return (
@@ -39,67 +83,23 @@ export default function Philosophy() {
       id="philosophy"
       label="ENGINEERING PHILOSOPHY"
       title="Comment je construis"
-      subtitle="Principes qui guident mon travail au quotidien."
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        <PhilosophyCard
-          icon={
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-              <path d="M3 7.5 12 3l9 4.5-9 4.5L3 7.5Z" />
-              <path d="M3 12.5 12 17l9-4.5" />
-              <path d="M3 17.5 12 22l9-4.5" />
-            </svg>
-          }
-          title="Construire simple"
-          phrase="Je privilégie des architectures simples, lisibles et évolutives. La meilleure solution est souvent celle qui reste compréhensible plusieurs années après sa mise en production."
-        />
-        <PhilosophyCard
-          icon={
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-              <path d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-            </svg>
-          }
-          title="L'expérience avant la technologie"
-          phrase="Une technologie n'est qu'un moyen. Je conçois d'abord des expériences fluides, rapides et intuitives, puis je choisis les outils les plus adaptés pour les réaliser."
-        />
-        <PhilosophyCard
-          icon={
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-              <path d="M12 3v2.25M12 21v-2.25M3 12h2.25M18.75 12H21M5.636 5.636l1.591 1.591M16.773 16.773l1.591 1.591M5.636 18.364l1.591-1.591M16.773 7.227l1.591-1.591" />
-              <circle cx="12" cy="12" r="3" />
-            </svg>
-          }
-          title="La performance est une fonctionnalité"
-          phrase="Une interface doit être agréable à utiliser, quelle que soit la machine. J'accorde autant d'importance à la fluidité, au temps de chargement et à la réactivité qu'aux fonctionnalités."
-        />
-        <PhilosophyCard
-          icon={
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-              <path d="M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42" />
-            </svg>
-          }
-          title="Expérimenter pour progresser"
-          phrase="Je consacre une partie de mon temps à explorer de nouvelles idées : intelligence artificielle, vision par ordinateur, jeux, interfaces interactives ou génération de contenu. Ces expérimentations nourrissent ensuite mes projets professionnels."
-        />
-        <PhilosophyCard
-          icon={
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-              <path d="M21 21H6.75a2.25 2.25 0 0 1-2.25-2.25V3m15 6-6-6m-6 6 6-6" />
-              <path d="M3 21h18" />
-            </svg>
-          }
-          title="Penser produit"
-          phrase="Au-delà du code, je cherche à comprendre les usages, les contraintes métier et les besoins des utilisateurs afin de construire des solutions réellement utiles."
-        />
-        <PhilosophyCard
-          icon={
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-              <path d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
-            </svg>
-          }
-          title="Ne jamais cesser d'apprendre"
-          phrase="Les technologies évoluent rapidement. J'aime sortir de ma zone de confort, apprendre de nouveaux outils et remettre en question mes habitudes lorsque cela permet de concevoir de meilleurs logiciels."
-        />
+        {principles.map((p, i) => (
+          <div
+            key={p.title}
+            className="reveal reveal-slide-up"
+            style={{ transitionDelay: `${i * 80}ms` }}
+          >
+            <Card className="p-6 sm:p-8 lg:p-10 flex flex-col gap-5 h-full">
+              <div className="w-10 h-10 flex items-center justify-center text-primary">
+                {p.icon}
+              </div>
+              <h3 className="text-heading-3">{p.title}</h3>
+              <p className="text-body text-text/60 leading-relaxed">{p.text}</p>
+            </Card>
+          </div>
+        ))}
       </div>
     </Section>
   )
