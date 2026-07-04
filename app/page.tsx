@@ -5,6 +5,7 @@ import Presentation from '../src/sections/Presentation'
 // Lazy load sections below the fold
 const Philosophy = dynamic(() => import('../src/sections/Philosophy'))
 const Skills = dynamic(() => import('../src/sections/Skills'))
+const Lab = dynamic(() => import('../src/sections/Lab'))
 const Society = dynamic(() => import('../src/sections/Society'))
 const Education = dynamic(() => import('../src/sections/Education'))
 const Portfolio = dynamic(() => import('../src/sections/Portfolio'))
@@ -18,6 +19,7 @@ export default function Home() {
       <Presentation />
       <Philosophy />
       <Skills />
+      <Lab />
       <Society />
       <Education />
       <Portfolio />
