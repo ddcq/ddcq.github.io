@@ -89,19 +89,17 @@ export default function LabCard({ lab, index, revealed }: LabCardProps) {
         </div>
 
         {/* Link */}
-        {lab.link && (
-          <div className="pt-1">
-            <a
-              href={lab.link}
-              className="ds-link text-body-sm inline-flex items-center gap-1.5"
-            >
-              Learn more
-              <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-              </svg>
-            </a>
-          </div>
-        )}
+        <div className="pt-1">
+          <a
+            href={lab.link || '#'}
+            className="ds-link text-body-sm inline-flex items-center gap-1.5"
+          >
+            Learn more
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
+            </svg>
+          </a>
+        </div>
       </Card>
     </div>
   )

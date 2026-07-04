@@ -12,8 +12,8 @@ export default function Lab() {
     <Section
       id="lab"
       label="ENGINEERING LAB"
-      title="Currently building the next ideas."
-      subtitle="Expérimentations, recherches et prototypes en cours. Bienvenue dans mon laboratoire logiciel."
+      title="Exploring ideas beyond client projects"
+      subtitle="Cette section rassemble les expérimentations personnelles qui me permettent d'explorer de nouvelles technologies, de nouveaux usages et de nouvelles approches."
     >
       <div
         ref={ref}

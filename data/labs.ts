@@ -20,6 +20,7 @@ export const labs: Lab[] = [
     status: 'active',
     technologies: ['Python', 'OpenCV', 'MediaPipe', 'TensorFlow', 'BLE', 'WebSocket'],
     icon: 'head-tracking',
+    link: '#',
   },
   {
     id: 'local-ai-workspace',
@@ -39,6 +40,7 @@ export const labs: Lab[] = [
     status: 'research',
     technologies: ['Python', 'PyTorch', 'YOLO', 'OpenCV', 'Three.js', 'WebGPU'],
     icon: 'computer-vision',
+    link: '#',
   },
   {
     id: 'generative-music',
@@ -48,6 +50,7 @@ export const labs: Lab[] = [
     status: 'prototype',
     technologies: ['Python', 'Magenta', 'SuperCollider', 'WebAudio API', 'React', 'WASM'],
     icon: 'generative-music',
+    link: '#',
   },
   {
     id: 'interactive-ui-experiments',
@@ -57,6 +60,7 @@ export const labs: Lab[] = [
     status: 'prototype',
     technologies: ['React', 'Framer Motion', 'CSS Houdini', 'Canvas', 'GSAP', 'WebGL'],
     icon: 'interactive-ui',
+    link: '#',
   },
   {
     id: 'creative-coding',
@@ -66,5 +70,6 @@ export const labs: Lab[] = [
     status: 'released',
     technologies: ['TypeScript', 'Canvas API', 'WebGL', 'GLSL', 'p5.js', 'Three.js'],
     icon: 'creative-coding',
+    link: '#',
   },
 ]

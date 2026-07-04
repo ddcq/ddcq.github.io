@@ -19,10 +19,10 @@ export default function Home() {
       <Presentation />
       <Philosophy />
       <Skills />
-      <Lab />
       <Society />
       <Education />
       <Portfolio />
+      <Lab />
       <About />
       <Footer />
     </>
