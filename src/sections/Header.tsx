@@ -6,6 +6,7 @@ import ClockSvg from './Clock'
 
 const NAV_LINKS = [
   { href: '#presentation', label: 'Home' },
+  { href: '#philosophy', label: 'Philosophie' },
   { href: '#skills', label: 'Compétences' },
   { href: '#society', label: 'Carrière' },
   { href: '#education', label: 'Formation' },
