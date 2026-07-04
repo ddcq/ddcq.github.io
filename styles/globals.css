@@ -68,6 +68,30 @@
   }
 }
 
+/* ── Hero background ────────────────────────────────────── */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, oklch(var(--bc) / 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(var(--bc) / 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 60% 50% at center, black 30%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at center, black 30%, transparent 70%);
+}
+
+.hero-glow {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, oklch(var(--p) / 0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+@media (min-width: 1024px) {
+  .hero-glow {
+    width: 800px;
+    height: 800px;
+  }
+}
+
 /* ── Heart animation (preserved) ─────────────────────────── */
 .heart {
   animation-name: radiate;
