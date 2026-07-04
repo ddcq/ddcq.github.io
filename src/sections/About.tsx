@@ -1,8 +1,9 @@
 import Card from '../components/Card'
+import Section from '../components/Section'
 
 export default function About() {
   return (
-    <section className="ds-section" id="about">
+    <Section id="about" label="À PROPOS" title="Ma vision du développement">
       <Card className="w-full sm:flex" data-aos="fade-right">
         <figure className="min-w-80 overflow-hidden shrink-0">
           <img src="img/ia/c.webp" alt="Illustration développement" className="h-full w-full object-cover" />
@@ -75,6 +76,6 @@ export default function About() {
           </p>
         </div>
       </Card>
-    </section>
+    </Section>
   )
 }

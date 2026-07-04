@@ -1,13 +1,11 @@
 'use client'
 import Card from '../components/Card'
-import Title from '../components/Title'
+import Section from '../components/Section'
 
 export default function Skills() {
   return (
-    <section id="skills">
-      <div className="flex flex-col">
-        <Title>Compétences</Title>
-        <div className="flex flex-wrap justify-center gap-4">
+    <Section id="skills" label="COMPÉTENCES" title="Ce que je maîtrise" subtitle="24 ans d'expertise technique">
+      <div className="flex flex-wrap justify-center gap-4">
           <Card className="w-80 p-0">
             <div className="flex flex-col h-full">
               <div className="flex-1 flex flex-col items-center justify-center p-6 gap-3">
@@ -190,7 +188,6 @@ export default function Skills() {
             </div>
           </Card>
         </div>
-      </div>
-    </section>
+    </Section>
   )
 }
