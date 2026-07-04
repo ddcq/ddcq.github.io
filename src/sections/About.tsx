@@ -53,24 +53,36 @@ const aboutCards = [
     alt: 'Illustration vision',
     title: 'Ma vision du développement',
     content: (
-      <>
-        <h3 className="font-bold text-lg mb-2">📊 Pragmatisme technologique</h3>
-        <p className="text-body-sm text-text/70 mb-4">
-          Les technologies (Docker, microservices, NoSQL, Big Data) sont des <strong>outils au service de l'utilisateur</strong>. L'adoption d'une nouvelle technologie doit être motivée par un besoin réel, pas par l'effet de mode.
-        </p>
-        <h3 className="font-bold text-lg mb-2">⚡ Automatisation & DevOps</h3>
-        <p className="text-body-sm text-text/70 mb-4">
-          Minimiser le temps sur les tâches répétitives pour se concentrer sur le code stratégique. Les IDE modernes, DevOps et CI/CD sont essentiels pour gagner en efficacité.
-        </p>
-        <h3 className="font-bold text-lg mb-2">🎯 Agilité & amélioration continue</h3>
-        <p className="text-body-sm text-text/70 mb-4">
-          <strong>Scrum Master certifié</strong> : fervent défenseur des méthodes agiles. Flexibilité, collaboration et réactivité transforment radicalement la gestion de projets.
-        </p>
-        <h3 className="font-bold text-lg mb-2">📚 Veille technologique</h3>
-        <p className="text-body-sm text-text/70">
-          L'évolution rapide de notre industrie exige une veille constante. Rester compétitif signifie anticiper les tendances et intégrer les meilleures pratiques.
-        </p>
-      </>
+        <>
+          <h3 className="text-heading-3 mb-2 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary/60 shrink-0" />
+            Pragmatisme technologique
+          </h3>
+          <p className="text-body-sm text-text/70 mb-4">
+            Les technologies (Docker, microservices, NoSQL, Big Data) sont des <strong>outils au service de l'utilisateur</strong>. L'adoption d'une nouvelle technologie doit être motivée par un besoin réel, pas par l'effet de mode.
+          </p>
+          <h3 className="text-heading-3 mb-2 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary/60 shrink-0" />
+            Automatisation & DevOps
+          </h3>
+          <p className="text-body-sm text-text/70 mb-4">
+            Minimiser le temps sur les tâches répétitives pour se concentrer sur le code stratégique. Les IDE modernes, DevOps et CI/CD sont essentiels pour gagner en efficacité.
+          </p>
+          <h3 className="text-heading-3 mb-2 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary/60 shrink-0" />
+            Agilité & amélioration continue
+          </h3>
+          <p className="text-body-sm text-text/70 mb-4">
+            <strong>Scrum Master certifié</strong> : fervent défenseur des méthodes agiles. Flexibilité, collaboration et réactivité transforment radicalement la gestion de projets.
+          </p>
+          <h3 className="text-heading-3 mb-2 flex items-center gap-2">
+            <span className="w-1.5 h-1.5 rounded-full bg-primary/60 shrink-0" />
+            Veille technologique
+          </h3>
+          <p className="text-body-sm text-text/70">
+            L'évolution rapide de notre industrie exige une veille constante. Rester compétitif signifie anticiper les tendances et intégrer les meilleures pratiques.
+          </p>
+        </>
     ),
   },
 ]
@@ -97,10 +109,10 @@ function AboutCard({ img, alt, title, content, index }: typeof aboutCards[number
         revealed && 'reveal-visible'
       )}
     >
-      <figure className="min-w-80 overflow-hidden shrink-0">
-        <img src={img} alt={alt} className="h-full w-full object-cover" />
+      <figure className="w-full sm:min-w-60 md:min-w-80 overflow-hidden shrink-0">
+        <img src={img} alt={alt} className="h-48 sm:h-full w-full object-cover" />
       </figure>
-      <div className="p-6 space-y-4">
+      <div className="p-5 sm:p-6 space-y-4">
         <h2 className="text-heading-2">{title}</h2>
         {content}
       </div>

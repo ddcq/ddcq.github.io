@@ -32,7 +32,7 @@ export default function Presentation() {
       <div className="hero-grid absolute inset-0" />
       <div className="hero-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12">
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className="grid grid-cols-12 gap-8 lg:gap-16 items-center">
 
           {/* ── Left: content ── */}
@@ -42,7 +42,7 @@ export default function Presentation() {
             <div className="space-y-3">
               <h1
                 className={cx(
-                  'text-[clamp(4rem,8vw,6rem)] font-extrabold leading-[.95] tracking-[-.06em]',
+                  'text-display',
                   stagger(0),
                   show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 )}
@@ -51,7 +51,7 @@ export default function Presentation() {
               </h1>
               <p
                 className={cx(
-                  'text-[1.4rem] leading-[1.7] max-w-[700px] text-text/70',
+                  'text-heading-3 text-text/70 max-w-[700px]',
                   stagger(100),
                   show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 )}
@@ -72,7 +72,7 @@ export default function Presentation() {
             {/* CTAs */}
             <div
               className={cx(
-                'flex flex-wrap gap-4',
+                'flex flex-wrap gap-3 sm:gap-4',
                 stagger(200),
                 show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               )}
@@ -94,14 +94,14 @@ export default function Presentation() {
             {/* Metrics */}
             <div
               className={cx(
-                'grid grid-cols-2 sm:grid-cols-4 gap-6 pt-2',
+                'grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6 pt-2',
                 stagger(300),
                 show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               )}
             >
               {metrics.map((m) => (
                 <div key={m.label}>
-                  <div className="text-heading-1 font-bold text-[#F59E0B] tracking-tight">
+                  <div className="text-heading-1 font-bold text-accent">
                     {m.value}
                   </div>
                   <div className="text-caption text-text/40 mt-0.5 font-medium uppercase tracking-wider">
@@ -120,7 +120,7 @@ export default function Presentation() {
               show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
             )}
           >
-            <div className="relative w-64 h-64 lg:w-80 lg:h-80">
+            <div className="relative w-48 h-48 sm:w-56 sm:h-56 lg:w-80 lg:h-80">
               <div className="hero-portrait-glow" />
               <div className="hero-portrait-halo" />
               <div className="hero-portrait-grain" />

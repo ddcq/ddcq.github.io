@@ -29,7 +29,7 @@ export default function ProjectCaseStudy({ project, index }: ProjectCaseStudyPro
           )}
         >
           {/* Image */}
-          <div className="w-full lg:w-[55%] min-h-[320px] lg:min-h-[600px] overflow-hidden">
+          <div className="w-full lg:w-[55%] min-h-[200px] sm:min-h-[320px] lg:min-h-[600px] overflow-hidden">
             <img
               src={project.img}
               alt={`${project.project} — ${project.society}`}
@@ -38,13 +38,13 @@ export default function ProjectCaseStudy({ project, index }: ProjectCaseStudyPro
           </div>
 
           {/* Content */}
-          <div className="w-full lg:w-[45%] p-10 lg:p-14 flex flex-col gap-8">
+          <div className="w-full lg:w-[45%] p-6 sm:p-8 lg:p-14 flex flex-col gap-6 lg:gap-8">
             {/* Title block */}
             <div>
-              <span className="text-caption font-semibold uppercase tracking-[0.15em] text-muted">
+              <span className="ds-label">
                 {project.society}
               </span>
-              <h3 className="text-heading-1 mt-2">{project.project}</h3>
+              <h3 className="text-heading-2 mt-2">{project.project}</h3>
               <p className="text-body text-text/50 mt-3 leading-relaxed">
                 {project.description}
               </p>
@@ -55,15 +55,12 @@ export default function ProjectCaseStudy({ project, index }: ProjectCaseStudyPro
 
             {/* Technologies */}
             <div>
-              <span className="text-caption font-semibold uppercase tracking-[0.15em] text-muted">
+              <span className="ds-label">
                 Technologies
               </span>
               <div className="flex flex-wrap gap-2 mt-3">
                 {project.techs.map((tech) => (
-                  <span
-                    key={tech}
-                    className="inline-flex items-center px-3 py-1 rounded-full text-caption font-medium bg-white/5 text-text/60"
-                  >
+                  <span key={tech} className="ds-badge text-caption">
                     {tech}
                   </span>
                 ))}
@@ -100,7 +97,7 @@ export default function ProjectCaseStudy({ project, index }: ProjectCaseStudyPro
 function CaseSection({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <span className="text-caption font-semibold uppercase tracking-[0.15em] text-muted">
+      <span className="ds-label">
         {label}
       </span>
       <div className="text-body-sm text-text/70 mt-2 leading-relaxed">

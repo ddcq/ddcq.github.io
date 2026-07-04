@@ -13,31 +13,28 @@ export function Image({ url }: { url: string }) {
           scale: [0.9, 1.6],
         },
       ]}
-      className="min-h-screen"
-    >
-      <img src={url} className="w-full h-full" />
-    </ParallaxBanner>
+      className="min-h-[60vh] lg:min-h-screen"
+    />
   )
 }
 
 export function Text({ children, title, className }: PropsWithChildren<{ title?: string; className?: string }>) {
   return (
-    <Parallax
-      translateY={['0%', '-100%']}
-      className={cx('absolute bg-base-200 z-20 w-screen fluid-md flex flex-col gap-vw-4-min@sm-max@lg opacity-90 p-vw-16-min@sm-max@xl', className)}
-    >
-      {title && <h2 className="fluid-3xl">{title}</h2>}
-      {children}
-    </Parallax>
+    <section className={cx('relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-16 lg:py-24', className)}>
+      {title && <h2 className="ds-section-title mb-8">{title}</h2>}
+      <div className="text-body text-text/70 leading-relaxed space-y-4 max-w-4xl">
+        {children}
+      </div>
+    </section>
   )
 }
 
 export function Banner({ children, image }: PropsWithChildren<{ image: string }>) {
   return (
-    <ParallaxBanner className="h-screen">
+    <ParallaxBanner className="min-h-[50vh] lg:h-screen">
       <ParallaxBannerLayer image={image} />
-      <div className="absolute inset-0 flex items-center">
-        <h1 className="fluid-8xl text-base font-thin w-screen bg-base-200/50 text-center">{children}</h1>
+      <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-t from-[rgba(9,9,11,0.6)] to-transparent">
+        <h1 className="text-display text-white text-center px-4">{children}</h1>
       </div>
     </ParallaxBanner>
   )

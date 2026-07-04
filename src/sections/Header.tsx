@@ -48,9 +48,10 @@ export default function Header() {
             <div
               tabIndex={0}
               role="button"
-              className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-white/5 transition-colors duration-250"
+              aria-label="Menu de navigation"
+              className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-white/5 transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-white/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" />
               </svg>
             </div>
@@ -70,7 +71,7 @@ export default function Header() {
               ))}
             </ul>
           </div>
-          <span className="hidden sm:block text-sm font-medium text-white/70 tracking-wide ml-0.5">
+          <span className="hidden sm:block text-sm font-semibold text-white/80 tracking-wider ml-1 select-none">
             DD
           </span>
         </div>
@@ -97,7 +98,8 @@ function IconButton({ href, iconSvg }: { href: string; iconSvg: ReactNode }) {
   return (
     <a
       href={href}
-      className="flex items-center justify-center w-10 h-10 rounded-full text-white/50 hover:text-white/90 hover:bg-white/5 transition-all duration-250"
+      aria-label="Horloge"
+      className="flex items-center justify-center w-10 h-10 rounded-full text-white/50 hover:text-white/90 hover:bg-white/5 transition-all duration-250 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
     >
       <Icon className="fill-current" width={18} height={18}>
         {iconSvg}

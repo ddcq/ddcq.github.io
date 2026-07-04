@@ -12,7 +12,7 @@ export default function Portfolio() {
       title="Études de cas"
       subtitle="Solutions réelles, résultats concrets"
     >
-      <div className="space-y-24">
+      <div className="space-y-16 lg:space-y-24">
         {projects.map((project, index) => (
           <ProjectCaseStudy key={project.slug} project={project} index={index} />
         ))}

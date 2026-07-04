@@ -23,8 +23,8 @@ export default function Section({
   const Tag = asFooter ? 'footer' : 'section'
 
   return (
-    <Tag id={id} className={cx('ds-section', className)}>
-      <div className="max-w-7xl mx-auto px-6 lg:px-12">
+    <Tag id={id} className={cx('ds-section', className)} aria-label={id ? `${title}` : undefined}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12">
         <div className="ds-section-header">
           {label && (
             <span className="ds-section-label">{label}</span>

@@ -1,4 +1,5 @@
 import { Children } from 'react'
+import Link from 'next/link'
 
 interface BreadcrumbsProps {
   breadcrumbs: string
@@ -6,26 +7,18 @@ interface BreadcrumbsProps {
 
 export default function Breadcrumbs({ breadcrumbs }: BreadcrumbsProps) {
   return (
-    <div className="navbar sticky top-0 bg-base-100 z-30 justify-between">
-      <div className="breadcrumbs">
-        <ul>
-          <li>
-            <a href="/">🏚️ Home</a>
-          </li>
-          {Children.map(breadcrumbs.split('|'), (label) => (
-            <li>{label}</li>
-          ))}
-        </ul>
+    <nav className="sticky top-0 z-30 flex items-center justify-between px-4 sm:px-6 lg:px-12 h-14 border-b border-white/5 bg-[rgba(9,9,11,0.8)] backdrop-blur-md">
+      <div className="flex items-center gap-2 text-body-sm">
+        <Link href="/" className="text-muted hover:text-text transition-colors duration-250">
+          Home
+        </Link>
+        {Children.map(breadcrumbs.split('|'), (label) => (
+          <>
+            <span className="text-white/10 mx-1" aria-hidden="true">/</span>
+            <span className="text-text/60">{label}</span>
+          </>
+        ))}
       </div>
-      <div>
-        <a className="btn btn-accent btn-circle btn-sm" href="/">
-          <svg height="24px" viewBox="-48 -14 32 32" width="24px">
-            <g>
-              <path d="M-31-6c-5,0-9,2-12,6l-5-5v16h16l-5-5c1-4,6-8,10-8c6,0,11,5,11,11C-16-0-23-6-31-6z" />
-            </g>
-          </svg>
-        </a>
-      </div>
-    </div>
+    </nav>
   )
 }

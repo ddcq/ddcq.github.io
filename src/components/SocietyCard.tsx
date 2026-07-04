@@ -21,14 +21,14 @@ export default function SocietyCard({ img, society, group, period }: SocietyCard
         !inView && 'translate-y-8 opacity-0'
       )}
     >
-      <Card className="w-96 m-4">
-        <figure className="h-36 overflow-hidden">
+      <Card className="w-full sm:w-80 md:w-96 m-2 sm:m-3 md:m-4 flex flex-col">
+        <figure className="h-36 overflow-hidden shrink-0">
           <img src={img} alt={`Logo de ${society}${group ? ` - ${group}` : ''}`} className="h-full w-full object-cover" />
         </figure>
-        <div className="p-6 space-y-2">
+        <div className="p-6 space-y-2 flex-1 flex flex-col justify-center">
           <h2 className="text-heading-3">{society}</h2>
-          <h3 className="text-body-sm italic text-text/60">{group}</h3>
-          <p className="text-body-sm text-text/50">{period}</p>
+          {group && <h3 className="text-body-sm text-text/60">{group}</h3>}
+          <p className="text-body-sm text-text/40">{period}</p>
         </div>
       </Card>
     </div>

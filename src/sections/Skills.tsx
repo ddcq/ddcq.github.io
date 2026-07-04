@@ -61,7 +61,7 @@ function SkillsCard({ title, description, techs }: typeof skillCategories[number
     <Card
       innerRef={ref}
       className={cx(
-        'p-8',
+        'p-6 sm:p-8',
         'reveal reveal-slide-up',
         revealed && 'reveal-visible'
       )}

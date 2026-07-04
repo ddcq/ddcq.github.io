@@ -11,7 +11,6 @@ export function Icon({
   className, children, ...others
 }: IconProps) {
   const child = Children.only(children)
-  console.log(child)
   return (
     cloneElement(child as React.ReactElement, {
       className,

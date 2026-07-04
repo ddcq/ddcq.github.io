@@ -19,7 +19,7 @@ function PhilosophyCard({ icon, title, phrase }: PhilosophyCardProps) {
     <Card
       innerRef={ref}
       className={cx(
-        'p-10 flex flex-col gap-5',
+        'p-6 sm:p-8 lg:p-10 flex flex-col gap-5',
         'reveal reveal-slide-up',
         revealed && 'reveal-visible'
       )}
