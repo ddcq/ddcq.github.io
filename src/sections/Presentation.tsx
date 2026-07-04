@@ -3,6 +3,7 @@
 import cx from '../utils/classnames'
 import { useInView } from 'react-intersection-observer'
 import { useEffect, useState } from 'react'
+import Image from 'next/image'
 
 const stagger = (delay: number) =>
   `transition-all duration-400 ease-out delay-[${delay}ms]`
@@ -123,10 +124,15 @@ export default function Presentation() {
               <div className="hero-portrait-halo" />
               <div className="hero-portrait-grain" />
               <div className="hero-portrait-gradient" />
-              <div className="relative w-full h-full rounded-full bg-[oklch(var(--b2)/1)] flex items-center justify-center overflow-hidden ring-1 ring-[oklch(var(--bc)/0.06)]">
-                <span className="text-[5rem] lg:text-[6rem] font-bold text-[oklch(var(--p)/0.2)] select-none">
-                  DD
-                </span>
+              <div className="relative w-full h-full rounded-full bg-[oklch(var(--b2)/1)] overflow-hidden ring-1 ring-[oklch(var(--bc)/0.06)]">
+                <Image
+                  src="/images/portrait.jpg"
+                  alt="Denis Declercq"
+                  fill
+                  className="object-cover"
+                  sizes="(max-width: 1024px) 256px, 320px"
+                  priority
+                />
               </div>
             </div>
           </div>
