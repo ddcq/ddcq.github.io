@@ -2,192 +2,60 @@
 import Card from '../components/Card'
 import Section from '../components/Section'
 
+const skillCategories = [
+  {
+    title: 'Frontend Engineering',
+    description: 'Applications modernes, interfaces réactives.',
+    techs: ['React', 'Redux', 'Angular', 'TypeScript', 'Next.js', 'JavaScript', 'HTML5 / CSS3', 'Tailwind CSS', 'Material‑UI'],
+  },
+  {
+    title: 'Backend',
+    description: 'API robustes, systèmes distribués.',
+    techs: ['Java', 'Spring', 'Hibernate', 'Node.js', 'Express', 'REST APIs', 'JEE / EJB'],
+  },
+  {
+    title: 'Architecture',
+    description: 'Design patterns, scalabilité, legacy.',
+    techs: ['Microservices', 'Design Patterns', 'Migration Legacy', 'Performance Optimization', 'API Design', 'Software Architecture'],
+  },
+  {
+    title: 'DevOps',
+    description: 'Pipeline, infrastructure, delivery.',
+    techs: ['Docker', 'Kubernetes', 'Jenkins', 'Circle‑CI', 'Git', 'Maven / Gradle', 'npm', 'Linux', 'CI / CD'],
+  },
+  {
+    title: 'Creative Technologies',
+    description: 'Interactions visuelles, expériences web.',
+    techs: ['SVG Animation', 'Canvas', 'WebGL', 'Three.js', 'Creative Coding', 'Data Visualization'],
+  },
+  {
+    title: 'Artificial Intelligence',
+    description: 'Agents intelligents, RAG, LLMs.',
+    techs: ['LLMs & RAG', 'Prompt Engineering', 'AI Agents', 'Vector Databases', 'LangChain', 'AI Integration'],
+  },
+]
+
 export default function Skills() {
   return (
-    <Section id="skills" label="COMPÉTENCES" title="Ce que je maîtrise" subtitle="24 ans d'expertise technique">
-      <div className="flex flex-wrap justify-center gap-4">
-          <Card className="w-80 p-0">
-            <div className="flex flex-col h-full">
-              <div className="flex-1 flex flex-col items-center justify-center p-6 gap-3">
-                <h1 className="text-heading-3 mb-2">Frontend</h1>
-                <div
-                  className="radial-progress"
-                  style={{ '--value': 95 } as React.CSSProperties}
-                  role="progressbar"
-                  aria-label="Compétence Frontend: 95%"
-                  aria-valuenow={95}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                >
-                  95%
-                </div>
-              </div>
-              <div className="border-t border-white/5 p-6 bg-surface/50">
-                <div className="text-body-sm space-y-1.5 text-text/70">
-                  <ul>
-                    <li>• React / Redux</li>
-                    <li>• Angular 2+</li>
-                    <li>• TypeScript / JavaScript</li>
-                    <li>• Next.js</li>
-                    <li>• HTML5 / CSS3</li>
-                    <li>• Tailwind / Material-UI</li>
-                  </ul>
-                </div>
-              </div>
+    <Section
+      id="skills"
+      label="COMPÉTENCES"
+      title="Engineering Capabilities"
+      subtitle="Voici les domaines dans lesquels je travaille."
+    >
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {skillCategories.map((cat) => (
+          <Card key={cat.title} className="p-8" data-aos="fade-up">
+            <h3 className="text-heading-3 mb-2">{cat.title}</h3>
+            <p className="text-body-sm text-text/60 mb-5">{cat.description}</p>
+            <div className="flex flex-wrap gap-2">
+              {cat.techs.map((tech) => (
+                <span key={tech} className="ds-badge">{tech}</span>
+              ))}
             </div>
           </Card>
-
-          <Card className="w-80 p-0">
-            <div className="flex flex-col h-full">
-              <div className="flex-1 flex flex-col items-center justify-center p-6 gap-3">
-                <h1 className="text-heading-3 mb-2">Backend</h1>
-                <div
-                  className="radial-progress"
-                  style={{ '--value': 90 } as React.CSSProperties}
-                  role="progressbar"
-                  aria-label="Compétence Backend: 90%"
-                  aria-valuenow={90}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                >
-                  90%
-                </div>
-              </div>
-              <div className="border-t border-white/5 p-6 bg-surface/50">
-                <div className="text-body-sm space-y-1.5 text-text/70">
-                  <ul>
-                    <li>• Java / Spring / Hibernate</li>
-                    <li>• Node.js / Express</li>
-                    <li>• REST APIs</li>
-                    <li>• Microservices</li>
-                    <li>• JEE / EJB</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </Card>
-
-          <Card className="w-80 p-0">
-            <div className="flex flex-col h-full">
-              <div className="flex-1 flex flex-col items-center justify-center p-6 gap-3">
-                <h1 className="text-heading-3 mb-2">Bases de données</h1>
-                <div
-                  className="radial-progress"
-                  style={{ '--value': 85 } as React.CSSProperties}
-                  role="progressbar"
-                  aria-label="Compétence Bases de données: 85%"
-                  aria-valuenow={85}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                >
-                  85%
-                </div>
-              </div>
-              <div className="border-t border-white/5 p-6 bg-surface/50">
-                <div className="text-body-sm space-y-1.5 text-text/70">
-                  <ul>
-                    <li>• Oracle / PL/SQL</li>
-                    <li>• SQL Server</li>
-                    <li>• PostgreSQL</li>
-                    <li>• MongoDB</li>
-                    <li>• Redis</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </Card>
-
-          <Card className="w-80 p-0">
-            <div className="flex flex-col h-full">
-              <div className="flex-1 flex flex-col items-center justify-center p-6 gap-3">
-                <h1 className="text-heading-3 mb-2">DevOps & Tools</h1>
-                <div
-                  className="radial-progress"
-                  style={{ '--value': 80 } as React.CSSProperties}
-                  role="progressbar"
-                  aria-label="Compétence DevOps: 80%"
-                  aria-valuenow={80}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                >
-                  80%
-                </div>
-              </div>
-              <div className="border-t border-white/5 p-6 bg-surface/50">
-                <div className="text-body-sm space-y-1.5 text-text/70">
-                  <ul>
-                    <li>• Git / GitHub / GitLab</li>
-                    <li>• Docker / Kubernetes</li>
-                    <li>• Jenkins / Circle-CI</li>
-                    <li>• Maven / Gradle / npm</li>
-                    <li>• Linux / Windows Server</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </Card>
-
-          <Card className="w-80 p-0">
-            <div className="flex flex-col h-full">
-              <div className="flex-1 flex flex-col items-center justify-center p-6 gap-3">
-                <h1 className="text-heading-3 mb-2">Méthodologies</h1>
-                <div
-                  className="radial-progress"
-                  style={{ '--value': 95 } as React.CSSProperties}
-                  role="progressbar"
-                  aria-label="Compétence Méthodologies: 95%"
-                  aria-valuenow={95}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                >
-                  95%
-                </div>
-              </div>
-              <div className="border-t border-white/5 p-6 bg-surface/50">
-                <div className="text-body-sm space-y-1.5 text-text/70">
-                  <ul>
-                    <li>• Scrum / Kanban</li>
-                    <li>• Agile / SAFe</li>
-                    <li>• TDD / BDD</li>
-                    <li>• Code Review</li>
-                    <li>• Pair Programming</li>
-                    <li>• CI/CD</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </Card>
-
-          <Card className="w-80 p-0">
-            <div className="flex flex-col h-full">
-              <div className="flex-1 flex flex-col items-center justify-center p-6 gap-3">
-                <h1 className="text-heading-3 mb-2">Expertise</h1>
-                <div
-                  className="radial-progress"
-                  style={{ '--value': 90 } as React.CSSProperties}
-                  role="progressbar"
-                  aria-label="Expertise: 90%"
-                  aria-valuenow={90}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                >
-                  90%
-                </div>
-              </div>
-              <div className="border-t border-white/5 p-6 bg-surface/50">
-                <div className="text-body-sm space-y-1.5 text-text/70">
-                  <ul>
-                    <li>• Architecture logicielle</li>
-                    <li>• Migration legacy</li>
-                    <li>• Leadership technique</li>
-                    <li>• Mentoring équipe</li>
-                    <li>• Performance optimization</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </Card>
-        </div>
+        ))}
+      </div>
     </Section>
   )
 }
