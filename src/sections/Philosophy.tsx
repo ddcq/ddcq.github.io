@@ -1,8 +1,10 @@
 'use client'
 
 import { ReactNode } from 'react'
+import cx from '../utils/classnames'
 import Card from '../components/Card'
 import Section from '../components/Section'
+import { useReveal } from '../hooks/useReveal'
 
 interface PhilosophyCardProps {
   icon: ReactNode
@@ -11,8 +13,17 @@ interface PhilosophyCardProps {
 }
 
 function PhilosophyCard({ icon, title, phrase }: PhilosophyCardProps) {
+  const { ref, revealed } = useReveal()
+
   return (
-    <Card className="p-10 flex flex-col gap-5" data-aos="fade-up">
+    <Card
+      innerRef={ref}
+      className={cx(
+        'p-10 flex flex-col gap-5',
+        'reveal reveal-slide-up',
+        revealed && 'reveal-visible'
+      )}
+    >
       <div className="w-10 h-10 flex items-center justify-center text-primary">
         {icon}
       </div>

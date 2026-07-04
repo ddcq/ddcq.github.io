@@ -1,6 +1,8 @@
 'use client'
+import cx from '../utils/classnames'
 import Card from '../components/Card'
 import Section from '../components/Section'
+import { useReveal } from '../hooks/useReveal'
 
 const skillCategories = [
   {
@@ -45,17 +47,32 @@ export default function Skills() {
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {skillCategories.map((cat) => (
-          <Card key={cat.title} className="p-8" data-aos="fade-up">
-            <h3 className="text-heading-3 mb-2">{cat.title}</h3>
-            <p className="text-body-sm text-text/60 mb-5">{cat.description}</p>
-            <div className="flex flex-wrap gap-2">
-              {cat.techs.map((tech) => (
-                <span key={tech} className="ds-badge">{tech}</span>
-              ))}
-            </div>
-          </Card>
+          <SkillsCard key={cat.title} {...cat} />
         ))}
       </div>
     </Section>
+  )
+}
+
+function SkillsCard({ title, description, techs }: typeof skillCategories[number]) {
+  const { ref, revealed } = useReveal()
+
+  return (
+    <Card
+      innerRef={ref}
+      className={cx(
+        'p-8',
+        'reveal reveal-slide-up',
+        revealed && 'reveal-visible'
+      )}
+    >
+      <h3 className="text-heading-3 mb-2">{title}</h3>
+      <p className="text-body-sm text-text/60 mb-5">{description}</p>
+      <div className="flex flex-wrap gap-2">
+        {techs.map((tech) => (
+          <span key={tech} className="ds-badge">{tech}</span>
+        ))}
+      </div>
+    </Card>
   )
 }

@@ -17,7 +17,7 @@ export default function ProjectCaseStudy({ project, index }: ProjectCaseStudyPro
     <div
       ref={ref}
       className={cx(
-        'w-full transition-all duration-[700ms] ease-out',
+        'w-full transition-all duration-400 ease-out',
         inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
       )}
     >

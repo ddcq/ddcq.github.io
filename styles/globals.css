@@ -2,6 +2,13 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Motion tokens ───────────────────────────────────────── */
+:root {
+  --duration-fast: 180ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+}
+
 /* ── Design tokens ───────────────────────────────────────── */
 :root {
   --background: #09090B;
@@ -44,6 +51,65 @@
   --wac: 0.97 0.003 280;
   --er: 0.56 0.24 25;
   --erc: 0.97 0.003 280;
+}
+
+/* ── Motion system ────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transition:
+    opacity var(--duration-slow) ease-out,
+    transform var(--duration-slow) ease-out,
+    filter var(--duration-slow) ease-out;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.reveal-fade {
+  transform: none;
+}
+
+.reveal-slide-up {
+  transform: translateY(24px);
+}
+
+.reveal-scale {
+  transform: scale(0.97);
+}
+
+.reveal-blur {
+  filter: blur(4px);
+}
+
+/* Hover glow */
+.glow-hover {
+  transition: box-shadow var(--duration-base) ease-out;
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 24px rgba(79, 140, 255, 0.08);
+}
+
+/* prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 html {
@@ -107,7 +173,7 @@ body {
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 999px;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s ease-out;
+  transition: box-shadow var(--duration-slow) ease-out;
 }
 
 .ds-nav:hover {
@@ -120,7 +186,7 @@ body {
   font-size: 0.875rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.55);
-  transition: all 0.3s ease-out;
+  transition: all var(--duration-base) ease-out;
   white-space: nowrap;
 }
 
@@ -214,10 +280,10 @@ body {
       0 1px 4px rgba(0, 0, 0, 0.10),
       0 8px 24px rgba(0, 0, 0, 0.14);
     transition:
-      transform 0.3s ease-out,
-      background 0.3s ease-out,
-      border-color 0.3s ease-out,
-      box-shadow 0.3s ease-out;
+      transform var(--duration-slow) ease-out,
+      background var(--duration-slow) ease-out,
+      border-color var(--duration-slow) ease-out,
+      box-shadow var(--duration-slow) ease-out;
     overflow: hidden;
   }
 
@@ -238,7 +304,7 @@ body {
     gap: 8px;
     font-weight: 600;
     border-radius: 999px;
-    transition: all 0.3s ease-out;
+    transition: all var(--duration-base) ease-out;
     cursor: pointer;
     user-select: none;
     text-decoration: none;
@@ -277,7 +343,7 @@ body {
     background: #18181B;
     border: 1px solid rgba(255, 255, 255, 0.05);
     color: #D4D4D8;
-    transition: all 0.3s ease-out;
+    transition: all var(--duration-base) ease-out;
   }
 
   .ds-btn-icon:hover {
@@ -302,7 +368,7 @@ body {
   /* ── ds-link ─────────────────────────────────────────────── */
   .ds-link {
     color: #4F8CFF;
-    transition: all 0.3s ease-out;
+    transition: all var(--duration-base) ease-out;
     position: relative;
   }
 
@@ -315,7 +381,7 @@ body {
     height: 1px;
     background: rgba(79, 140, 255, 0.4);
     transform: scaleX(0);
-    transition: transform 0.3s ease-out;
+    transition: transform var(--duration-base) ease-out;
     transform-origin: left;
   }
 

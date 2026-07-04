@@ -38,6 +38,7 @@ module.exports = {
       },
 
       transitionDuration: {
+        180: '180ms',
         250: '250ms',
         400: '400ms',
       },
@@ -82,7 +83,7 @@ module.exports = {
       animation: {
         glow: 'glow 3s ease-in-out infinite',
         float: 'float 4s ease-in-out infinite',
-        'fade-in': 'fadeIn 0.5s ease-out',
+        'fade-in': 'fadeIn 400ms ease-out',
       },
 
       spacing: {
