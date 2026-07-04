@@ -1,12 +1,10 @@
 'use client'
 
-import { useTheme } from '@/hooks/useTheme'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { ParallaxBanner, ParallaxBannerLayer } from 'react-scroll-parallax'
 import { Banner, Image, Text } from '@/components/Parallax'
 
 export default function AirFranceDeclic() {
-  useTheme()
   return (
     <>
       <Breadcrumbs breadcrumbs="✈️ Air France|📁 Declic" />

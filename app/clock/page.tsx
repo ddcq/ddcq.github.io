@@ -1,6 +1,6 @@
 'use client'
 
-import { useTheme } from '@/hooks/useTheme'
+
 import { useEffect } from 'react'
 import { useInterval } from 'usehooks-ts'
 const NUMBER_CLASSES = 'flex flex-col duration-700 [&>p]:transition-opacity [&>p]:duration-700 h-full'
@@ -17,7 +17,6 @@ function times(length: number) {
 }
 
 export default function Clock() {
-  useTheme()
   useEffect(() => shiftAllNumbers(true))
   useInterval(shiftAllNumbers, 1000)
   return (

@@ -24,8 +24,8 @@ export default function Skills() {
                   95%
                 </div>
               </div>
-              <div className="border-t border-[oklch(var(--bc)/0.06)] p-6 bg-[oklch(var(--b2)/0.5)]">
-                <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+              <div className="border-t border-white/5 p-6 bg-surface/50">
+                <div className="text-body-sm space-y-1.5 text-text/70">
                   <ul>
                     <li>• React / Redux</li>
                     <li>• Angular 2+</li>
@@ -55,8 +55,8 @@ export default function Skills() {
                   90%
                 </div>
               </div>
-              <div className="border-t border-[oklch(var(--bc)/0.06)] p-6 bg-[oklch(var(--b2)/0.5)]">
-                <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+              <div className="border-t border-white/5 p-6 bg-surface/50">
+                <div className="text-body-sm space-y-1.5 text-text/70">
                   <ul>
                     <li>• Java / Spring / Hibernate</li>
                     <li>• Node.js / Express</li>
@@ -85,8 +85,8 @@ export default function Skills() {
                   85%
                 </div>
               </div>
-              <div className="border-t border-[oklch(var(--bc)/0.06)] p-6 bg-[oklch(var(--b2)/0.5)]">
-                <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+              <div className="border-t border-white/5 p-6 bg-surface/50">
+                <div className="text-body-sm space-y-1.5 text-text/70">
                   <ul>
                     <li>• Oracle / PL/SQL</li>
                     <li>• SQL Server</li>
@@ -115,8 +115,8 @@ export default function Skills() {
                   80%
                 </div>
               </div>
-              <div className="border-t border-[oklch(var(--bc)/0.06)] p-6 bg-[oklch(var(--b2)/0.5)]">
-                <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+              <div className="border-t border-white/5 p-6 bg-surface/50">
+                <div className="text-body-sm space-y-1.5 text-text/70">
                   <ul>
                     <li>• Git / GitHub / GitLab</li>
                     <li>• Docker / Kubernetes</li>
@@ -145,8 +145,8 @@ export default function Skills() {
                   95%
                 </div>
               </div>
-              <div className="border-t border-[oklch(var(--bc)/0.06)] p-6 bg-[oklch(var(--b2)/0.5)]">
-                <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+              <div className="border-t border-white/5 p-6 bg-surface/50">
+                <div className="text-body-sm space-y-1.5 text-text/70">
                   <ul>
                     <li>• Scrum / Kanban</li>
                     <li>• Agile / SAFe</li>
@@ -176,8 +176,8 @@ export default function Skills() {
                   90%
                 </div>
               </div>
-              <div className="border-t border-[oklch(var(--bc)/0.06)] p-6 bg-[oklch(var(--b2)/0.5)]">
-                <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+              <div className="border-t border-white/5 p-6 bg-surface/50">
+                <div className="text-body-sm space-y-1.5 text-text/70">
                   <ul>
                     <li>• Architecture logicielle</li>
                     <li>• Migration legacy</li>

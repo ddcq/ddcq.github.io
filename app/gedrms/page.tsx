@@ -1,11 +1,9 @@
 'use client'
 
-import { useTheme } from '@/hooks/useTheme'
 import { Banner, Text, Image } from '@/components/Parallax'
 import Breadcrumbs from '@/components/Breadcrumbs'
 
 export default function GeneralElectricDRMS() {
-  useTheme()
   return (
     <>
       <Breadcrumbs breadcrumbs="🏦 General Electric|💸 DRMS" />

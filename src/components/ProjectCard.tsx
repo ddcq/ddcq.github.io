@@ -44,7 +44,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
               <h3 className="text-heading-2 font-bold tracking-tight">
                 {project.project}
               </h3>
-              <p className="text-body text-[oklch(var(--bc)/0.5)] mt-1">
+              <p className="text-body text-text/50 mt-1">
                 {project.society} &middot; {project.description}
               </p>
             </div>
@@ -71,14 +71,14 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 
             {/* Technologies */}
             <div>
-              <span className="text-caption font-semibold uppercase tracking-wider text-[oklch(var(--bc)/0.4)]">
+              <span className="text-caption font-semibold uppercase tracking-wider text-text/40">
                 Technologies
               </span>
               <div className="flex flex-wrap gap-2 mt-2">
                 {project.techs.map((tech) => (
                   <span
                     key={tech}
-                    className="inline-flex items-center px-3 py-1 rounded-full text-caption font-medium bg-[oklch(var(--bc)/0.06)] text-[oklch(var(--bc)/0.6)]"
+                    className="inline-flex items-center px-3 py-1 rounded-full text-caption font-medium bg-white/5 text-text/60"
                   >
                     {tech}
                   </span>
@@ -100,7 +100,7 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
                   className={
                     btn.variant === 'primary'
                       ? 'ds-btn-primary px-5 py-2.5 text-body-sm'
-                      : 'ds-btn-ghost px-5 py-2.5 text-body-sm border border-[oklch(var(--bc)/0.1)]'
+                      : 'ds-btn-ghost px-5 py-2.5 text-body-sm border border-white/10'
                   }
                 >
                   {btn.label}
@@ -117,10 +117,10 @@ export default function ProjectCard({ project, index }: ProjectCardProps) {
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <span className="text-caption font-semibold uppercase tracking-wider text-[oklch(var(--bc)/0.4)]">
+      <span className="text-caption font-semibold uppercase tracking-wider text-text/40">
         {label}
       </span>
-      <div className="text-body-sm text-[oklch(var(--bc)/0.7)] mt-1 leading-relaxed">
+      <div className="text-body-sm text-text/70 mt-1 leading-relaxed">
         {children}
       </div>
     </div>

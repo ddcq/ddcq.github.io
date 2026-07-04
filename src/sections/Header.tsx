@@ -3,7 +3,6 @@ import { Icon } from '@/components/Icon'
 import { ReactNode, useEffect, useState } from 'react'
 import cx from '@/utils/classnames'
 import ClockSvg from './Clock'
-import PaintSvg from './Paint'
 
 const NAV_LINKS = [
   { href: '#presentation', label: 'Home' },
@@ -87,13 +86,6 @@ export default function Header() {
         {/* ── Right: actions ── */}
         <div className="flex items-center gap-0.5">
           <IconButton href="/clock" iconSvg={<ClockSvg />} />
-          <IconButton href="/theme-selector" iconSvg={<PaintSvg />} />
-          <a
-            href="/tank-3d"
-            className="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-medium text-white/50 hover:text-white/90 hover:bg-white/5 transition-all duration-250"
-          >
-            Headgames 3D
-          </a>
         </div>
       </nav>
     </header>

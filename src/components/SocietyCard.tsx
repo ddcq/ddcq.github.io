@@ -27,8 +27,8 @@ export default function SocietyCard({ img, society, group, period }: SocietyCard
         </figure>
         <div className="p-6 space-y-2">
           <h2 className="text-heading-3">{society}</h2>
-          <h3 className="text-body-sm italic text-[oklch(var(--bc)/0.6)]">{group}</h3>
-          <p className="text-body-sm text-[oklch(var(--bc)/0.5)]">{period}</p>
+          <h3 className="text-body-sm italic text-text/60">{group}</h3>
+          <p className="text-body-sm text-text/50">{period}</p>
         </div>
       </Card>
     </div>

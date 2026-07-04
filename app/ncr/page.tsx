@@ -1,11 +1,9 @@
 'use client'
 
 import Breadcrumbs from '@/components/Breadcrumbs'
-import { useTheme } from '@/hooks/useTheme'
 import { Banner, Image, Text } from '@/components/Parallax'
 
 export default function NCR() {
-  useTheme()
   return (
     <>
       <Breadcrumbs breadcrumbs="NCR|Cegetel" />

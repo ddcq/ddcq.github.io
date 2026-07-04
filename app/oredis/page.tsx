@@ -1,11 +1,9 @@
 'use client'
 
 import Breadcrumbs from '@/components/Breadcrumbs'
-import { useTheme } from '../../src/hooks/useTheme'
 import { Banner, Image, Text } from '@/components/Parallax'
 
 export default function Oredis() {
-  useTheme()
   return (
     <>
       <Breadcrumbs breadcrumbs="🧦 Oredis|📦 Oresys" />

@@ -17,7 +17,7 @@ export default function EducationCard({ year, name, org }: EducationCardProps) {
       <div className="timeline-end">
         <Card className="p-4">
           <h3 className="text-heading-3">{name}</h3>
-          {org && <p className="text-body-sm italic text-[oklch(var(--bc)/0.6)] mt-1">{org}</p>}
+          {org && <p className="text-body-sm italic text-text/60 mt-1">{org}</p>}
         </Card>
       </div>
       <hr />

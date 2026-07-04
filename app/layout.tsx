@@ -36,9 +36,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="fr">
       <AOSInit />
-      <body className="bg-[oklch(var(--b1)/1)] text-[oklch(var(--bc)/1)]">
+      <body>
         <div className="app-bg" />
         <div className="app-grid" />
+        <div className="app-noise" />
         <div className="relative z-10">
           <Providers>{children}</Providers>
         </div>
