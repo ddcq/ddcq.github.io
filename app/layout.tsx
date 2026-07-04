@@ -37,8 +37,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr">
       <AOSInit />
       <body>
-        <div className="app-bg" />
+        {/* Level 1 */}
         <div className="app-grid" />
+        {/* Level 2 */}
+        <div className="app-halos" />
         <div className="app-noise" />
         <div className="relative z-10">
           <Providers>{children}</Providers>
