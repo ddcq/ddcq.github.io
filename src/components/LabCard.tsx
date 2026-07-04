@@ -36,6 +36,19 @@ const labIcons: Record<string, ReactNode> = {
       <path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15" />
     </svg>
   ),
+  'oracle': (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
+      <path d="M12 2.25c-2.4 0-4.5 1.8-4.5 4.5 0 1.8.9 3.3 2.25 4.2L9 15l3-1.5L15 15l-.75-4.05c1.35-.9 2.25-2.4 2.25-4.2 0-2.7-2.1-4.5-4.5-4.5Z" />
+      <path d="M6.75 16.5a4.5 4.5 0 0 0 4.5 3.75 4.5 4.5 0 0 0 4.5-3.75" />
+      <path d="M12 20.25v1.5" />
+    </svg>
+  ),
+  'ai-voice': (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
+      <path d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+      <path d="M18 9.75a6 6 0 0 1-12 0" strokeLinecap="round" />
+    </svg>
+  ),
   'creative-coding': (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
       <path d="m14.25 9.75 2.25 2.25-2.25 2.25M9.75 14.25 7.5 12l2.25-2.25" />
@@ -63,7 +76,7 @@ export default function LabCard({ lab, index, revealed }: LabCardProps) {
       <Card className="p-6 sm:p-8 flex flex-col gap-5 h-full group">
         {/* Icon */}
         <div className="w-12 h-12 flex items-center justify-center text-primary/80 bg-primary/5 rounded-xl ring-1 ring-primary/10">
-          {labIcons[lab.icon] || labIcons['creative-coding']}
+          {labIcons[lab.icon || 'creative-coding']}
         </div>
 
         {/* Title + Status */}

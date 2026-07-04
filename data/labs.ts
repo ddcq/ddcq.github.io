@@ -1,4 +1,4 @@
-export type LabStatus = 'active' | 'research' | 'prototype' | 'released'
+export type LabStatus = 'prototype' | 'released' | 'research'
 
 export interface Lab {
   id: string
@@ -6,8 +6,7 @@ export interface Lab {
   description: string
   status: LabStatus
   technologies: string[]
-  icon: 'head-tracking' | 'ai-workspace' | 'computer-vision' | 'generative-music' | 'interactive-ui' | 'creative-coding'
-  image?: string
+  icon?: string
   link?: string
 }
 
@@ -16,60 +15,54 @@ export const labs: Lab[] = [
     id: 'head-tracking-ski',
     title: 'Head Tracking Ski Engine',
     description:
-      'Moteur de télémétrie embarqué exploitant le head tracking pour analyser la posture et la trajectoire en ski alpin. Fusion de données inertielles et vision par ordinateur en temps réel.',
-    status: 'active',
-    technologies: ['Python', 'OpenCV', 'MediaPipe', 'TensorFlow', 'BLE', 'WebSocket'],
+      'Moteur de jeu de ski contrôlé par les mouvements de tête utilisant PixiJS, MatterJS et la vision par ordinateur afin de proposer une nouvelle façon d\'interagir avec un jeu.',
+    status: 'prototype',
+    technologies: ['PixiJS', 'MatterJS', 'TensorFlow', 'Computer Vision'],
     icon: 'head-tracking',
-    link: '#',
+  },
+  {
+    id: 'oracle-asgard',
+    title: 'Oracle d\'Asgard',
+    description:
+      'Jeu mobile multiplateforme inspiré de la mythologie nordique proposant des mini-jeux, un système de cartes à collectionner et des histoires déverrouillables.',
+    status: 'released',
+    technologies: ['Flutter', 'Android', 'Firebase'],
+    icon: 'oracle',
+  },
+  {
+    id: 'ai-voice-assistant',
+    title: 'AI Voice Assistant',
+    description:
+      'Assistant vocal embarqué basé sur ESP32-S3 combinant reconnaissance vocale, synthèse vocale et intelligence artificielle locale.',
+    status: 'research',
+    technologies: ['ESP32-S3', 'ESP-IDF', 'Ollama', 'DeepSeek', 'Speech'],
+    icon: 'ai-voice',
   },
   {
     id: 'local-ai-workspace',
     title: 'Local AI Workspace',
     description:
-      'Environnement de développement IA entièrement local. Sandbox pour agents autonomes, RAG sur documentation technique, et orchestration de modèles open-source hors ligne.',
-    status: 'active',
-    technologies: ['Ollama', 'LangChain', 'ChromaDB', 'TypeScript', 'Next.js', 'Docker'],
-    icon: 'ai-workspace',
-    link: '#',
-  },
-  {
-    id: 'computer-vision-playground',
-    title: 'Computer Vision Playground',
-    description:
-      'Laboratoire d’expérimentation autour de la vision par ordinateur : détection d’objets, segmentation, suivi de mouvement et reconstruction 3D à partir de flux vidéo.',
+      'Exploration d\'agents IA privés capables d\'interagir avec des documents locaux grâce aux LLMs et au RAG.',
     status: 'research',
-    technologies: ['Python', 'PyTorch', 'YOLO', 'OpenCV', 'Three.js', 'WebGPU'],
-    icon: 'computer-vision',
-    link: '#',
+    technologies: ['LLM', 'RAG', 'Ollama'],
+    icon: 'ai-workspace',
   },
   {
-    id: 'generative-music',
-    title: 'Generative Music',
+    id: 'ai-music',
+    title: 'AI Music',
     description:
-      'Moteur de composition musicale procédurale utilisant des réseaux de neurones et des algorithmes génératifs. Exploration des espaces latents pour créer des paysages sonores uniques.',
-    status: 'prototype',
-    technologies: ['Python', 'Magenta', 'SuperCollider', 'WebAudio API', 'React', 'WASM'],
+      'Recherche autour du prompt engineering appliqué à la génération musicale et aux workflows créatifs.',
+    status: 'research',
+    technologies: ['Prompt Engineering', 'Suno', 'Audio'],
     icon: 'generative-music',
-    link: '#',
   },
   {
-    id: 'interactive-ui-experiments',
-    title: 'Interactive UI Experiments',
+    id: 'interactive-experiences',
+    title: 'Interactive Experiences',
     description:
-      'Collection de micro-interactions et de composants d’interface exploratoires : gestes, transitions morphing, feedback haptique visuel et navigation spatiale.',
+      'Prototypes d\'interfaces interactives mêlant animation, physique, rendu temps réel et expérience utilisateur.',
     status: 'prototype',
-    technologies: ['React', 'Framer Motion', 'CSS Houdini', 'Canvas', 'GSAP', 'WebGL'],
+    technologies: ['PixiJS', 'Canvas', 'UX', 'Animation'],
     icon: 'interactive-ui',
-    link: '#',
-  },
-  {
-    id: 'creative-coding',
-    title: 'Creative Coding',
-    description:
-      'Galerie d’œuvres génératives explorant les algorithmes de bruit, systèmes de particules, automates cellulaires et visualisations de données en temps réel.',
-    status: 'released',
-    technologies: ['TypeScript', 'Canvas API', 'WebGL', 'GLSL', 'p5.js', 'Three.js'],
-    icon: 'creative-coding',
-    link: '#',
   },
 ]

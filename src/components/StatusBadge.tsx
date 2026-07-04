@@ -6,10 +6,6 @@ interface StatusBadgeProps {
 }
 
 const statusConfig: Record<LabStatus, { label: string; className: string }> = {
-  active: {
-    label: 'Active',
-    className: 'text-primary',
-  },
   research: {
     label: 'Research',
     className: 'text-secondary',
@@ -25,7 +21,6 @@ const statusConfig: Record<LabStatus, { label: string; className: string }> = {
 }
 
 const dotColors: Record<LabStatus, string> = {
-  active: 'bg-primary',
   research: 'bg-secondary',
   prototype: 'bg-accent',
   released: 'bg-white/30',
