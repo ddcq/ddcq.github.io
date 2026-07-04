@@ -9,6 +9,7 @@ const statusConfig: Record<ProjectStatus, { label: string; className: string }> 
   live: { label: 'Live', className: 'text-accent' },
   production: { label: 'Production', className: 'text-primary' },
   completed: { label: 'Completed', className: 'text-muted' },
+  released: { label: 'Released', className: 'text-secondary' },
 }
 
 const statusDot: Record<ProjectStatus, string> = {
@@ -16,6 +17,7 @@ const statusDot: Record<ProjectStatus, string> = {
   live: 'bg-accent',
   production: 'bg-primary',
   completed: 'bg-white/30',
+  released: 'bg-secondary',
 }
 
 interface ProductCardProps {

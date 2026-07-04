@@ -1,4 +1,4 @@
-export type ProjectStatus = 'shipped' | 'live' | 'production' | 'completed'
+export type ProjectStatus = 'shipped' | 'live' | 'production' | 'completed' | 'released'
 
 export interface Button {
   label: string
@@ -201,5 +201,26 @@ export const projects: Project[] = [
     category: 'Retail',
     role: 'Solo Developer',
     status: 'completed',
+  },
+  {
+    slug: 'oracle-asgard',
+    img: 'img/asgard.jpg',
+    society: 'Personnel',
+    project: 'Oracle d\'Asgard',
+    description: 'Un jeu mobile inspiré de la mythologie nordique dans lequel les joueurs progressent au travers de mini-jeux afin de débloquer des cartes à collectionner et des récits issus des légendes scandinaves.',
+    path: '#',
+    context: '',
+    challenge: '',
+    solution: '',
+    architecture: '',
+    techs: ['Flutter', 'Android', 'Firebase'],
+    result: '',
+    buttons: [
+      { label: 'View Project', href: '#', variant: 'primary' },
+      { label: 'Play Store', href: '#', variant: 'ghost' },
+    ],
+    category: 'Cross-platform Mobile Game',
+    role: 'Conception / Développement / Game Design / Architecture / Publication Android',
+    status: 'released',
   },
 ]
