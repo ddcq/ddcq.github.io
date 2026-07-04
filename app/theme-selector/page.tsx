@@ -2,6 +2,7 @@
 import { useTheme } from '@/hooks/useTheme'
 import cx from '@/utils/classnames'
 import daisyThemes from 'daisyui/src/theming/themes'
+import Card from '@/components/Card'
 import { useRouter } from 'next/navigation'
 import { useMemo } from 'react'
 
@@ -15,10 +16,10 @@ export default function ThemeSelector() {
         <h1 key={`title-${mode}`} className="fluid-xl font-black underline">Themes {mode}</h1>,
         <div key={`grid-${mode}`} className="rounded-box grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 fluid-lg">
           {themesByMode?.map(([id]) => (
-            <div
+            <Card
               key={id}
               data-theme={id}
-              className="bg-base-100 text-base-content w-full cursor-pointer shadow-md dark:shadow-white"
+              className="w-full cursor-pointer p-0"
               onClick={() => {
                 saveTheme(id)
                 router.back()
@@ -38,7 +39,7 @@ export default function ThemeSelector() {
                   </div>
                 </div>
               </div>
-            </div>
+            </Card>
           ))}
         </div>,
       ])}

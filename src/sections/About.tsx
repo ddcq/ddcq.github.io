@@ -1,8 +1,10 @@
+import Card from '../components/Card'
+
 export default function About() {
   return (
     <section className="ds-section" id="about">
-      <div data-aos="fade-right" className="w-full ds-surface sm:flex">
-        <figure className="min-w-80 overflow-hidden rounded-l-lg">
+      <Card className="w-full sm:flex" data-aos="fade-right">
+        <figure className="min-w-80 overflow-hidden shrink-0">
           <img src="img/ia/c.webp" alt="Illustration développement" className="h-full w-full object-cover" />
         </figure>
         <div className="p-6 space-y-4">
@@ -17,10 +19,10 @@ export default function About() {
             <li>Migration vers des technologies modernes (React, TypeScript, microservices)</li>
           </ul>
         </div>
-      </div>
+      </Card>
 
-      <div data-aos="fade-left" className="self-end w-full ds-surface sm:flex mt-8">
-        <figure className="min-w-80 overflow-hidden rounded-l-lg">
+      <Card className="w-full sm:flex mt-8 self-end" data-aos="fade-left">
+        <figure className="min-w-80 overflow-hidden shrink-0">
           <img src="img/ia/b.webp" alt="Illustration collaboration" className="h-full w-full object-cover" />
         </figure>
         <div className="p-6 space-y-4">
@@ -32,10 +34,10 @@ export default function About() {
             <li><strong>Vision transversale</strong> : solutions robustes et évolutives pour la pérennité des projets</li>
           </ul>
         </div>
-      </div>
+      </Card>
 
-      <div data-aos="fade-right" className="ds-surface sm:flex mt-8">
-        <figure className="min-w-80 overflow-hidden rounded-l-lg">
+      <Card className="w-full sm:flex mt-8" data-aos="fade-right">
+        <figure className="min-w-80 overflow-hidden shrink-0">
           <img src="img/ia/a.webp" alt="Illustration optimisation" className="h-full w-full object-cover" />
         </figure>
         <div className="p-6 space-y-4">
@@ -47,10 +49,10 @@ export default function About() {
             <li><strong>Fiabilité</strong> : solutions concrètes pour améliorer les processus opérationnels</li>
           </ul>
         </div>
-      </div>
+      </Card>
 
-      <div data-aos="zoom-in-left" className="ds-surface sm:flex mt-8">
-        <figure className="min-w-80 overflow-hidden rounded-l-lg">
+      <Card className="w-full sm:flex mt-8" data-aos="zoom-in-left">
+        <figure className="min-w-80 overflow-hidden shrink-0">
           <img src="img/ia/d.webp" alt="Illustration vision" className="h-full w-full object-cover" />
         </figure>
         <div className="p-6 space-y-4">
@@ -72,7 +74,7 @@ export default function About() {
             L'évolution rapide de notre industrie exige une veille constante. Rester compétitif signifie anticiper les tendances et intégrer les meilleures pratiques.
           </p>
         </div>
-      </div>
+      </Card>
     </section>
   )
 }
