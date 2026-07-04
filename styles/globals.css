@@ -2,6 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer components {
+  /* ── ds-card ─────────────────────────────────────────────── */
+  .ds-card {
+    @apply overflow-hidden rounded-lg border border-[oklch(var(--bc)/0.08)] bg-[oklch(var(--b1)/1)] shadow-elevated transition-all duration-250;
+  }
+
+  .ds-card:hover {
+    @apply shadow-lg -translate-y-0.5 border-[oklch(var(--bc)/0.12)];
+  }
+
+  /* ── ds-surface (backdrop-blur glass) ────────────────────── */
+  .ds-surface {
+    @apply backdrop-blur-md bg-[oklch(var(--b1)/0.6)] border border-[oklch(var(--bc)/0.06)];
+  }
+
+  /* ── ds-btn ──────────────────────────────────────────────── */
+  .ds-btn {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all duration-250 cursor-pointer select-none;
+  }
+
+  .ds-btn-primary {
+    @apply ds-btn text-[oklch(var(--pc)/1)] bg-[oklch(var(--p)/1)] hover:bg-[oklch(var(--p)/0.9)] active:scale-[0.97];
+  }
+
+  .ds-btn-ghost {
+    @apply ds-btn text-[oklch(var(--bc)/0.8)] hover:text-[oklch(var(--bc)/1)] hover:bg-[oklch(var(--bc)/0.06)] active:scale-[0.97];
+  }
+
+  .ds-btn-icon {
+    @apply ds-btn p-2.5 rounded-full aspect-square;
+  }
+
+  /* ── ds-link ─────────────────────────────────────────────── */
+  .ds-link {
+    @apply text-[oklch(var(--p)/1)] transition-all duration-250 relative;
+  }
+
+  .ds-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-full h-px bg-[oklch(var(--p)/0.4)] scale-x-0 transition-transform duration-250 origin-left;
+  }
+
+  .ds-link:hover::after {
+    @apply scale-x-100;
+  }
+
+  /* ── ds-badge ────────────────────────────────────────────── */
+  .ds-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-medium bg-[oklch(var(--bc)/0.06)] text-[oklch(var(--bc)/0.7)];
+  }
+
+  /* ── ds-section-title ────────────────────────────────────── */
+  .ds-section-title {
+    @apply text-heading-2 text-center text-[oklch(var(--bc)/0.9)] tracking-tight;
+  }
+
+  .ds-section-subtitle {
+    @apply text-body-sm text-center text-[oklch(var(--bc)/0.5)] mt-1;
+  }
+
+  /* ── Section spacing ─────────────────────────────────────── */
+  .ds-section {
+    @apply py-18 px-4 max-w-7xl mx-auto;
+  }
+}
+
+/* ── Heart animation (preserved) ─────────────────────────── */
 .heart {
   animation-name: radiate;
   animation-duration: 25s;
@@ -10,7 +77,6 @@
   animation-direction: normal;
   animation-fill-mode: backwards;
 }
-
 
 .heart:nth-child(1) {
   animation-delay: -5s;

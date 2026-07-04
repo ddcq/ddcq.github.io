@@ -9,10 +9,10 @@ export default function Skills() {
         <Title>Compétences</Title>
         <div className="flex flex-wrap justify-center gap-4">
           <Card
-            className="w-80 h-52"
+            className="w-80"
             front={
-              <div className="bg-base-100 text-base-content flex flex-col items-center justify-center">
-                <h1 className="text-xl font-bold mb-2">Frontend</h1>
+              <div className="flex flex-col items-center justify-center">
+                <h1 className="text-heading-3 mb-2">Frontend</h1>
                 <div
                   className="radial-progress"
                   style={{ '--value': 95 } as React.CSSProperties}
@@ -27,8 +27,8 @@ export default function Skills() {
               </div>
             }
             back={
-              <div className="bg-info-content text-info p-4">
-                <ul className="text-sm space-y-1">
+              <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+                <ul>
                   <li>• React / Redux</li>
                   <li>• Angular 2+</li>
                   <li>• TypeScript / JavaScript</li>
@@ -41,10 +41,10 @@ export default function Skills() {
           />
 
           <Card
-            className="w-80 h-52"
+            className="w-80"
             front={
-              <div className="bg-base-100 text-base-content flex flex-col items-center justify-center">
-                <h1 className="text-xl font-bold mb-2">Backend</h1>
+              <div className="flex flex-col items-center justify-center">
+                <h1 className="text-heading-3 mb-2">Backend</h1>
                 <div
                   className="radial-progress"
                   style={{ '--value': 90 } as React.CSSProperties}
@@ -59,8 +59,8 @@ export default function Skills() {
               </div>
             }
             back={
-              <div className="bg-info-content text-info p-4">
-                <ul className="text-sm space-y-1">
+              <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+                <ul>
                   <li>• Java / Spring / Hibernate</li>
                   <li>• Node.js / Express</li>
                   <li>• REST APIs</li>
@@ -72,10 +72,10 @@ export default function Skills() {
           />
 
           <Card
-            className="w-80 h-52"
+            className="w-80"
             front={
-              <div className="bg-base-100 text-base-content flex flex-col items-center justify-center">
-                <h1 className="text-xl font-bold mb-2">Bases de données</h1>
+              <div className="flex flex-col items-center justify-center">
+                <h1 className="text-heading-3 mb-2">Bases de données</h1>
                 <div
                   className="radial-progress"
                   style={{ '--value': 85 } as React.CSSProperties}
@@ -90,8 +90,8 @@ export default function Skills() {
               </div>
             }
             back={
-              <div className="bg-info-content text-info p-4">
-                <ul className="text-sm space-y-1">
+              <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+                <ul>
                   <li>• Oracle / PL/SQL</li>
                   <li>• SQL Server</li>
                   <li>• PostgreSQL</li>
@@ -103,10 +103,10 @@ export default function Skills() {
           />
 
           <Card
-            className="w-80 h-52"
+            className="w-80"
             front={
-              <div className="bg-base-100 text-base-content flex flex-col items-center justify-center">
-                <h1 className="text-xl font-bold mb-2">DevOps & Tools</h1>
+              <div className="flex flex-col items-center justify-center">
+                <h1 className="text-heading-3 mb-2">DevOps & Tools</h1>
                 <div
                   className="radial-progress"
                   style={{ '--value': 80 } as React.CSSProperties}
@@ -121,8 +121,8 @@ export default function Skills() {
               </div>
             }
             back={
-              <div className="bg-info-content text-info p-4">
-                <ul className="text-sm space-y-1">
+              <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+                <ul>
                   <li>• Git / GitHub / GitLab</li>
                   <li>• Docker / Kubernetes</li>
                   <li>• Jenkins / Circle-CI</li>
@@ -134,10 +134,10 @@ export default function Skills() {
           />
 
           <Card
-            className="w-80 h-52"
+            className="w-80"
             front={
-              <div className="bg-base-100 text-base-content flex flex-col items-center justify-center">
-                <h1 className="text-xl font-bold mb-2">Méthodologies</h1>
+              <div className="flex flex-col items-center justify-center">
+                <h1 className="text-heading-3 mb-2">Méthodologies</h1>
                 <div
                   className="radial-progress"
                   style={{ '--value': 95 } as React.CSSProperties}
@@ -152,8 +152,8 @@ export default function Skills() {
               </div>
             }
             back={
-              <div className="bg-info-content text-info p-4">
-                <ul className="text-sm space-y-1">
+              <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+                <ul>
                   <li>• Scrum / Kanban</li>
                   <li>• Agile / SAFe</li>
                   <li>• TDD / BDD</li>
@@ -166,10 +166,10 @@ export default function Skills() {
           />
 
           <Card
-            className="w-80 h-52"
+            className="w-80"
             front={
-              <div className="bg-base-100 text-base-content flex flex-col items-center justify-center">
-                <h1 className="text-xl font-bold mb-2">Expertise</h1>
+              <div className="flex flex-col items-center justify-center">
+                <h1 className="text-heading-3 mb-2">Expertise</h1>
                 <div
                   className="radial-progress"
                   style={{ '--value': 90 } as React.CSSProperties}
@@ -184,8 +184,8 @@ export default function Skills() {
               </div>
             }
             back={
-              <div className="bg-info-content text-info p-4">
-                <ul className="text-sm space-y-1">
+              <div className="text-body-sm space-y-1.5 text-[oklch(var(--bc)/0.7)]">
+                <ul>
                   <li>• Architecture logicielle</li>
                   <li>• Migration legacy</li>
                   <li>• Leadership technique</li>

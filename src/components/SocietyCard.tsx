@@ -16,18 +16,18 @@ export default function SocietyCard({ img, society, group, period }: SocietyCard
     <div
       ref={ref}
       className={cx(
-        'card w-96 bg-base-100 shadow-xl image-full m-4',
-        'transition-all duration-500 delay-300 ease-out',
-        !inView && 'translate-y-full scale-50 skew-x-12 opacity-0'
+        'ds-card w-96 m-4',
+        'transition-all duration-250 ease-out',
+        !inView && 'translate-y-8 opacity-0'
       )}
     >
-      <figure>
-        <img src={img} alt={`Logo de ${society}${group ? ` - ${group}` : ''}`} />
+      <figure className="h-36 overflow-hidden">
+        <img src={img} alt={`Logo de ${society}${group ? ` - ${group}` : ''}`} className="h-full w-full object-cover" />
       </figure>
-      <div className="card-body">
-        <h2 className="card-title text-3xl">{society}</h2>
-        <h3 className="card-title italic">{group}</h3>
-        <p>{period}</p>
+      <div className="p-5 space-y-2">
+        <h2 className="text-heading-3">{society}</h2>
+        <h3 className="text-body-sm italic text-[oklch(var(--bc)/0.6)]">{group}</h3>
+        <p className="text-body-sm text-[oklch(var(--bc)/0.5)]">{period}</p>
       </div>
     </div>
   )
