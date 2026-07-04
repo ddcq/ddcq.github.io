@@ -180,15 +180,20 @@
 
   /* ── Section separator & spacing ─────────────────────────── */
   .ds-section {
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
     padding: 120px 16px;
     max-width: 1280px;
     margin: 0 auto;
   }
+}
 
-  .ds-section:first-of-type {
-    border-top: none;
-  }
+/* ── Section separators ─────────────────────────────────── */
+#skills,
+#society,
+#education,
+#portfolio,
+#about,
+footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 /* ── Floating nav ───────────────────────────────────────── */
@@ -233,6 +238,44 @@
   filter: blur(80px);
   pointer-events: none;
   z-index: -1;
+}
+
+/* ── Hero portrait effects ─────────────────────────────── */
+.hero-portrait-halo {
+  position: absolute;
+  inset: -48px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at center,
+    rgba(79, 140, 255, 0.10) 0%,
+    rgba(79, 140, 255, 0.04) 30%,
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.hero-portrait-grain {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  background-size: 256px 256px;
+  opacity: 0.04;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+.hero-portrait-gradient {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(
+    135deg,
+    rgba(79, 140, 255, 0.12) 0%,
+    transparent 40%,
+    rgba(139, 92, 246, 0.06) 100%
+  );
+  pointer-events: none;
 }
 
 /* ── Hero background ────────────────────────────────────── */
