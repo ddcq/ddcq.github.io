@@ -42,7 +42,7 @@ export default function Presentation() {
             <div className="space-y-3">
               <h1
                 className={cx(
-                  'text-display lg:text-[4.5rem] xl:text-[5rem] font-bold leading-[1.05] tracking-[-0.04em]',
+                  'text-[clamp(4rem,8vw,6rem)] font-extrabold leading-[.95] tracking-[-.06em]',
                   stagger(0),
                   show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 )}
@@ -51,7 +51,7 @@ export default function Presentation() {
               </h1>
               <p
                 className={cx(
-                  'text-heading-2 text-[oklch(var(--bc)/0.65)]',
+                  'text-[1.4rem] leading-[1.7] max-w-[700px] text-[oklch(var(--bc)/0.65)]',
                   stagger(100),
                   show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 )}
@@ -79,13 +79,13 @@ export default function Presentation() {
             >
               <a
                 href="mailto:contact.ddcq@erine.email"
-                className="ds-btn-primary px-6 py-3 text-body"
+                className="ds-btn-primary"
               >
                 Me contacter
               </a>
               <a
                 href="#portfolio"
-                className="ds-btn-ghost px-6 py-3 text-body border border-[oklch(var(--bc)/0.1)]"
+                className="ds-btn-ghost"
               >
                 Voir mes projets
               </a>
@@ -101,7 +101,7 @@ export default function Presentation() {
             >
               {metrics.map((m) => (
                 <div key={m.label}>
-                  <div className="text-heading-1 font-bold text-[oklch(var(--bc)/0.9)] tracking-tight">
+                  <div className="text-heading-1 font-bold text-[#F59E0B] tracking-tight">
                     {m.value}
                   </div>
                   <div className="text-caption text-[oklch(var(--bc)/0.4)] mt-0.5 font-medium uppercase tracking-wider">
@@ -121,6 +121,7 @@ export default function Presentation() {
             )}
           >
             <div className="relative w-64 h-64 lg:w-80 lg:h-80">
+              <div className="hero-portrait-glow" />
               <div className="hero-portrait-halo" />
               <div className="hero-portrait-grain" />
               <div className="hero-portrait-gradient" />

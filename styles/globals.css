@@ -2,87 +2,198 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Design tokens ───────────────────────────────────────── */
+:root {
+  --background: #09090B;
+  --surface: #111113;
+  --surface-2: #18181B;
+  --surface-hover: #202024;
+  --border: #27272A;
+  --border-light: #3F3F46;
+  --text: #FAFAFA;
+  --text-soft: #D4D4D8;
+  --muted: #A1A1AA;
+  --primary: #4F8CFF;
+  --secondary: #8B5CF6;
+  --accent: #F59E0B;
+  --success: #10B981;
+  --danger: #EF4444;
+}
+
+/* ── App background ──────────────────────────────────────── */
+.app-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background:
+    radial-gradient(circle at top right, rgba(79, 140, 255, 0.12), transparent 40%),
+    radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.08), transparent 45%);
+}
+
+.app-grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
 @layer components {
   /* ── ds-card ─────────────────────────────────────────────── */
   .ds-card {
+    background: var(--surface);
+    border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 24px;
-    border: 1px solid oklch(var(--bc) / 0.06);
-    background: oklch(var(--b2) / 1);
-    box-shadow: 0 1px 3px oklch(var(--bc) / 0.04);
+    box-shadow:
+      0 2px 8px rgba(0, 0, 0, 0.18),
+      0 12px 40px rgba(0, 0, 0, 0.28);
     transition:
-      transform 220ms ease,
-      border-color 220ms ease,
-      box-shadow 220ms ease,
-      filter 220ms ease;
+      transform 0.25s,
+      background 0.25s,
+      border-color 0.25s,
+      box-shadow 0.25s;
     overflow: hidden;
   }
 
   .ds-card:hover {
-    transform: translateY(-4px);
-    border-color: oklch(var(--bc) / 0.12);
-    box-shadow: 0 4px 12px oklch(var(--bc) / 0.06);
-    filter: brightness(1.06);
-  }
-
-  /* ── ds-surface (backdrop-blur glass) ────────────────────── */
-  .ds-surface {
-    @apply backdrop-blur-md bg-[oklch(var(--b1)/0.6)] border border-[oklch(var(--bc)/0.06)];
+    transform: translateY(-6px);
+    background: var(--surface-2);
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow:
+      0 8px 24px rgba(0, 0, 0, 0.30),
+      0 30px 60px rgba(0, 0, 0, 0.35);
   }
 
   /* ── ds-btn ──────────────────────────────────────────────── */
   .ds-btn {
-    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-md text-sm font-medium transition-all duration-250 cursor-pointer select-none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-weight: 600;
+    border-radius: 999px;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    user-select: none;
+    text-decoration: none;
   }
 
   .ds-btn-primary {
-    @apply ds-btn text-[oklch(var(--pc)/1)] bg-[oklch(var(--p)/1)] hover:bg-[oklch(var(--p)/0.9)] active:scale-[0.97];
+    background: var(--primary);
+    color: white;
+    padding: 14px 28px;
+    box-shadow: 0 8px 20px rgba(79, 140, 255, 0.25);
+  }
+
+  .ds-btn-primary:hover {
+    transform: translateY(-2px);
+    background: #6AA2FF;
   }
 
   .ds-btn-ghost {
-    @apply ds-btn text-[oklch(var(--bc)/0.8)] hover:text-[oklch(var(--bc)/1)] hover:bg-[oklch(var(--bc)/0.06)] active:scale-[0.97];
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    color: var(--text);
+    padding: 14px 28px;
+  }
+
+  .ds-btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .ds-btn-icon {
-    @apply ds-btn p-2.5 rounded-full aspect-square;
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-soft);
+    transition: all 0.2s ease;
   }
 
-  /* ── ds-link ─────────────────────────────────────────────── */
-  .ds-link {
-    @apply text-[oklch(var(--p)/1)] transition-all duration-250 relative;
-  }
-
-  .ds-link::after {
-    content: '';
-    @apply absolute bottom-0 left-0 w-full h-px bg-[oklch(var(--p)/0.4)] scale-x-0 transition-transform duration-250 origin-left;
-  }
-
-  .ds-link:hover::after {
-    @apply scale-x-100;
+  .ds-btn-icon:hover {
+    background: var(--surface-hover);
+    color: var(--text);
   }
 
   /* ── ds-badge ────────────────────────────────────────────── */
   .ds-badge {
-    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-caption font-medium bg-[oklch(var(--bc)/0.06)] text-[oklch(var(--bc)/0.7)];
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    background: var(--surface-2);
+    border: 1px solid #2A2A2E;
+    white-space: nowrap;
+  }
+
+  /* ── ds-link ─────────────────────────────────────────────── */
+  .ds-link {
+    color: var(--primary);
+    transition: all 0.25s ease;
+    position: relative;
+  }
+
+  .ds-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: rgba(79, 140, 255, 0.4);
+    transform: scaleX(0);
+    transition: transform 0.25s ease;
+    transform-origin: left;
+  }
+
+  .ds-link:hover::after {
+    transform: scaleX(1);
   }
 
   /* ── ds-section-title ────────────────────────────────────── */
   .ds-section-title {
-    @apply text-heading-2 text-center text-[oklch(var(--bc)/0.9)] tracking-tight;
+    font-size: 2.25rem;
+    font-weight: 600;
+    text-align: center;
+    color: var(--text-soft);
+    letter-spacing: -0.02em;
+    line-height: 1.25;
   }
 
   .ds-section-subtitle {
-    @apply text-body-sm text-center text-[oklch(var(--bc)/0.5)] mt-1;
+    font-size: 0.875rem;
+    text-align: center;
+    color: var(--muted);
+    margin-top: 4px;
   }
 
-  /* ── Section spacing ─────────────────────────────────────── */
+  /* ── Section separator & spacing ─────────────────────────── */
   .ds-section {
-    @apply py-18 px-4 max-w-7xl mx-auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 120px 16px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .ds-section:first-of-type {
+    border-top: none;
   }
 }
 
 /* ── Floating nav ───────────────────────────────────────── */
 .ds-nav {
-  background: rgba(15, 15, 18, 0.55);
+  background: rgba(17, 17, 19, 0.72);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -110,42 +221,18 @@
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* ── Hero portrait effects ─────────────────────────────── */
-.hero-portrait-halo {
+/* ── Hero portrait glow ─────────────────────────────────── */
+.hero-portrait-glow {
   position: absolute;
-  inset: -48px;
-  border-radius: 9999px;
-  background: radial-gradient(
-    circle at center,
-    oklch(var(--p) / 0.10) 0%,
-    oklch(var(--p) / 0.04) 30%,
-    transparent 65%
-  );
+  width: 480px;
+  height: 480px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(79, 140, 255, 0.18), transparent 70%);
+  filter: blur(80px);
   pointer-events: none;
-}
-
-.hero-portrait-grain {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-  background-size: 256px 256px;
-  opacity: 0.04;
-  mix-blend-mode: overlay;
-  pointer-events: none;
-}
-
-.hero-portrait-gradient {
-  position: absolute;
-  inset: 0;
-  border-radius: 9999px;
-  background: linear-gradient(
-    135deg,
-    oklch(var(--p) / 0.12) 0%,
-    transparent 40%,
-    oklch(var(--s) / 0.06) 100%
-  );
-  pointer-events: none;
+  z-index: -1;
 }
 
 /* ── Hero background ────────────────────────────────────── */
@@ -182,33 +269,14 @@
   animation-fill-mode: backwards;
 }
 
-.heart:nth-child(1) {
-  animation-delay: -5s;
-}
-.heart:nth-child(2) {
-  animation-delay: -10s;
-}
-.heart:nth-child(3) {
-  animation-delay: -15s;
-}
-.heart:nth-child(4) {
-  animation-delay: -20s;
-}
-.heart:nth-child(5) {
-  animation-delay: -25s;
-}
+.heart:nth-child(1) { animation-delay: -5s; }
+.heart:nth-child(2) { animation-delay: -10s; }
+.heart:nth-child(3) { animation-delay: -15s; }
+.heart:nth-child(4) { animation-delay: -20s; }
+.heart:nth-child(5) { animation-delay: -25s; }
 
 @keyframes radiate {
-  0% {
-    opacity: 0;
-    transform: scale(0);
-  }
-  1% {
-    opacity: 0.15;
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(2);
-  }
+  0% { opacity: 0; transform: scale(0); }
+  1% { opacity: 0.15; }
+  100% { opacity: 0; transform: scale(2); }
 }
