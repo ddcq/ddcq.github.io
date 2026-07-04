@@ -1,16 +1,16 @@
 'use client'
 
 import Title from '../components/Title'
-import MissionCard from '../components/MissionCard'
+import ProjectCard from '../components/ProjectCard'
 import { projects } from '../../data/projects'
 
 export default function Portfolio() {
   return (
-    <section id="portfolio">
-      <Title>Mes missions</Title>
-      <div className="flex flex-wrap justify-center">
-        {projects.map((project) => (
-          <MissionCard key={project.slug} {...project} />
+    <section id="portfolio" className="py-18 px-4 max-w-7xl mx-auto">
+      <Title>Études de cas</Title>
+      <div className="space-y-16 mt-10">
+        {projects.map((project, index) => (
+          <ProjectCard key={project.slug} project={project} index={index} />
         ))}
       </div>
     </section>
