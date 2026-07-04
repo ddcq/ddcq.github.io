@@ -24,4 +24,24 @@ export const education: Education[] = [
     name: 'Typescript',
     org: 'LE REACTEUR',
   },
+  {
+    year: '2025',
+    name: 'Formation Webperf',
+    org: 'Le Bon Coin — FSM, Paris',
+  },
+  {
+    year: '2025',
+    name: 'Développer des sites web accessibles et conformes au RGAA',
+    org: 'Access42 Formations — UFO, Paris',
+  },
+  {
+    year: '2026',
+    name: 'AI Fundamentals for Engineering Teams',
+    org: 'Hymaïa — Paris 8e',
+  },
+  {
+    year: '2026',
+    name: 'Formation Agentic Coding Avancée / AI Tech - Agentic Engineering',
+    org: 'Hymaïa — 82 rue Beaubourg, Paris',
+  },
 ]

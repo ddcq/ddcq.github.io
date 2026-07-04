@@ -1,3 +1,5 @@
+export type ProjectStatus = 'shipped' | 'live' | 'production' | 'completed'
+
 export interface Button {
   label: string
   href: string
@@ -18,6 +20,9 @@ export interface Project {
   techs: string[]
   result: string
   buttons: Button[]
+  category: string
+  role: string
+  status: ProjectStatus
 }
 
 export const projects: Project[] = [
@@ -43,6 +48,9 @@ export const projects: Project[] = [
       { label: 'Étude de cas', href: '/eveniumnet', variant: 'primary' },
       { label: 'Evenium.com', href: 'https://evenium.com', variant: 'ghost' },
     ],
+    category: 'Événementiel',
+    role: 'Lead Fullstack Developer',
+    status: 'live',
   },
   {
     slug: 'texaitex',
@@ -65,6 +73,9 @@ export const projects: Project[] = [
     buttons: [
       { label: 'Étude de cas', href: '/texaitex', variant: 'primary' },
     ],
+    category: 'Assurance',
+    role: 'Fullstack Developer',
+    status: 'completed',
   },
   {
     slug: 'gedrms',
@@ -87,6 +98,9 @@ export const projects: Project[] = [
     buttons: [
       { label: 'Étude de cas', href: '/gedrms', variant: 'primary' },
     ],
+    category: 'Énergie',
+    role: 'Technical Coordinator',
+    status: 'completed',
   },
   {
     slug: 'caalphee',
@@ -109,6 +123,9 @@ export const projects: Project[] = [
     buttons: [
       { label: 'Étude de cas', href: '/caalphee', variant: 'primary' },
     ],
+    category: 'Fintech',
+    role: 'Java Developer',
+    status: 'completed',
   },
   {
     slug: 'airfrancedeclic',
@@ -131,6 +148,9 @@ export const projects: Project[] = [
     buttons: [
       { label: 'Étude de cas', href: '/airfrancedeclic', variant: 'primary' },
     ],
+    category: 'Aéronautique',
+    role: 'R&D Engineer',
+    status: 'completed',
   },
   {
     slug: 'ncr',
@@ -153,6 +173,9 @@ export const projects: Project[] = [
     buttons: [
       { label: 'Étude de cas', href: '/ncr', variant: 'primary' },
     ],
+    category: 'Data & Infrastructure',
+    role: 'Database Engineer',
+    status: 'completed',
   },
   {
     slug: 'oredis',
@@ -175,5 +198,8 @@ export const projects: Project[] = [
     buttons: [
       { label: 'Étude de cas', href: '/oredis', variant: 'primary' },
     ],
+    category: 'Retail',
+    role: 'Solo Developer',
+    status: 'completed',
   },
 ]
