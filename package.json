@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "analyze": "ANALYZE=true npm run build"
+    "analyze": "ANALYZE=true npm run build",
+    "knip": "knip"
   },
   "dependencies": {
     "@fontsource-variable/montserrat": "^5.0.17",
@@ -33,6 +34,7 @@
     "daisyui": "^4.6.0",
     "eslint": "^8.56.0",
     "eslint-plugin-node": "^11.1.0",
+    "knip": "^6.24.0",
     "postcss": "^8.4.35",
     "tailwindcss": "^3.4.1",
     "tailwindcss-fluid-spacing": "^0.4.0",
