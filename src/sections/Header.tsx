@@ -71,9 +71,11 @@ export default function Header() {
               ))}
             </ul>
           </div>
-          <span className="hidden sm:block text-sm font-semibold text-white/80 tracking-wider ml-1 select-none">
-            DD
-          </span>
+          <img
+            src="/images/portrait.jpg"
+            alt="Portrait Denis DECLERCQ"
+            className="hidden sm:block w-8 h-8 rounded-full object-cover ml-1"
+          />
         </div>
 
         {/* ── Center: nav links (desktop) ── */}

@@ -1,11 +1,5 @@
 export type ProjectStatus = 'shipped' | 'live' | 'production' | 'completed' | 'released'
 
-export interface Button {
-  label: string
-  href: string
-  variant: 'primary' | 'ghost'
-}
-
 export interface Project {
   slug: string
   img: string
@@ -19,7 +13,7 @@ export interface Project {
   architecture: string
   techs: string[]
   result: string
-  buttons: Button[]
+  buttons: { label: string; href: string; variant: 'primary' | 'ghost' }[]
   category: string
   role: string
   status: ProjectStatus
