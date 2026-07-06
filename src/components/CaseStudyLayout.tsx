@@ -3,6 +3,7 @@
 import type { CaseStudy, CaseStudyImage } from '@/types/case-study'
 import cx from '@/utils/classnames'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { ParallaxBanner, ParallaxBannerLayer } from 'react-scroll-parallax'
 
 function HeroImage({ image }: { image: CaseStudyImage }) {
@@ -20,8 +21,20 @@ function HeroImage({ image }: { image: CaseStudyImage }) {
 }
 
 export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
+  const router = useRouter()
+
   return (
     <>
+      <button
+        onClick={() => router.back()}
+        className="fixed top-4 left-4 z-50 flex items-center gap-2 px-3 py-2 text-body-sm font-medium rounded-xl bg-base-100/80 backdrop-blur-md border border-base-content/10 text-base-content/70 hover:text-base-content hover:bg-base-100 transition-all duration-250"
+        aria-label="Retour"
+      >
+        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+        </svg>
+        Retour
+      </button>
       <Hero study={study} />
       <Section title={study.overview.title} image={study.overview.image}>
         {study.overview.content}
