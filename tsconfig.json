@@ -26,6 +26,12 @@
       ],
       "@/components/*": [
         "components/*"
+      ],
+      "@/data/*": [
+        "data/*"
+      ],
+      "@/types/*": [
+        "types/*"
       ]
     },
     "plugins": [
