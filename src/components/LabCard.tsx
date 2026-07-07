@@ -88,7 +88,7 @@ export default function LabCard({ lab, index, revealed }: LabCardProps) {
         </div>
 
         {/* Description */}
-        <p className="text-body-sm text-text/60 leading-relaxed flex-1">
+        <p className="text-body-sm text-base-content/60 leading-relaxed flex-1">
           {lab.description}
         </p>
 

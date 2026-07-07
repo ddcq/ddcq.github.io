@@ -51,7 +51,7 @@ export default function Presentation() {
               </h1>
               <p
                 className={cx(
-                  'text-heading-3 text-text/70 max-w-[700px]',
+                  'text-heading-3 text-base-content/70 max-w-[700px]',
                   stagger(100),
                   show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 )}
@@ -60,7 +60,7 @@ export default function Presentation() {
               </p>
               <p
                 className={cx(
-                  'text-body text-text/50 max-w-xl',
+                  'text-body text-base-content/50 max-w-xl',
                   stagger(150),
                   show ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
                 )}
@@ -104,7 +104,7 @@ export default function Presentation() {
                   <div className="text-heading-1 font-bold text-accent">
                     {m.value}
                   </div>
-                  <div className="text-caption text-text/40 mt-0.5 font-medium uppercase tracking-wider">
+                  <div className="text-caption text-base-content/40 mt-0.5 font-medium uppercase tracking-wider">
                     {m.label}
                   </div>
                 </div>
@@ -125,7 +125,7 @@ export default function Presentation() {
               <div className="hero-portrait-halo" />
               <div className="hero-portrait-grain" />
               <div className="hero-portrait-gradient" />
-              <div className="relative w-full h-full rounded-full bg-surface overflow-hidden ring-1 ring-white/5">
+              <div className="relative w-full h-full rounded-full bg-base-200 overflow-hidden ring-1 ring-base-content/10">
                 <Image
                   src="/images/portrait.jpg"
                   alt="Denis Declercq"

@@ -27,8 +27,8 @@ export default function SocietyCard({ img, society, group, period }: SocietyCard
         </figure>
         <div className="p-6 space-y-2 flex-1 flex flex-col justify-center">
           <h2 className="text-heading-3">{society}</h2>
-          {group && <h3 className="text-body-sm text-text/60">{group}</h3>}
-          <p className="text-body-sm text-text/40">{period}</p>
+          {group && <h3 className="text-body-sm text-base-content/60">{group}</h3>}
+          <p className="text-body-sm text-base-content/40">{period}</p>
         </div>
       </Card>
     </div>

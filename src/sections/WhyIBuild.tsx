@@ -51,18 +51,18 @@ function WhyCard({ icon, title, text, index }: WhyCardProps) {
     <div
       ref={ref}
       className={cx(
-        'bg-surface rounded-3xl border border-white/[0.06] p-8',
+        'bg-base-200 rounded-3xl border border-base-content/10 p-8',
         'transition-all duration-400 ease-out',
-        'hover:-translate-y-1 hover:bg-[#19191D]',
+        'hover:-translate-y-1 hover:bg-base-300',
         revealed ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
       )}
       style={{ transitionDelay: `${200 + index * 120}ms` }}
     >
-      <div className="w-10 h-10 rounded-xl bg-white/[0.06] flex items-center justify-center text-muted mb-5">
+      <div className="w-10 h-10 rounded-xl bg-base-content/10 flex items-center justify-center text-base-content/60 mb-5">
         {icon}
       </div>
-      <h3 className="text-sm font-semibold tracking-wide text-text mb-3">{title}</h3>
-      <p className="text-sm text-muted leading-relaxed">{text}</p>
+      <h3 className="text-sm font-semibold tracking-wide text-base-content mb-3">{title}</h3>
+      <p className="text-sm text-base-content/60 leading-relaxed">{text}</p>
     </div>
   )
 }
@@ -106,7 +106,7 @@ export default function WhyIBuild() {
           )}
           style={{ transitionDelay: '600ms' }}
         >
-          <p className="text-lg md:text-xl text-muted italic leading-relaxed">
+          <p className="text-lg md:text-xl text-base-content/60 italic leading-relaxed">
             &ldquo;I believe technology is most valuable when it makes complex things feel simple.&rdquo;
           </p>
         </div>

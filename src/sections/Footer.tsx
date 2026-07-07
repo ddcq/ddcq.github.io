@@ -24,7 +24,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="text-center mt-16">
-        <p className="text-caption text-text/30">&copy; {new Date().getFullYear()} Denis Declercq</p>
+        <p className="text-caption text-base-content/30">&copy; {new Date().getFullYear()} Denis Declercq</p>
       </div>
     </Section>
   )

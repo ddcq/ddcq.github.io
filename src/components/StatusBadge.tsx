@@ -16,14 +16,14 @@ const statusConfig: Record<LabStatus, { label: string; className: string }> = {
   },
   released: {
     label: 'Released',
-    className: 'text-muted',
+    className: 'text-base-content/60',
   },
 }
 
 const dotColors: Record<LabStatus, string> = {
   research: 'bg-secondary',
   prototype: 'bg-accent',
-  released: 'bg-white/30',
+  released: 'bg-base-content/30',
 }
 
 export default function StatusBadge({ status }: StatusBadgeProps) {
