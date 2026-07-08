@@ -2,7 +2,7 @@
 
 import cx from '../utils/classnames'
 import Card from './Card'
-import type { Project } from '../../data/projects'
+import type { Project } from '@/data/projects'
 
 interface ProductCardProps {
   project: Project

@@ -3,7 +3,7 @@
 import Section from '../components/Section'
 import ProductCard from '../components/ProductCard'
 import { useReveal } from '../hooks/useReveal'
-import { projects } from '../../data/projects'
+import { projects } from '@/data/projects'
 
 export default function Portfolio() {
   const { ref, revealed } = useReveal()

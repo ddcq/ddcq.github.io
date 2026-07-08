@@ -2,7 +2,7 @@
 
 import Card from './Card'
 import StatusBadge from './StatusBadge'
-import type { Lab } from '../../data/labs'
+import type { Lab } from '@/data/labs'
 import cx from '../utils/classnames'
 import { ReactNode } from 'react'
 

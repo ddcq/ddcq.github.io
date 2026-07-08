@@ -1,4 +1,4 @@
-import type { LabStatus } from '../../data/labs'
+import type { LabStatus } from '@/data/labs'
 import cx from '../utils/classnames'
 
 interface StatusBadgeProps {

@@ -1,7 +1,7 @@
 'use client'
 import SocietyCard from '../components/SocietyCard'
 import Section from '../components/Section'
-import { companies } from '../../data/companies'
+import { companies } from '@/data/companies'
 
 export default function Society() {
   return (

@@ -5,10 +5,10 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: 'eveniumnet',
     hero: {
       title: 'Evenium Net',
-      tagline: 'Gestionnaire d\'invitation et d\'inscription des participants',
+      tagline: "Gestionnaire d'invitation et d'inscription des participants",
       role: 'Lead Fullstack Developer',
       company: 'Evenium',
-      period: 'Juin 2017 - Aujourd\'hui',
+      period: "Juin 2017 - Aujourd'hui",
       image: '/img/ev/e.jpg',
       context: 'Événementiel',
     },
@@ -17,14 +17,12 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Evenium NET est l'outil historique de gestion des inscriptions et des invitations aux événements professionnels. 
-            Il permet aux organisateurs de créer des billetteries personnalisées, de gérer les participants, et d'intégrer 
-            l'ensemble du parcours dans leur site web ou CRM.
+            Evenium NET est l'outil historique de gestion des inscriptions et des invitations aux événements professionnels. Il permet aux organisateurs de
+            créer des billetteries personnalisées, de gérer les participants, et d'intégrer l'ensemble du parcours dans leur site web ou CRM.
           </p>
           <p>
-            Faisant partie de la suite Evenium, l'outil couvre les événements présentiels, hybrides et virtuels, avec des 
-            fonctionnalités allant de la billetterie personnalisable aux webinaires interactifs. Des centaines d'organisateurs 
-            l'utilisent quotidiennement pour gérer leurs événements.
+            Faisant partie de la suite Evenium, l'outil couvre les événements présentiels, hybrides et virtuels, avec des fonctionnalités allant de la
+            billetterie personnalisable aux webinaires interactifs. Des centaines d'organisateurs l'utilisent quotidiennement pour gérer leurs événements.
           </p>
         </>
       ),
@@ -34,12 +32,12 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            L'application reposait sur une stack JSF vieillissante, devenue difficile à maintenir et à faire évoluer. 
-            La frustration des équipes de développement face à la dette technique accumulée freinait l'innovation.
+            L'application reposait sur une stack JSF vieillissante, devenue difficile à maintenir et à faire évoluer. La frustration des équipes de
+            développement face à la dette technique accumulée freinait l'innovation.
           </p>
           <p>
-            Le défi était de moderniser l'ensemble de l'application sans interruption de service pour les centaines 
-            d'organisateurs qui dépendaent de la plateforme au quotidien. Une migration big bang n'était pas envisageable.
+            Le défi était de moderniser l'ensemble de l'application sans interruption de service pour les centaines d'organisateurs qui dépendaent de la
+            plateforme au quotidien. Une migration big bang n'était pas envisageable.
           </p>
         </>
       ),
@@ -50,47 +48,67 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Nous avons adopté une stratégie de migration progressive par domaine fonctionnel. Le module de billetterie, 
-            le plus critique et le plus complexe, a été le premier à être réécrit en Node.js et React 16 avec Redux.
+            Nous avons adopté une stratégie de migration progressive par domaine fonctionnel. Le module de billetterie, le plus critique et le plus complexe, a
+            été le premier à être réécrit en Node.js et React 16 avec Redux.
           </p>
           <p>
-            Une architecture microservices a été mise en place avec une API Gateway pour isoler les risques et permettre 
-            un déploiement continu. Chaque domaine fonctionnel était migré indépendamment, validé en production, puis 
-            le suivant était entamé.
+            Une architecture microservices a été mise en place avec une API Gateway pour isoler les risques et permettre un déploiement continu. Chaque domaine
+            fonctionnel était migré indépendamment, validé en production, puis le suivant était entamé.
           </p>
           <p>
-            Cette approche nous a permis de délivrer de la valeur en continu tout en maîtrisant les risques. La nouvelle 
-            fonctionnalité de réattribution de billets — impossible avec l'ancienne architecture — a pu être livrée 
-            rapidement grâce à la flexibilité de la nouvelle stack.
+            Cette approche nous a permis de délivrer de la valeur en continu tout en maîtrisant les risques. La nouvelle fonctionnalité de réattribution de
+            billets — impossible avec l'ancienne architecture — a pu être livrée rapidement grâce à la flexibilité de la nouvelle stack.
           </p>
         </>
       ),
       image: { src: '/img/ev/f.jpg' },
     },
     architecture: {
-      description: 'Architecture microservices progressive. Frontend React 16 / Redux, backend Node.js pour les nouveaux modules, Java 7 / JBoss 6 legacy en cours de remplacement. API REST pour la communication entre services, Oracle 11g pour la persistance. Pipeline CI/CD avec Jenkins et Circle-CI pour les déploiements continus.',
+      description:
+        'Architecture microservices progressive. Frontend React 16 / Redux, backend Node.js pour les nouveaux modules, Java 7 / JBoss 6 legacy en cours de remplacement. API REST pour la communication entre services, Oracle 11g pour la persistance. Pipeline CI/CD avec Jenkins et Circle-CI pour les déploiements continus.',
       techs: ['React 16', 'Redux', 'Node.js', 'Java 7', 'JBoss 6', 'Oracle 11g', 'Material-UI', 'Git', 'Jenkins', 'Circle-CI'],
-      image: { src: '/img/ev/speaker.jpeg' },
+      image: { src: '/img/ev/meev.jpg' },
     },
     highlights: [
-      { emoji: '🔄', title: 'Migration Progressive', description: 'Modernisation de l\'application sans interruption de service grâce à une migration par domaine fonctionnel, de JSF vers Node/React.' },
-      { emoji: '🎫', title: 'Billetterie Modernisée', description: 'Le module critique de billetterie a été entièrement réécrit, améliorant performance et expérience utilisateur.' },
-      { emoji: '🆕', title: 'Nouvelle Fonctionnalité', description: 'La réattribution de billets, impossible avec l\'ancienne architecture, a été livrée rapidement grâce à la flexibilité de la nouvelle stack.' },
-      { emoji: '📦', title: 'Mise à Jour en Masse', description: 'Les organisateurs peuvent désormais mettre à jour les informations des participants en masse, simplifiant la gestion des grands événements.' },
-      { emoji: '⚡', title: 'Pipeline CI/CD', description: 'Mise en place d\'un pipeline d\'intégration et de déploiement continus pour accélérer les livraisons et réduire les risques.' },
+      {
+        emoji: '🔄',
+        title: 'Migration Progressive',
+        description: "Modernisation de l'application sans interruption de service grâce à une migration par domaine fonctionnel, de JSF vers Node/React.",
+      },
+      {
+        emoji: '🎫',
+        title: 'Billetterie Modernisée',
+        description: 'Le module critique de billetterie a été entièrement réécrit, améliorant performance et expérience utilisateur.',
+      },
+      {
+        emoji: '🆕',
+        title: 'Nouvelle Fonctionnalité',
+        description:
+          "La réattribution de billets, impossible avec l'ancienne architecture, a été livrée rapidement grâce à la flexibilité de la nouvelle stack.",
+      },
+      {
+        emoji: '📦',
+        title: 'Mise à Jour en Masse',
+        description:
+          'Les organisateurs peuvent désormais mettre à jour les informations des participants en masse, simplifiant la gestion des grands événements.',
+      },
+      {
+        emoji: '⚡',
+        title: 'Pipeline CI/CD',
+        description: "Mise en place d'un pipeline d'intégration et de déploiement continus pour accélérer les livraisons et réduire les risques.",
+      },
     ],
     lessons: {
       title: 'Leçons Apprises',
       content: (
         <>
           <p>
-            La migration progressive par domaine fonctionnel s'est révélée être la bonne stratégie. Elle a permis de 
-            maintenir le service en production tout en modernisant l'application, et a donné confiance à l'équipe 
-            pour continuer la migration des modules restants.
+            La migration progressive par domaine fonctionnel s'est révélée être la bonne stratégie. Elle a permis de maintenir le service en production tout en
+            modernisant l'application, et a donné confiance à l'équipe pour continuer la migration des modules restants.
           </p>
           <p>
-            L'investissement dans une API Gateway dès le début a grandement simplifié la coexistence entre 
-            l'ancien et le nouveau système, permettant aux deux de fonctionner en parallèle pendant la transition.
+            L'investissement dans une API Gateway dès le début a grandement simplifié la coexistence entre l'ancien et le nouveau système, permettant aux deux
+            de fonctionner en parallèle pendant la transition.
           </p>
         </>
       ),
@@ -102,7 +120,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: 'texaitex',
     hero: {
       title: 'iTex & Texi Mobile',
-      tagline: 'Gestionnaire de sinistres et d\'expertise assurance',
+      tagline: "Gestionnaire de sinistres et d'expertise assurance",
       role: 'Fullstack Developer / Technical Leader',
       company: 'Texa Services',
       period: 'Janvier 2014 - Juin 2017',
@@ -114,14 +132,13 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Texa Services est un acteur majeur de l'expertise assurance en France. Leurs experts réalisent des milliers 
-            de constats chaque année. Deux applications cohabitent : iTex, le logiciel historique de gestion des sinistres 
-            pour les gestionnaires en agence, et Texi Mobile, la nouvelle application mobile d'expertise sur site.
+            Texa Services est un acteur majeur de l'expertise assurance en France. Leurs experts réalisent des milliers de constats chaque année. Deux
+            applications cohabitent : iTex, le logiciel historique de gestion des sinistres pour les gestionnaires en agence, et Texi Mobile, la nouvelle
+            application mobile d'expertise sur site.
           </p>
           <p>
-            iTex permet aux gestionnaires de suivre et traiter les dossiers de sinistres, tandis que Texi Mobile 
-            équipe les experts terrain pour réaliser leurs constats directement sur tablette, remplaçant le traditionnel 
-            constat papier.
+            iTex permet aux gestionnaires de suivre et traiter les dossiers de sinistres, tandis que Texi Mobile équipe les experts terrain pour réaliser leurs
+            constats directement sur tablette, remplaçant le traditionnel constat papier.
           </p>
         </>
       ),
@@ -131,14 +148,13 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Le projet se décomposait en deux fronts bien distincts. D'un côté, iTex, construit sur une stack JEE avec 
-            un frontend AngularJS vieillissant, nécessitait une modernisation en profondeur pour rester maintenable. 
+            Le projet se décomposait en deux fronts bien distincts. D'un côté, iTex, construit sur une stack JEE avec un frontend AngularJS vieillissant,
+            nécessitait une modernisation en profondeur pour rester maintenable.
           </p>
           <p>
-            De l'autre côté, Texi Mobile était un greenfield : il fallait créer une application d'expertise sur site 
-            moderne, capable de fonctionner hors-ligne, et assez intuitive pour être adoptée par des experts terrain 
-            peu familiers avec les outils numériques. L'enjeu était de remplacer le constat papier sans perdre en 
-            flexibilité.
+            De l'autre côté, Texi Mobile était un greenfield : il fallait créer une application d'expertise sur site moderne, capable de fonctionner hors-ligne,
+            et assez intuitive pour être adoptée par des experts terrain peu familiers avec les outils numériques. L'enjeu était de remplacer le constat papier
+            sans perdre en flexibilité.
           </p>
         </>
       ),
@@ -149,49 +165,66 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Pour iTex, nous avons opté pour un refactoring progressif : introduction d'AngularJS couplé à des API REST 
-            pour découpler progressivement le frontend du backend JEE. Cette approche permettait de moderniser sans 
-            réécrire l'ensemble du socle.
+            Pour iTex, nous avons opté pour un refactoring progressif : introduction d'AngularJS couplé à des API REST pour découpler progressivement le
+            frontend du backend JEE. Cette approche permettait de moderniser sans réécrire l'ensemble du socle.
           </p>
           <p>
-            Pour Texi Mobile, nous avons fait le choix d'une architecture moderne : Angular 2 pour le frontend, 
-            Node.js en backend, et Electron pour offrir une expérience desktop cross-platform. L'application embarque 
-            une base NoSQL locale pour le fonctionnement hors-ligne, avec synchronisation automatique une fois la 
-            connectivité rétablie.
+            Pour Texi Mobile, nous avons fait le choix d'une architecture moderne : Angular 2 pour le frontend, Node.js en backend, et Electron pour offrir une
+            expérience desktop cross-platform. L'application embarque une base NoSQL locale pour le fonctionnement hors-ligne, avec synchronisation automatique
+            une fois la connectivité rétablie.
           </p>
           <p>
-            L'équipe fonctionnait en Kanban, avec des dojos réguliers pour monter en compétence sur les nouvelles 
-            technologies. En tant que Technical Leader, j'assurais la revue de code, la gestion de la dette technique, 
-            et l'intégration des nouveaux arrivants.
+            L'équipe fonctionnait en Kanban, avec des dojos réguliers pour monter en compétence sur les nouvelles technologies. En tant que Technical Leader,
+            j'assurais la revue de code, la gestion de la dette technique, et l'intégration des nouveaux arrivants.
           </p>
         </>
       ),
       image: { src: '/img/te/b.jpeg' },
     },
     architecture: {
-      description: 'Deux architectures distinctes. iTex : AngularJS 1.4, Java 7 / JBoss 6, Oracle 11g avec Case 360. Texi Mobile : Angular 2, Node.js, base NoSQL embarquée, Electron pour le déploiement desktop cross-platform. Tests unitaires avec Jasmine, tests fonctionnels avec Fitnesse. Méthodologie Kanban avec déploiement continu.',
+      description:
+        'Deux architectures distinctes. iTex : AngularJS 1.4, Java 7 / JBoss 6, Oracle 11g avec Case 360. Texi Mobile : Angular 2, Node.js, base NoSQL embarquée, Electron pour le déploiement desktop cross-platform. Tests unitaires avec Jasmine, tests fonctionnels avec Fitnesse. Méthodologie Kanban avec déploiement continu.',
       techs: ['AngularJS 1.4', 'Angular 2', 'Node.js', 'Java 7', 'JBoss 6', 'Oracle 11g', 'Electron', 'NoSQL', 'Bootstrap', 'Jasmine', 'Fitnesse'],
       image: { src: '/img/te/c.jpeg' },
     },
     highlights: [
-      { emoji: '📱', title: 'Double Delivery', description: 'Deux applications livrées dans les délais : iTex modernisé et maintenable, Texi Mobile entièrement nouveau.' },
-      { emoji: '✅', title: 'Adoption Terrain', description: 'Texi Mobile adopté par les experts terrain, réduisant significativement les délais de traitement des sinistres.' },
-      { emoji: '📋', title: 'Constats Dématérialisés', description: 'Remplacement du constat papier par un flux numérique de bout en bout, de la capture sur site à l\'intégration dans le système central.' },
-      { emoji: '🎯', title: 'Dojos & Formation', description: 'Mise en place de dojos réguliers et de programmes de formation pour monter l\'équipe en compétence sur Angular 2 et Node.js.' },
-      { emoji: '🔍', title: 'Revue de Code Systématique', description: 'Processus de revue de code et de gestion de la dette technique maintenu tout au long du projet, garantissant la qualité du code.' },
+      {
+        emoji: '📱',
+        title: 'Double Delivery',
+        description: 'Deux applications livrées dans les délais : iTex modernisé et maintenable, Texi Mobile entièrement nouveau.',
+      },
+      {
+        emoji: '✅',
+        title: 'Adoption Terrain',
+        description: 'Texi Mobile adopté par les experts terrain, réduisant significativement les délais de traitement des sinistres.',
+      },
+      {
+        emoji: '📋',
+        title: 'Constats Dématérialisés',
+        description: "Remplacement du constat papier par un flux numérique de bout en bout, de la capture sur site à l'intégration dans le système central.",
+      },
+      {
+        emoji: '🎯',
+        title: 'Dojos & Formation',
+        description: "Mise en place de dojos réguliers et de programmes de formation pour monter l'équipe en compétence sur Angular 2 et Node.js.",
+      },
+      {
+        emoji: '🔍',
+        title: 'Revue de Code Systématique',
+        description: 'Processus de revue de code et de gestion de la dette technique maintenu tout au long du projet, garantissant la qualité du code.',
+      },
     ],
     lessons: {
       title: 'Leçons Apprises',
       content: (
         <>
           <p>
-            Gérer deux projets en parallèle — une modernisation et un greenfield — a nécessité une discipline de 
-            gestion du temps et des priorités. L'investissement dans la formation continue (dojos, rétrospectives) 
-            a porté ses fruits en accélérant la montée en compétence de l'équipe.
+            Gérer deux projets en parallèle — une modernisation et un greenfield — a nécessité une discipline de gestion du temps et des priorités.
+            L'investissement dans la formation continue (dojos, rétrospectives) a porté ses fruits en accélérant la montée en compétence de l'équipe.
           </p>
           <p>
-            Le choix d'Electron pour Texi Mobile s'est avéré judicieux : il nous a permis de capitaliser sur les 
-            compétences web de l'équipe tout en offrant une expérience desktop native aux experts terrain.
+            Le choix d'Electron pour Texi Mobile s'est avéré judicieux : il nous a permis de capitaliser sur les compétences web de l'équipe tout en offrant une
+            expérience desktop native aux experts terrain.
           </p>
         </>
       ),
@@ -203,7 +236,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: 'gedrms',
     hero: {
       title: 'DRMS',
-      tagline: 'Gestionnaire d\'effacement du réseau électrique',
+      tagline: "Gestionnaire d'effacement du réseau électrique",
       role: 'Technical Coordinator',
       company: 'General Electric Energy',
       period: 'Juin 2012 - Mars 2013',
@@ -215,15 +248,14 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Le Demand Response Management System (DRMS) est une solution de gestion de l'effacement électrique. 
-            Il permet aux consommateurs de réduire leur consommation en réponse à un signal externe, aidant ainsi 
-            à équilibrer la demande et l'offre d'électricité, particulièrement pendant les périodes de forte demande.
+            Le Demand Response Management System (DRMS) est une solution de gestion de l'effacement électrique. Il permet aux consommateurs de réduire leur
+            consommation en réponse à un signal externe, aidant ainsi à équilibrer la demande et l'offre d'électricité, particulièrement pendant les périodes de
+            forte demande.
           </p>
           <p>
-            En France, les capacités d'effacement peuvent être mobilisées par des signaux tarifaires ou par des 
-            opérateurs indépendants. L'effacement peut être industriel (un site réduit sa consommation) ou diffus 
-            (plusieurs petits effacements simultanés). En 2021, 30% des réserves rapides étaient fournies par 
-            l'effacement.
+            En France, les capacités d'effacement peuvent être mobilisées par des signaux tarifaires ou par des opérateurs indépendants. L'effacement peut être
+            industriel (un site réduit sa consommation) ou diffus (plusieurs petits effacements simultanés). En 2021, 30% des réserves rapides étaient fournies
+            par l'effacement.
           </p>
         </>
       ),
@@ -233,14 +265,12 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Il s'agissait d'adapter le produit standard développé à Atlanta aux spécificités du marché français 
-            et de RTE, le gestionnaire du réseau de transport d'électricité. La coordination entre trois sites 
-            — Paris, Atlanta et Livingston — ajoutait une couche de complexité organisationnelle.
+            Il s'agissait d'adapter le produit standard développé à Atlanta aux spécificités du marché français et de RTE, le gestionnaire du réseau de
+            transport d'électricité. La coordination entre trois sites — Paris, Atlanta et Livingston — ajoutait une couche de complexité organisationnelle.
           </p>
           <p>
-            La solution devait intégrer des calculs complexes d'indicateurs de performance et gérer des échanges 
-            bilatéraux sécurisés avec les clients, tout en respectant les normes de fiabilité drastiques du 
-            secteur énergétique.
+            La solution devait intégrer des calculs complexes d'indicateurs de performance et gérer des échanges bilatéraux sécurisés avec les clients, tout en
+            respectant les normes de fiabilité drastiques du secteur énergétique.
           </p>
         </>
       ),
@@ -251,42 +281,57 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Mon rôle de coordinateur technique entre les trois sites a été crucial. J'ai assuré la liaison entre 
-            l'équipe produit d'Atlanta et les équipes projet de Paris et Livingston, garantissant que la partie 
-            spécifique au client s'intègre correctement dans le produit standard.
+            Mon rôle de coordinateur technique entre les trois sites a été crucial. J'ai assuré la liaison entre l'équipe produit d'Atlanta et les équipes
+            projet de Paris et Livingston, garantissant que la partie spécifique au client s'intègre correctement dans le produit standard.
           </p>
           <p>
-            J'ai développé des Web Services pour les échanges bilatéraux avec les clients, calculé des indicateurs 
-            d'analyse via PL-SQL, et fait évoluer l'interface graphique (Struts, Spring, Hibernate) pour enrichir 
-            la couche métier. La recette était coordonnée via HP Quality Center.
+            J'ai développé des Web Services pour les échanges bilatéraux avec les clients, calculé des indicateurs d'analyse via PL-SQL, et fait évoluer
+            l'interface graphique (Struts, Spring, Hibernate) pour enrichir la couche métier. La recette était coordonnée via HP Quality Center.
           </p>
         </>
       ),
       image: { src: '/img/ge/b.jpeg' },
     },
     architecture: {
-      description: 'Architecture JEE standard avec Struts / Spring / Hibernate / Glassfish, base Oracle pour la persistance. Web Services SOAP et EJB pour les échanges inter-systèmes. Coordination multi-sites avec SVN pour le versioning, Maven pour le build, et HP Quality Center pour la gestion de la recette. Modèle conceptuel de données modélisé avec Power Designer.',
+      description:
+        'Architecture JEE standard avec Struts / Spring / Hibernate / Glassfish, base Oracle pour la persistance. Web Services SOAP et EJB pour les échanges inter-systèmes. Coordination multi-sites avec SVN pour le versioning, Maven pour le build, et HP Quality Center pour la gestion de la recette. Modèle conceptuel de données modélisé avec Power Designer.',
       techs: ['Struts', 'Spring', 'Hibernate', 'Glassfish', 'Oracle', 'PL-SQL', 'EJB', 'Web Services', 'SVN', 'Maven', 'Power Designer'],
       image: { src: '/img/ge/c.jpeg' },
     },
     highlights: [
-      { emoji: '🌍', title: 'Coordination Multi-Sites', description: 'Coordination technique réussie entre trois sites internationaux (Paris, Atlanta, Livingston) avec des fuseaux horaires et cultures différentes.' },
-      { emoji: '📐', title: 'Modèle Conceptuel', description: 'Modèle conceptuel de données livré avec Power Designer, assurant la maintenabilité future du système.' },
-      { emoji: '📊', title: 'Indicateurs de Performance', description: 'Calculs d\'indicateurs complexes validés par RTE, le gestionnaire du réseau électrique français.' },
-      { emoji: '🔌', title: 'Web Services Bilatéraux', description: 'Mise en place d\'échanges sécurisés via Web Services SOAP avec les clients du secteur énergétique.' },
+      {
+        emoji: '🌍',
+        title: 'Coordination Multi-Sites',
+        description:
+          'Coordination technique réussie entre trois sites internationaux (Paris, Atlanta, Livingston) avec des fuseaux horaires et cultures différentes.',
+      },
+      {
+        emoji: '📐',
+        title: 'Modèle Conceptuel',
+        description: 'Modèle conceptuel de données livré avec Power Designer, assurant la maintenabilité future du système.',
+      },
+      {
+        emoji: '📊',
+        title: 'Indicateurs de Performance',
+        description: "Calculs d'indicateurs complexes validés par RTE, le gestionnaire du réseau électrique français.",
+      },
+      {
+        emoji: '🔌',
+        title: 'Web Services Bilatéraux',
+        description: "Mise en place d'échanges sécurisés via Web Services SOAP avec les clients du secteur énergétique.",
+      },
     ],
     lessons: {
       title: 'Leçons Apprises',
       content: (
         <>
           <p>
-            La coordination internationale a été le plus grand défi — et la plus grande leçon. La communication 
-            régulière et les rituels d'équipe synchronisés entre les fuseaux horaires étaient essentiels pour 
-            maintenir l'alignement.
+            La coordination internationale a été le plus grand défi — et la plus grande leçon. La communication régulière et les rituels d'équipe synchronisés
+            entre les fuseaux horaires étaient essentiels pour maintenir l'alignement.
           </p>
           <p>
-            L'approche produit standard + personnalisation client a bien fonctionné, mais elle nécessite une 
-            définition claire de la frontière entre ce qui est générique et ce qui est spécifique.
+            L'approche produit standard + personnalisation client a bien fonctionné, mais elle nécessite une définition claire de la frontière entre ce qui est
+            générique et ce qui est spécifique.
           </p>
         </>
       ),
@@ -298,7 +343,7 @@ export const caseStudies: Record<string, CaseStudy> = {
     slug: 'caalphee',
     hero: {
       title: 'Alphée',
-      tagline: 'Plateforme d\'accès unifiée aux applications financières',
+      tagline: "Plateforme d'accès unifiée aux applications financières",
       role: 'Java Developer',
       company: 'Crédit Agricole / GIE Synergie',
       period: 'Avril 2007 - Juin 2012',
@@ -310,14 +355,12 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Alphée est la plateforme logicielle web centralisée du Crédit Agricole, conçue pour faciliter l'accès 
-            à l'ensemble des applications financières du groupe. Elle offre un point d'entrée unique pour la 
-            simulation de crédits, la gestion de portefeuilles de prêts et l'analyse financière.
+            Alphée est la plateforme logicielle web centralisée du Crédit Agricole, conçue pour faciliter l'accès à l'ensemble des applications financières du
+            groupe. Elle offre un point d'entrée unique pour la simulation de crédits, la gestion de portefeuilles de prêts et l'analyse financière.
           </p>
           <p>
-            La plateforme permet aux applications financières de communiquer entre elles et de déléguer les 
-            besoins transverses comme l'authentification, le partage d'informations ou de documents. Alphée 
-            est le socle technique sur lequel reposent les outils métier des conseillers financiers.
+            La plateforme permet aux applications financières de communiquer entre elles et de déléguer les besoins transverses comme l'authentification, le
+            partage d'informations ou de documents. Alphée est le socle technique sur lequel reposent les outils métier des conseillers financiers.
           </p>
         </>
       ),
@@ -327,14 +370,13 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Une plateforme critique utilisée quotidiennement par des milliers de conseillers nécessitait à la fois 
-            une maintenance évolutive et une résolution réactive des incidents de production. L'enjeu principal 
-            était d'externaliser les services d'édition et de dématérialisation tout en modernisant l'architecture 
-            sans impact pour les utilisateurs.
+            Une plateforme critique utilisée quotidiennement par des milliers de conseillers nécessitait à la fois une maintenance évolutive et une résolution
+            réactive des incidents de production. L'enjeu principal était d'externaliser les services d'édition et de dématérialisation tout en modernisant
+            l'architecture sans impact pour les utilisateurs.
           </p>
           <p>
-            Parallèlement, un chantier d'urbanisation des applications visait à normaliser l'installation des 
-            middlewares (Apache, PHP, Tomcat, Java) sur l'ensemble du parc Windows et Linux.
+            Parallèlement, un chantier d'urbanisation des applications visait à normaliser l'installation des middlewares (Apache, PHP, Tomcat, Java) sur
+            l'ensemble du parc Windows et Linux.
           </p>
         </>
       ),
@@ -345,44 +387,57 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Nous avons externalisé les services d'édition et de dématérialisation via MQ Series et Bdoc, 
-            permettant de découpler ces fonctions critiques du cœur de la plateforme. Le serveur d'application 
-            Tomcat a été optimisé pour supporter la charge croissante, et nous avons développé un module LDAP 
-            pour centraliser l'authentification.
+            Nous avons externalisé les services d'édition et de dématérialisation via MQ Series et Bdoc, permettant de découpler ces fonctions critiques du cœur
+            de la plateforme. Le serveur d'application Tomcat a été optimisé pour supporter la charge croissante, et nous avons développé un module LDAP pour
+            centraliser l'authentification.
           </p>
           <p>
-            Pour l'urbanisation, j'ai normalisé les procédures d'installation des middlewares sous Windows 
-            (scripts DOS) et Linux (scripts bash), automatisant le déploiement et garantissant la reproductibilité 
-            des environnements. La supervision a été renforcée avec Zabbix et JMX.
+            Pour l'urbanisation, j'ai normalisé les procédures d'installation des middlewares sous Windows (scripts DOS) et Linux (scripts bash), automatisant
+            le déploiement et garantissant la reproductibilité des environnements. La supervision a été renforcée avec Zabbix et JMX.
           </p>
         </>
       ),
       image: { src: '/img/ca/labyrinth.jpg' },
     },
     architecture: {
-      description: 'Architecture JEE/Spring avec Tomcat, Apache HTTP en frontal. Base SQL Server pour la persistance, LDAP pour l\'authentification unifiée. MQ Series et Bdoc pour l\'édition et la dématérialisation. Supervision via Zabbix et JMX. Déploiement automatisé par scripts DOS et bash.',
+      description:
+        "Architecture JEE/Spring avec Tomcat, Apache HTTP en frontal. Base SQL Server pour la persistance, LDAP pour l'authentification unifiée. MQ Series et Bdoc pour l'édition et la dématérialisation. Supervision via Zabbix et JMX. Déploiement automatisé par scripts DOS et bash.",
       techs: ['Java', 'Spring', 'Tomcat', 'SQL Server', 'LDAP', 'MQ Series', 'Bdoc', 'JMX', 'Zabbix', 'Apache HTTP'],
       image: { src: '/img/ca/rack.jpg' },
     },
     highlights: [
-      { emoji: '🏗️', title: 'Architecture Rationalisée', description: 'Externalisation réussie des services d\'édition et de dématérialisation via MQ Series et Bdoc.' },
-      { emoji: '⚡', title: 'Performance Améliorée', description: 'Optimisation du serveur Tomcat et mise en place de la supervision Zabbix/JMX pour une meilleure performance et fiabilité.' },
-      { emoji: '🔐', title: 'Authentification Unifiée', description: 'Développement d\'un module LDAP centralisant l\'authentification pour l\'ensemble des applications de la plateforme.' },
-      { emoji: '🖥️', title: 'Urbanisation Standardisée', description: 'Normalisation des installations middleware sur Windows et Linux avec des procédures de déploiement reproductibles.' },
+      {
+        emoji: '🏗️',
+        title: 'Architecture Rationalisée',
+        description: "Externalisation réussie des services d'édition et de dématérialisation via MQ Series et Bdoc.",
+      },
+      {
+        emoji: '⚡',
+        title: 'Performance Améliorée',
+        description: 'Optimisation du serveur Tomcat et mise en place de la supervision Zabbix/JMX pour une meilleure performance et fiabilité.',
+      },
+      {
+        emoji: '🔐',
+        title: 'Authentification Unifiée',
+        description: "Développement d'un module LDAP centralisant l'authentification pour l'ensemble des applications de la plateforme.",
+      },
+      {
+        emoji: '🖥️',
+        title: 'Urbanisation Standardisée',
+        description: 'Normalisation des installations middleware sur Windows et Linux avec des procédures de déploiement reproductibles.',
+      },
     ],
     lessons: {
       title: 'Leçons Apprises',
       content: (
         <>
           <p>
-            Travailler sur une plateforme critique pendant cinq ans m'a appris l'importance de la traçabilité 
-            et des procédures. Chaque modification, même mineure, devait être documentée et testée avant 
-            déploiement en production.
+            Travailler sur une plateforme critique pendant cinq ans m'a appris l'importance de la traçabilité et des procédures. Chaque modification, même
+            mineure, devait être documentée et testée avant déploiement en production.
           </p>
           <p>
-            L'externalisation des services (édition, dématérialisation) via des middlewares spécialisés 
-            (Bdoc, MQ) a considérablement réduit la complexité du cœur de la plateforme, rendant sa 
-            maintenance plus sereine.
+            L'externalisation des services (édition, dématérialisation) via des middlewares spécialisés (Bdoc, MQ) a considérablement réduit la complexité du
+            cœur de la plateforme, rendant sa maintenance plus sereine.
           </p>
         </>
       ),
@@ -406,15 +461,13 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            À l'arrivée de l'A380 et de son ordinateur embarqué, Air France lance un programme de dématérialisation 
-            de la documentation embarquée. Les manuels de vol, cartes de navigation et documents réglementaires, 
-            traditionnellement imprimés, doivent migrer vers des Electronic Flight Bags (EFB).
+            À l'arrivée de l'A380 et de son ordinateur embarqué, Air France lance un programme de dématérialisation de la documentation embarquée. Les manuels
+            de vol, cartes de navigation et documents réglementaires, traditionnellement imprimés, doivent migrer vers des Electronic Flight Bags (EFB).
           </p>
           <p>
-            Les EFB sont des dispositifs électroniques qui permettent aux équipages de consulter numériquement 
-            tout le contenu nécessaire au vol. Cette transition offre des avantages majeurs : réduction du poids 
-            (moins de papier = moins de carburant), mise à jour facilitée des documents, et accessibilité 
-            améliorée pour les équipages.
+            Les EFB sont des dispositifs électroniques qui permettent aux équipages de consulter numériquement tout le contenu nécessaire au vol. Cette
+            transition offre des avantages majeurs : réduction du poids (moins de papier = moins de carburant), mise à jour facilitée des documents, et
+            accessibilité améliorée pour les équipages.
           </p>
         </>
       ),
@@ -424,14 +477,12 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Développer une application de consultation sécurisée pour l'ordinateur de bord de l'A380 ainsi 
-            que pour des PC portables durcis. La solution devait être certifiée pour une utilisation en vol, 
-            capable de résister aux contraintes du milieu aéronautique.
+            Développer une application de consultation sécurisée pour l'ordinateur de bord de l'A380 ainsi que pour des PC portables durcis. La solution devait
+            être certifiée pour une utilisation en vol, capable de résister aux contraintes du milieu aéronautique.
           </p>
           <p>
-            Un autre défi était l'intégration avec Jpedal, l'éditeur du visualiseur PDF, pour lequel j'ai 
-            assuré la liaison technique. L'application devait également s'interfacer avec les systèmes 
-            legacy d'Air France via IMS Connect.
+            Un autre défi était l'intégration avec Jpedal, l'éditeur du visualiseur PDF, pour lequel j'ai assuré la liaison technique. L'application devait
+            également s'interfacer avec les systèmes legacy d'Air France via IMS Connect.
           </p>
         </>
       ),
@@ -442,44 +493,62 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            La première étape a été le développement d'une maquette dynamique (HTML/CSS/JavaScript/Applet) 
-            pour valider le concept auprès des équipages et de la direction. Cette maquette a permis 
-            d'affiner les spécifications fonctionnelles avant le développement.
+            La première étape a été le développement d'une maquette dynamique (HTML/CSS/JavaScript/Applet) pour valider le concept auprès des équipages et de la
+            direction. Cette maquette a permis d'affiner les spécifications fonctionnelles avant le développement.
           </p>
           <p>
-            L'application finale a été développée en Java avec Struts, déployée sur Tomcat, avec IMS Connect 
-            pour l'accès aux données legacy d'Air France et Derby comme base embarquée. Le visualiseur PDF 
-            Jpedal a été intégré pour la consultation des documents. J'ai rédigé le guide d'exploitation 
-            et assuré la liaison technique avec l'éditeur Jpedal tout au long du projet.
+            L'application finale a été développée en Java avec Struts, déployée sur Tomcat, avec IMS Connect pour l'accès aux données legacy d'Air France et
+            Derby comme base embarquée. Le visualiseur PDF Jpedal a été intégré pour la consultation des documents. J'ai rédigé le guide d'exploitation et
+            assuré la liaison technique avec l'éditeur Jpedal tout au long du projet.
           </p>
         </>
       ),
       image: { src: '/img/af/avion1.webp' },
     },
     architecture: {
-      description: 'Application Java / Struts développée avec WebSphere Studio Application Developer. Serveur Tomcat pour l\'exécution, IMS Connect pour l\'interfaçage avec les systèmes legacy d\'Air France, base Derby pour le stockage embarqué. Jpedal intégré comme visualiseur PDF. Communication Ajax pour les interactions fluides.',
+      description:
+        "Application Java / Struts développée avec WebSphere Studio Application Developer. Serveur Tomcat pour l'exécution, IMS Connect pour l'interfaçage avec les systèmes legacy d'Air France, base Derby pour le stockage embarqué. Jpedal intégré comme visualiseur PDF. Communication Ajax pour les interactions fluides.",
       techs: ['Java', 'Struts', 'WebSphere', 'Tomcat', 'IMS Connect', 'Derby', 'Ajax', 'JMX', 'Jpedal'],
       image: { src: '/img/af/avion2.jpg' },
     },
     highlights: [
-      { emoji: '✈️', title: 'Projet Précurseur', description: 'L\'un des premiers projets de dématérialisation aéronautique d\'Air France, ouvrant la voie à la transformation numérique de la flotte.' },
-      { emoji: '🖥️', title: 'Maquette Interactive', description: 'Développement d\'une maquette dynamique pour valider le concept auprès des pilotes avant le développement final.' },
-      { emoji: '🔗', title: 'Intégration Legacy', description: 'Interfaçage réussi avec les systèmes legacy d\'Air France via IMS Connect, assurant la continuité des données.' },
-      { emoji: '📄', title: 'Visualiseur PDF Embarqué', description: 'Intégration de Jpedal pour la consultation des documents aéronautiques, avec liaison technique directe avec l\'éditeur.' },
-      { emoji: '📝', title: 'Documentation Complète', description: 'Guide d\'exploitation et spécifications fonctionnelles livrés, assurant la maintenabilité et l\'exploitabilité de la solution.' },
+      {
+        emoji: '✈️',
+        title: 'Projet Précurseur',
+        description: "L'un des premiers projets de dématérialisation aéronautique d'Air France, ouvrant la voie à la transformation numérique de la flotte.",
+      },
+      {
+        emoji: '🖥️',
+        title: 'Maquette Interactive',
+        description: "Développement d'une maquette dynamique pour valider le concept auprès des pilotes avant le développement final.",
+      },
+      {
+        emoji: '🔗',
+        title: 'Intégration Legacy',
+        description: "Interfaçage réussi avec les systèmes legacy d'Air France via IMS Connect, assurant la continuité des données.",
+      },
+      {
+        emoji: '📄',
+        title: 'Visualiseur PDF Embarqué',
+        description: "Intégration de Jpedal pour la consultation des documents aéronautiques, avec liaison technique directe avec l'éditeur.",
+      },
+      {
+        emoji: '📝',
+        title: 'Documentation Complète',
+        description: "Guide d'exploitation et spécifications fonctionnelles livrés, assurant la maintenabilité et l'exploitabilité de la solution.",
+      },
     ],
     lessons: {
       title: 'Leçons Apprises',
       content: (
         <>
           <p>
-            Travailler dans le milieu aéronautique m'a appris la rigueur extrême nécessaire au développement 
-            de systèmes critiques. Chaque fonctionnalité devait être documentée, testée, et certifiée.
+            Travailler dans le milieu aéronautique m'a appris la rigueur extrême nécessaire au développement de systèmes critiques. Chaque fonctionnalité devait
+            être documentée, testée, et certifiée.
           </p>
           <p>
-            La maquette dynamique s'est avérée être un investissement rentable : elle a permis de valider 
-            les choix ergonomiques avec les utilisateurs finaux (les pilotes) avant d'engager le développement, 
-            évitant des allers-retours coûteux.
+            La maquette dynamique s'est avérée être un investissement rentable : elle a permis de valider les choix ergonomiques avec les utilisateurs finaux
+            (les pilotes) avant d'engager le développement, évitant des allers-retours coûteux.
           </p>
         </>
       ),
@@ -503,14 +572,13 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            NCR est un leader des solutions de gestion de données. Pendant cette mission, j'ai travaillé 
-            sur trois projets distincts : l'automatisation des sauvegardes Teradata avec NetVault pour 
-            Cegetel, le développement d'un datamart utilisateur pour CCF, et la gestion de campagnes 
-            marketing CRM pour Champion.
+            NCR est un leader des solutions de gestion de données. Pendant cette mission, j'ai travaillé sur trois projets distincts : l'automatisation des
+            sauvegardes Teradata avec NetVault pour Cegetel, le développement d'un datamart utilisateur pour CCF, et la gestion de campagnes marketing CRM pour
+            Champion.
           </p>
           <p>
-            Chaque projet répondait à un besoin spécifique autour de la donnée : sauvegarde, analyse et 
-            marketing. L'élément commun était la maîtrise de Teradata et l'automatisation des processus.
+            Chaque projet répondait à un besoin spécifique autour de la donnée : sauvegarde, analyse et marketing. L'élément commun était la maîtrise de
+            Teradata et l'automatisation des processus.
           </p>
         </>
       ),
@@ -520,14 +588,12 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Pour Cegetel, il s'agissait d'automatiser entièrement les sauvegardes NetVault sur bande 
-            magnétique avec des scripts batch, un environnement où la moindre erreur pouvait entraîner 
-            une perte de données irrécupérable.
+            Pour Cegetel, il s'agissait d'automatiser entièrement les sauvegardes NetVault sur bande magnétique avec des scripts batch, un environnement où la
+            moindre erreur pouvait entraîner une perte de données irrécupérable.
           </p>
           <p>
-            Pour CCF et Champion, les défis étaient respectivement de créer un datamart fiable pour 
-            l'analyse utilisateur et d'automatiser l'alimentation d'un CRM marketing avec des données 
-            Teradata, nécessitant une orchestration complexe de jobs JCL sous MVS et de scripts Unix.
+            Pour CCF et Champion, les défis étaient respectivement de créer un datamart fiable pour l'analyse utilisateur et d'automatiser l'alimentation d'un
+            CRM marketing avec des données Teradata, nécessitant une orchestration complexe de jobs JCL sous MVS et de scripts Unix.
           </p>
         </>
       ),
@@ -538,42 +604,56 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            J'ai développé un outil de scripts batch pour orchestrer les sauvegardes NetVault, automatisant 
-            les tâches de sauvegarde, la gestion de l'espace de stockage, la surveillance des opérations, 
-            et la notification en cas d'incident.
+            J'ai développé un outil de scripts batch pour orchestrer les sauvegardes NetVault, automatisant les tâches de sauvegarde, la gestion de l'espace de
+            stockage, la surveillance des opérations, et la notification en cas d'incident.
           </p>
           <p>
-            Pour le datamart CCF, j'ai rédigé les spécifications fonctionnelles et développé les requêtes 
-            SQL avec Genio. Pour le CRM Champion, j'ai créé des scripts Unix ksh pour le chargement 
-            automatique des données dans Teradata et des rapports HTML automatisés avec PPWizzard et Rex.
+            Pour le datamart CCF, j'ai rédigé les spécifications fonctionnelles et développé les requêtes SQL avec Genio. Pour le CRM Champion, j'ai créé des
+            scripts Unix ksh pour le chargement automatique des données dans Teradata et des rapports HTML automatisés avec PPWizzard et Rex.
           </p>
         </>
       ),
       image: { src: '/img/ncr/b.jpeg' },
     },
     architecture: {
-      description: 'Environnement Teradata sur MVS avec jobs JCL. Sauvegardes via NetVault 7 orchestrées par scripts Batch DOS. Datamarts alimentés par scripts Unix ksh avec requêtes SQL/Genio. Reporting automatisé avec PPWizzard et Rex en sortie HTML.',
+      description:
+        'Environnement Teradata sur MVS avec jobs JCL. Sauvegardes via NetVault 7 orchestrées par scripts Batch DOS. Datamarts alimentés par scripts Unix ksh avec requêtes SQL/Genio. Reporting automatisé avec PPWizzard et Rex en sortie HTML.',
       techs: ['Teradata', 'NetVault 7', 'Batch DOS', 'Unix ksh', 'JCL MVS', 'SQL', 'Genio', 'PPWizzard', 'Rex'],
       image: { src: '/img/ncr/e.jpeg' },
     },
     highlights: [
-      { emoji: '💾', title: 'Sauvegardes Automatisées', description: 'Automatisation complète des sauvegardes NetVault avec scripts batch, réduisant les risques d\'erreur humaine et les temps d\'arrêt.' },
-      { emoji: '📊', title: 'Datamart Utilisateur', description: 'Création d\'un datamart pour CCF, permettant aux équipes métier d\'analyser les données utilisateur de manière autonome.' },
-      { emoji: '🎯', title: 'CRM Marketing Automatisé', description: 'Mise en place de pipelines d\'alimentation automatisés pour les campagnes marketing de la filiale Cegetel.' },
-      { emoji: '📈', title: 'Reporting Automatique', description: 'Génération de rapports HTML automatisés avec PPWizzard et Rex, diffusés aux équipes marketing sans intervention manuelle.' },
+      {
+        emoji: '💾',
+        title: 'Sauvegardes Automatisées',
+        description: "Automatisation complète des sauvegardes NetVault avec scripts batch, réduisant les risques d'erreur humaine et les temps d'arrêt.",
+      },
+      {
+        emoji: '📊',
+        title: 'Datamart Utilisateur',
+        description: "Création d'un datamart pour CCF, permettant aux équipes métier d'analyser les données utilisateur de manière autonome.",
+      },
+      {
+        emoji: '🎯',
+        title: 'CRM Marketing Automatisé',
+        description: "Mise en place de pipelines d'alimentation automatisés pour les campagnes marketing de la filiale Cegetel.",
+      },
+      {
+        emoji: '📈',
+        title: 'Reporting Automatique',
+        description: 'Génération de rapports HTML automatisés avec PPWizzard et Rex, diffusés aux équipes marketing sans intervention manuelle.',
+      },
     ],
     lessons: {
       title: 'Leçons Apprises',
       content: (
         <>
           <p>
-            Travailler sur des systèmes de données critiques m'a renforcé l'importance de la redondance 
-            et de la validation. Un script de sauvegarde défaillant peut avoir des conséquences désastreuses 
-            — chaque ligne de code devait être testée.
+            Travailler sur des systèmes de données critiques m'a renforcé l'importance de la redondance et de la validation. Un script de sauvegarde défaillant
+            peut avoir des conséquences désastreuses — chaque ligne de code devait être testée.
           </p>
           <p>
-            La diversité des technologies (Batch DOS, Unix ksh, JCL MVS, SQL) m'a appris à être agnostique 
-            vis-à-vis des outils et à me concentrer sur le problème plutôt que sur la technologie.
+            La diversité des technologies (Batch DOS, Unix ksh, JCL MVS, SQL) m'a appris à être agnostique vis-à-vis des outils et à me concentrer sur le
+            problème plutôt que sur la technologie.
           </p>
         </>
       ),
@@ -597,15 +677,12 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Oresys est un logiciel de gestion de stock conçu pour Oredis, un grossiste en textiles. 
-            Il couvre l'ensemble de la chaîne logistique : gestion des stocks en temps réel, création 
-            de lots par codes-barres, gestion des retours et avoirs, et interfaçage avec le logiciel 
-            de vente en magasin (POS).
+            Oresys est un logiciel de gestion de stock conçu pour Oredis, un grossiste en textiles. Il couvre l'ensemble de la chaîne logistique : gestion des
+            stocks en temps réel, création de lots par codes-barres, gestion des retours et avoirs, et interfaçage avec le logiciel de vente en magasin (POS).
           </p>
           <p>
-            Avant Oresys, la gestion des stocks était artisanale, limitant la croissance de l'entreprise. 
-            L'informatisation complète de la chaîne d'approvisionnement visait à optimiser l'efficacité 
-            et augmenter le chiffre d'affaires.
+            Avant Oresys, la gestion des stocks était artisanale, limitant la croissance de l'entreprise. L'informatisation complète de la chaîne
+            d'approvisionnement visait à optimiser l'efficacité et augmenter le chiffre d'affaires.
           </p>
         </>
       ),
@@ -615,15 +692,13 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            Concevoir et développer un logiciel de gestion de stock complet en deux versions successives, 
-            avec une petite équipe. La V1 devait couvrir le cœur du métier : gestion des stocks, création 
-            de lots, retours et avoirs. La V2 devait apporter les évolutions et corrections issues du 
-            retour d'expérience.
+            Concevoir et développer un logiciel de gestion de stock complet en deux versions successives, avec une petite équipe. La V1 devait couvrir le cœur
+            du métier : gestion des stocks, création de lots, retours et avoirs. La V2 devait apporter les évolutions et corrections issues du retour
+            d'expérience.
           </p>
           <p>
-            L'enjeu principal était de remplacer les processus manuels par un système informatisé fiable 
-            tout en assurant l'interfaçage avec le logiciel de caisse existant, sans lequel la vente en 
-            magasin aurait été paralysée.
+            L'enjeu principal était de remplacer les processus manuels par un système informatisé fiable tout en assurant l'interfaçage avec le logiciel de
+            caisse existant, sans lequel la vente en magasin aurait été paralysée.
           </p>
         </>
       ),
@@ -634,45 +709,57 @@ export const caseStudies: Record<string, CaseStudy> = {
       content: (
         <>
           <p>
-            En tant qu'architecte et développeur, j'ai conçu l'ensemble de l'architecture Java/Struts 
-            avec Tomcat et SQL Server 2000. L'approche itérative en deux versions nous a permis de 
-            livrer rapidement un socle fonctionnel (V1), puis de l'enrichir avec le retour des 
-            utilisateurs (V2).
+            En tant qu'architecte et développeur, j'ai conçu l'ensemble de l'architecture Java/Struts avec Tomcat et SQL Server 2000. L'approche itérative en
+            deux versions nous a permis de livrer rapidement un socle fonctionnel (V1), puis de l'enrichir avec le retour des utilisateurs (V2).
           </p>
           <p>
-            L'interfaçage avec le logiciel de vente existant a été réalisé via SQL Server 2000, 
-            permettant une synchronisation bidirectionnelle des stocks, des prix et de la disponibilité 
-            des produits entre le magasin et l'entrepôt.
+            L'interfaçage avec le logiciel de vente existant a été réalisé via SQL Server 2000, permettant une synchronisation bidirectionnelle des stocks, des
+            prix et de la disponibilité des produits entre le magasin et l'entrepôt.
           </p>
         </>
       ),
       image: { src: '/img/or/b.webp' },
     },
     architecture: {
-      description: 'Application Java / Struts avec Tomcat comme serveur d\'application. Base de données SQL Server 2000 pour la persistance. Développement avec VisualAge for Java et Qwin. Interfaçage POS avec le logiciel de vente existant via SQL Server. Architecture simple mais robuste, adaptée à une PME.',
+      description:
+        "Application Java / Struts avec Tomcat comme serveur d'application. Base de données SQL Server 2000 pour la persistance. Développement avec VisualAge for Java et Qwin. Interfaçage POS avec le logiciel de vente existant via SQL Server. Architecture simple mais robuste, adaptée à une PME.",
       techs: ['Java', 'Struts', 'Tomcat', 'SQL Server 2000', 'VisualAge for Java', 'Qwin'],
       image: { src: '/img/or/c.webp' },
     },
     highlights: [
-      { emoji: '📦', title: 'Gestion en Temps Réel', description: 'Surveillance et enregistrement des mouvements de stock en temps réel, permettant une réactivité accrue face aux imprévus.' },
-      { emoji: '🏷️', title: 'Lots par Codes-Barres', description: 'Création et suivi de lots de produits via codes-barres, facilitant l\'identification et la traçabilité.' },
+      {
+        emoji: '📦',
+        title: 'Gestion en Temps Réel',
+        description: 'Surveillance et enregistrement des mouvements de stock en temps réel, permettant une réactivité accrue face aux imprévus.',
+      },
+      {
+        emoji: '🏷️',
+        title: 'Lots par Codes-Barres',
+        description: "Création et suivi de lots de produits via codes-barres, facilitant l'identification et la traçabilité.",
+      },
       { emoji: '🔄', title: 'Retours & Avoirs', description: 'Gestion complète des retours et avoirs, avec mise à jour automatique des niveaux de stock.' },
-      { emoji: '🛒', title: 'Interfaçage POS', description: 'Synchronisation bidirectionnelle entre le système de stock et le logiciel de caisse, garantissant la cohérence des données.' },
-      { emoji: '📈', title: 'Deux Versions Itératives', description: 'Livraison en deux versions : V1 pour le socle fonctionnel, V2 pour les évolutions issues du retour d\'expérience utilisateur.' },
+      {
+        emoji: '🛒',
+        title: 'Interfaçage POS',
+        description: 'Synchronisation bidirectionnelle entre le système de stock et le logiciel de caisse, garantissant la cohérence des données.',
+      },
+      {
+        emoji: '📈',
+        title: 'Deux Versions Itératives',
+        description: "Livraison en deux versions : V1 pour le socle fonctionnel, V2 pour les évolutions issues du retour d'expérience utilisateur.",
+      },
     ],
     lessons: {
       title: 'Leçons Apprises',
       content: (
         <>
           <p>
-            Ce projet m'a appris l'importance de l'architecture logicielle pour une PME : une solution 
-            trop complexe aurait été impossible à maintenir, une solution trop simple n'aurait pas répondu 
-            aux besoins. L'équilibre est subtil.
+            Ce projet m'a appris l'importance de l'architecture logicielle pour une PME : une solution trop complexe aurait été impossible à maintenir, une
+            solution trop simple n'aurait pas répondu aux besoins. L'équilibre est subtil.
           </p>
           <p>
-            L'approche itérative en deux versions a été un choix judicieux. Livrer la V1 rapidement 
-            a permis aux utilisateurs de s'approprier l'outil et de formuler des retours précis qui ont 
-            guidé le développement de la V2.
+            L'approche itérative en deux versions a été un choix judicieux. Livrer la V1 rapidement a permis aux utilisateurs de s'approprier l'outil et de
+            formuler des retours précis qui ont guidé le développement de la V2.
           </p>
         </>
       ),

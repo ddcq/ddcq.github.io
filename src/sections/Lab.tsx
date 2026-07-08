@@ -3,7 +3,7 @@
 import Section from '../components/Section'
 import LabCard from '../components/LabCard'
 import { useReveal } from '../hooks/useReveal'
-import { labs } from '../../data/labs'
+import { labs } from '@/data/labs'
 
 export default function Lab() {
   const { ref, revealed } = useReveal()
