@@ -9,7 +9,7 @@ export const caseStudies: Record<string, CaseStudy> = {
       role: 'Lead Fullstack Developer',
       company: 'Evenium',
       period: "Juin 2017 - Aujourd'hui",
-      image: '/img/ev/e.jpg',
+      image: '/img/ev/a.webp',
       context: 'Événementiel',
     },
     overview: {
@@ -41,7 +41,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           </p>
         </>
       ),
-      image: { src: '/img/ev/a.jpg' },
+      image: { src: '/img/ev/b.webp' },
     },
     solution: {
       title: 'Notre Approche',
@@ -158,7 +158,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           </p>
         </>
       ),
-      image: { src: '/img/te/a.jpeg' },
+      image: { src: '/img/te/a.webp' },
     },
     solution: {
       title: 'Notre Approche',
@@ -179,13 +179,13 @@ export const caseStudies: Record<string, CaseStudy> = {
           </p>
         </>
       ),
-      image: { src: '/img/te/b.jpeg' },
+      image: { src: '/img/te/b.webp' },
     },
     architecture: {
       description:
         'Deux architectures distinctes. iTex : AngularJS 1.4, Java 7 / JBoss 6, Oracle 11g avec Case 360. Texi Mobile : Angular 2, Node.js, base NoSQL embarquée, Electron pour le déploiement desktop cross-platform. Tests unitaires avec Jasmine, tests fonctionnels avec Fitnesse. Méthodologie Kanban avec déploiement continu.',
       techs: ['AngularJS 1.4', 'Angular 2', 'Node.js', 'Java 7', 'JBoss 6', 'Oracle 11g', 'Electron', 'NoSQL', 'Bootstrap', 'Jasmine', 'Fitnesse'],
-      image: { src: '/img/te/c.jpeg' },
+      image: { src: '/img/te/c.webp' },
     },
     highlights: [
       {
@@ -702,7 +702,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           </p>
         </>
       ),
-      image: { src: '/img/or/a.jpeg' },
+      image: { src: '/img/or/aw.webp' },
     },
     solution: {
       title: 'Notre Approche',
