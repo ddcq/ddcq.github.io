@@ -61,13 +61,13 @@ export const caseStudies: Record<string, CaseStudy> = {
           </p>
         </>
       ),
-      image: { src: '/img/ev/f.jpg' },
+      image: { src: '/img/ev/c.webp' },
     },
     architecture: {
       description:
         'Architecture microservices progressive. Frontend React 16 / Redux, backend Node.js pour les nouveaux modules, Java 7 / JBoss 6 legacy en cours de remplacement. API REST pour la communication entre services, Oracle 11g pour la persistance. Pipeline CI/CD avec Jenkins et Circle-CI pour les déploiements continus.',
       techs: ['React 16', 'Redux', 'Node.js', 'Java 7', 'JBoss 6', 'Oracle 11g', 'Material-UI', 'Git', 'Jenkins', 'Circle-CI'],
-      image: { src: '/img/ev/meev.jpg' },
+      image: { src: '/img/ev/ev1.webp' },
     },
     highlights: [
       {
@@ -486,7 +486,7 @@ export const caseStudies: Record<string, CaseStudy> = {
           </p>
         </>
       ),
-      image: { src: '/img/af/avion4.webp' },
+      image: { src: '/img/af/af2.webp' },
     },
     solution: {
       title: 'Notre Approche',
@@ -503,13 +503,13 @@ export const caseStudies: Record<string, CaseStudy> = {
           </p>
         </>
       ),
-      image: { src: '/img/af/avion1.webp' },
+      image: { src: '/img/af/af3.webp' },
     },
     architecture: {
       description:
         "Application Java / Struts développée avec WebSphere Studio Application Developer. Serveur Tomcat pour l'exécution, IMS Connect pour l'interfaçage avec les systèmes legacy d'Air France, base Derby pour le stockage embarqué. Jpedal intégré comme visualiseur PDF. Communication Ajax pour les interactions fluides.",
       techs: ['Java', 'Struts', 'WebSphere', 'Tomcat', 'IMS Connect', 'Derby', 'Ajax', 'JMX', 'Jpedal'],
-      image: { src: '/img/af/avion2.jpg' },
+      image: { src: '/img/af/af4.webp' },
     },
     highlights: [
       {
