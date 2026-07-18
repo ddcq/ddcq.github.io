@@ -170,6 +170,10 @@ body {
   outline-offset: 2px;
 }
 
+.nav-link--active {
+  color: oklch(var(--bc) / 0.9);
+}
+
 /* ── Hero background layers ─────────────────────────────── */
 .hero-grid {
   background-image:

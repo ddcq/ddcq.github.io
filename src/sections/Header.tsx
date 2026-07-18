@@ -15,7 +15,11 @@ const NAV_LINKS = [
 
 export default function Header() {
   const [visible, setVisible] = useState(false)
+  const [active, setActive] = useState('#presentation')
   const menuRef = useRef<HTMLUListElement>(null)
+  const navRef = useRef<HTMLDivElement>(null)
+  const linkRefs = useRef<Map<string, HTMLAnchorElement>>(new Map())
+  const indicatorRef = useRef<HTMLSpanElement>(null)
 
   const toggleMenu = () => {
     if (document.activeElement === menuRef.current) {
@@ -23,6 +27,51 @@ export default function Header() {
     }
   }
 
+  /* ── Track active section via IntersectionObserver ── */
+  useEffect(() => {
+    const ids = NAV_LINKS.map((l) => l.href.slice(1))
+    const sections = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[]
+    if (!sections.length) return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActive('#' + entry.target.id)
+            break
+          }
+        }
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    )
+    sections.forEach((s) => observer.observe(s))
+    return () => observer.disconnect()
+  }, [])
+
+  /* ── Move indicator to active link ── */
+  useEffect(() => {
+    const link = linkRefs.current.get(active)
+    const indicator = indicatorRef.current
+    if (!link || !indicator) return
+
+    indicator.style.width = `${link.offsetWidth}px`
+    indicator.style.left = `${link.offsetLeft}px`
+  }, [active])
+
+  /* ── Recalculate on resize ── */
+  useEffect(() => {
+    const onResize = () => {
+      const link = linkRefs.current.get(active)
+      const indicator = indicatorRef.current
+      if (!link || !indicator) return
+      indicator.style.width = `${link.offsetWidth}px`
+      indicator.style.left = `${link.offsetLeft}px`
+    }
+    window.addEventListener('resize', onResize)
+    return () => window.removeEventListener('resize', onResize)
+  }, [active])
+
+  /* ── Header show/hide on hero ── */
   useEffect(() => {
     const hero = document.getElementById('presentation')
     if (!hero) return
@@ -86,10 +135,20 @@ export default function Header() {
           />
         </div>
 
-        {/* ── Center: nav links (desktop) ── */}
-        <div className="navbar-center hidden lg:flex items-center gap-0.5">
+        {/* ── Center: nav links (desktop) with sliding indicator ── */}
+        <div ref={navRef} className="navbar-center hidden lg:flex items-center gap-0.5 relative">
+          <span
+            ref={indicatorRef}
+            className="absolute top-0 bottom-0 rounded-full border border-base-content/15 bg-base-content/5 transition-all duration-300 ease-out pointer-events-none"
+          />
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="nav-link">
+            <a
+              key={link.href}
+              href={link.href}
+              ref={(el) => { if (el) linkRefs.current.set(link.href, el) }}
+              onClick={() => setActive(link.href)}
+              className={cx('nav-link', active === link.href && 'nav-link--active')}
+            >
               {link.label}
             </a>
           ))}
