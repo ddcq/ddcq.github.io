@@ -71,7 +71,7 @@ export default function WhyIBuild() {
   const { ref: quoteRef, revealed: quoteRevealed } = useReveal()
 
   return (
-    <section className="relative overflow-hidden py-[180px]">
+    <section id="about" className="relative overflow-hidden py-[180px]">
       {/* Halo */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] pointer-events-none"

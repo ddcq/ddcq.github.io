@@ -1,21 +1,27 @@
 'use client'
 import { Icon } from '@/components/Icon'
-import { ReactNode, useEffect, useState } from 'react'
+import { ReactNode, useEffect, useRef, useState } from 'react'
 import cx from '@/utils/classnames'
 import ClockSvg from './Clock'
 
 const NAV_LINKS = [
   { href: '#presentation', label: 'Home' },
-  { href: '#philosophy', label: 'Philosophie' },
-  { href: '#skills', label: 'Compétences' },
-  { href: '#society', label: 'Carrière' },
-  { href: '#education', label: 'Formation' },
   { href: '#portfolio', label: 'Projets' },
+  { href: '#lab', label: 'Lab' },
+  { href: '#society', label: 'Carrière' },
   { href: '#about', label: 'À propos' },
+  { href: '#contact', label: 'Contact' },
 ]
 
 export default function Header() {
   const [visible, setVisible] = useState(false)
+  const menuRef = useRef<HTMLUListElement>(null)
+
+  const toggleMenu = () => {
+    if (document.activeElement === menuRef.current) {
+      menuRef.current?.blur()
+    }
+  }
 
   useEffect(() => {
     const hero = document.getElementById('presentation')
@@ -40,30 +46,32 @@ export default function Header() {
       )}
       style={{ maxWidth: '1280px', width: 'calc(100% - 32px)' }}
     >
-      <nav className="ds-nav flex items-center justify-between h-16 px-4 select-none">
+      <nav className="ds-nav navbar h-16 px-4 select-none">
 
-        {/* ── Left: logo + hamburger ── */}
-        <div className="flex items-center gap-2">
-          <div className="dropdown">
+        {/* ── Left: burger + portrait ── */}
+        <div className="navbar-start">
+          <div className="dropdown lg:hidden">
             <div
               tabIndex={0}
               role="button"
               aria-label="Menu de navigation"
-              className="flex items-center justify-center w-10 h-10 rounded-full hover:bg-base-content/10 transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
+              onClick={toggleMenu}
+              className="btn btn-ghost btn-circle"
             >
-              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-base-content/70" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h7" />
               </svg>
             </div>
             <ul
-              tabIndex={0}
-              className="menu menu-lg dropdown-content mt-3 z-[1] w-56 rounded-2xl border border-base-content/10 bg-base-200/90 backdrop-blur-xl p-2 shadow-xl space-y-0.5"
+              ref={menuRef}
+              tabIndex={-1}
+              className="menu menu-lg dropdown-content bg-base-200/90 backdrop-blur-xl rounded-box z-1 mt-3 w-72 p-3 shadow-xl space-y-1"
             >
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-base-content/60 hover:text-base-content/90 hover:bg-base-content/10 rounded-xl px-3 py-2 transition-colors duration-250"
+                    className="text-base text-base-content/60 hover:text-base-content/90 hover:bg-base-content/10 rounded-xl px-4 py-3 min-h-[48px] transition-colors duration-250"
                   >
                     {link.label}
                   </a>
@@ -79,7 +87,7 @@ export default function Header() {
         </div>
 
         {/* ── Center: nav links (desktop) ── */}
-        <div className="hidden lg:flex items-center gap-0.5">
+        <div className="navbar-center hidden lg:flex items-center gap-0.5">
           {NAV_LINKS.map((link) => (
             <a key={link.href} href={link.href} className="nav-link">
               {link.label}
@@ -88,9 +96,23 @@ export default function Header() {
         </div>
 
         {/* ── Right: actions ── */}
-        <div className="flex items-center gap-0.5">
-          <IconButton href="/theme-selector" ariaLabel="Thèmes" iconSvg={<PaletteSvg />} />
-          <IconButton href="/clock" ariaLabel="Horloge" iconSvg={<ClockSvg />} />
+        <div className="navbar-end">
+          <a
+            href="/theme-selector"
+            aria-label="Thèmes"
+            className="btn btn-ghost btn-circle"
+          >
+            <PaletteSvg />
+          </a>
+          <a
+            href="/clock"
+            aria-label="Horloge"
+            className="btn btn-ghost btn-circle"
+          >
+            <Icon className="fill-current" width={18} height={18}>
+              <ClockSvg />
+            </Icon>
+          </a>
         </div>
       </nav>
     </header>
@@ -108,19 +130,5 @@ function PaletteSvg() {
       <circle cx="12" cy="3" r="0.5" fill="currentColor" stroke="none" />
       <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.4-.2-.3-.3-.6-.3-1 0-1.1.9-2 2-2h2c3.3 0 6-2.7 6-6 0-4.4-3.6-8-8-8z" />
     </svg>
-  )
-}
-
-function IconButton({ href, iconSvg, ariaLabel }: { href: string; iconSvg: ReactNode; ariaLabel: string }) {
-  return (
-    <a
-      href={href}
-      aria-label={ariaLabel}
-      className="flex items-center justify-center w-10 h-10 rounded-full text-base-content/50 hover:text-base-content/90 hover:bg-base-content/10 transition-all duration-250 focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-2"
-    >
-      <Icon className="fill-current" width={18} height={18}>
-        {iconSvg}
-      </Icon>
-    </a>
   )
 }
