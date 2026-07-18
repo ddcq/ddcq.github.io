@@ -12,13 +12,14 @@ export interface Lab {
 
 export const labs: Lab[] = [
   {
-    id: 'head-tracking-ski',
-    title: 'Head Tracking Ski Engine',
+    id: 'headgames',
+    title: 'HeadGames',
     description:
-      'Moteur de jeu de ski contrôlé par les mouvements de tête utilisant PixiJS, MatterJS et la vision par ordinateur afin de proposer une nouvelle façon d\'interagir avec un jeu.',
+      'Deux jeux 3D immersifs exploitant le suivi de tête via webcam (MediaPipe) et rendu Three.js : un jeu de tir arcade et un labyrinthe 3D procédural.',
     status: 'prototype',
-    technologies: ['PixiJS', 'MatterJS', 'TensorFlow', 'Computer Vision'],
-    icon: 'head-tracking',
+    technologies: ['Three.js', 'MediaPipe', 'Vite', 'TypeScript'],
+    icon: 'headgames',
+    link: 'https://ddcq.github.io/tank-3d/',
   },
   {
     id: 'oracle-asgard',
@@ -28,6 +29,7 @@ export const labs: Lab[] = [
     status: 'released',
     technologies: ['Flutter', 'Android', 'Firebase'],
     icon: 'oracle',
+    link: 'https://ddcq.github.io/oracle/',
   },
   {
     id: 'ai-voice-assistant',

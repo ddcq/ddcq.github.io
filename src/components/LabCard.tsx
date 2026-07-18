@@ -7,13 +7,10 @@ import cx from '../utils/classnames'
 import { ReactNode } from 'react'
 
 const labIcons: Record<string, ReactNode> = {
-  'head-tracking': (
+  'headgames': (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-full h-full">
-      <path d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-      <circle cx="12" cy="8.5" r="1" fill="currentColor" stroke="none" />
-      <path d="M17 9.5a1.5 1.5 0 0 0-1.5-1.5" strokeLinecap="round" />
-      <path d="M7 9.5A1.5 1.5 0 0 1 8.5 8" strokeLinecap="round" />
-      <path d="M12 13v2" strokeLinecap="round" />
+      <path d="M21 7.5l-2.25-1.313M21 7.5v2.25m0-2.25l-2.25 1.313M3 7.5l2.25-1.313M3 7.5l2.25 1.313M3 7.5v2.25m9 3l2.25-1.313M12 12.75l-2.25-1.313M12 12.75V15m0 6.75l2.25-1.313M12 21.75V19.5m0 2.25l-2.25-1.313m0-16.875L12 2.25l2.25 1.313M21 14.25v2.25l-2.25 1.313m-13.5 0L3 16.5v-2.25" />
+      <circle cx="12" cy="12" r="3" />
     </svg>
   ),
   'ai-workspace': (
@@ -105,6 +102,8 @@ export default function LabCard({ lab, index, revealed }: LabCardProps) {
         <div className="pt-1">
           <a
             href={lab.link || '#'}
+            target={lab.link?.startsWith('http') ? '_blank' : undefined}
+            rel={lab.link?.startsWith('http') ? 'noopener noreferrer' : undefined}
             className="ds-link text-body-sm inline-flex items-center gap-1.5"
           >
             Learn more
