@@ -8,13 +8,8 @@ import { ParallaxBanner, ParallaxBannerLayer } from 'react-scroll-parallax'
 
 function HeroImage({ image }: { image: CaseStudyImage }) {
   return (
-    <ParallaxBanner className="min-h-[60vh] lg:min-h-screen">
-      <ParallaxBannerLayer
-        image={image.src}
-        speed={-50}
-        expanded={false}
-        scale={[0.9, 1.6]}
-      />
+    <ParallaxBanner className="min-h-[80vw] lg:min-h-screen">
+      <ParallaxBannerLayer image={image.src} speed={-50} expanded={false} scale={[0.9, 1.6]} />
       <div className="absolute inset-0 bg-gradient-to-t from-base-100 via-base-100/40 to-transparent" />
     </ParallaxBanner>
   )
@@ -46,11 +41,7 @@ export default function CaseStudyLayout({ study }: { study: CaseStudy }) {
         {study.solution.content}
       </Section>
 
-      <ArchitectureSection
-        description={study.architecture.description}
-        techs={study.architecture.techs}
-        image={study.architecture.image}
-      />
+      <ArchitectureSection description={study.architecture.description} techs={study.architecture.techs} image={study.architecture.image} />
 
       <HighlightsSection highlights={study.highlights} />
 
@@ -67,24 +58,13 @@ function Hero({ study }: { study: CaseStudy }) {
   return (
     <>
       <ParallaxBanner className="min-h-[70vh] lg:min-h-screen">
-        <ParallaxBannerLayer
-          image={study.hero.image}
-          speed={-60}
-          expanded={false}
-          scale={[1, 1.8]}
-        />
+        <ParallaxBannerLayer image={study.hero.image} speed={-60} expanded={false} scale={[1, 1.8]} />
         <div className="absolute inset-0 bg-gradient-to-t from-base-100 via-base-100/50 to-base-100/20" />
         <div className="absolute inset-0 flex flex-col items-center justify-center px-4">
           <div className="max-w-4xl mx-auto text-center">
-            <p className="text-body-sm uppercase tracking-widest text-base-content/50 mb-4">
-              {study.hero.context}
-            </p>
-            <h1 className="text-display text-base-content mb-6 leading-tight">
-              {study.hero.title}
-            </h1>
-            <p className="text-heading-1 text-base-content/80 mb-8 max-w-2xl mx-auto">
-              {study.hero.tagline}
-            </p>
+            <p className="text-body-sm uppercase tracking-widest text-base-content/50 mb-4">{study.hero.context}</p>
+            <h1 className="text-display text-base-content mb-6 leading-tight">{study.hero.title}</h1>
+            <p className="text-heading-1 text-base-content/80 mb-8 max-w-2xl mx-auto">{study.hero.tagline}</p>
             <div className="flex flex-wrap justify-center gap-6 text-body-sm text-base-content/60">
               <span className="flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-primary" />
@@ -111,37 +91,19 @@ function Hero({ study }: { study: CaseStudy }) {
   )
 }
 
-function Section({
-  title,
-  children,
-  image,
-}: {
-  title?: string
-  children: React.ReactNode
-  image?: CaseStudyImage
-}) {
+function Section({ title, children, image }: { title?: string; children: React.ReactNode; image?: CaseStudyImage }) {
   return (
     <section>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-20 lg:py-32">
         {title && <h2 className="ds-section-title mb-8">{title}</h2>}
-        <div className="text-body text-base-content/70 leading-relaxed space-y-4 max-w-4xl">
-          {children}
-        </div>
+        <div className="text-body text-base-content/70 leading-relaxed space-y-4 max-w-4xl">{children}</div>
       </div>
       {image && <HeroImage image={image} />}
     </section>
   )
 }
 
-function ArchitectureSection({
-  description,
-  techs,
-  image,
-}: {
-  description: string
-  techs: string[]
-  image?: CaseStudyImage
-}) {
+function ArchitectureSection({ description, techs, image }: { description: string; techs: string[]; image?: CaseStudyImage }) {
   return (
     <section>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-20 lg:py-32">
@@ -151,15 +113,10 @@ function ArchitectureSection({
             <p>{description}</p>
           </div>
           <div>
-            <h3 className="text-heading-2 font-semibold text-base-content mb-4">
-              Stack Technique
-            </h3>
+            <h3 className="text-heading-2 font-semibold text-base-content mb-4">Stack Technique</h3>
             <div className="flex flex-wrap gap-2">
               {techs.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-3 py-1.5 text-body-sm font-medium rounded-full bg-base-200 text-base-content/80 border border-base-content/10"
-                >
+                <span key={tech} className="px-3 py-1.5 text-body-sm font-medium rounded-full bg-base-200 text-base-content/80 border border-base-content/10">
                   {tech}
                 </span>
               ))}
@@ -172,27 +129,16 @@ function ArchitectureSection({
   )
 }
 
-function HighlightsSection({
-  highlights,
-}: {
-  highlights: CaseStudy['highlights']
-}) {
+function HighlightsSection({ highlights }: { highlights: CaseStudy['highlights'] }) {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-20 lg:py-32">
       <h2 className="ds-section-title mb-12">Points Clés</h2>
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {highlights.map((h, i) => (
-          <div
-            key={i}
-            className="ds-card p-6 flex flex-col gap-3"
-          >
+          <div key={i} className="ds-card p-6 flex flex-col gap-3">
             <span className="text-3xl">{h.emoji}</span>
-            <h3 className="text-heading-3 font-semibold text-base-content">
-              {h.title}
-            </h3>
-            <p className="text-body text-base-content/60 leading-relaxed">
-              {h.description}
-            </p>
+            <h3 className="text-heading-3 font-semibold text-base-content">{h.title}</h3>
+            <p className="text-body text-base-content/60 leading-relaxed">{h.description}</p>
           </div>
         ))}
       </div>
@@ -203,27 +149,15 @@ function HighlightsSection({
 function NextProject({ next }: { next: CaseStudy['next'] }) {
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-12 py-20 lg:py-32 border-t border-base-content/10">
-      <p className="text-body-sm uppercase tracking-widest text-base-content/40 mb-4 text-center">
-        Étude de cas suivante
-      </p>
-      <Link
-        href={`/${next.slug}`}
-        className="group block"
-      >
+      <p className="text-body-sm uppercase tracking-widest text-base-content/40 mb-4 text-center">Étude de cas suivante</p>
+      <Link href={`/${next.slug}`} className="group block">
         <div className="relative overflow-hidden rounded-2xl min-h-[40vh] lg:min-h-[50vh]">
           <ParallaxBanner className="absolute inset-0">
-            <ParallaxBannerLayer
-              image={next.image}
-              speed={-30}
-              expanded={false}
-              scale={[1, 1.3]}
-            />
+            <ParallaxBannerLayer image={next.image} speed={-30} expanded={false} scale={[1, 1.3]} />
           </ParallaxBanner>
           <div className="absolute inset-0 bg-gradient-to-t from-base-100 via-base-100/40 to-transparent" />
           <div className="absolute inset-0 flex flex-col items-center justify-center">
-            <h3 className="text-heading-1 font-bold text-base-content text-center group-hover:scale-105 transition-transform duration-500">
-              {next.title}
-            </h3>
+            <h3 className="text-heading-1 font-bold text-base-content text-center group-hover:scale-105 transition-transform duration-500">{next.title}</h3>
             <span className="mt-4 inline-flex items-center gap-2 text-primary text-body font-medium group-hover:gap-4 transition-all duration-300">
               Voir l'étude de cas
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
