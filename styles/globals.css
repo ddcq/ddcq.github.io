@@ -1,6 +1,12 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
+@plugin "@tailwindcss/typography";
+@plugin "tailwind-fluid-typography";
+@plugin "tailwindcss-fluid-spacing";
+@plugin "daisyui" {
+  themes: dark --default, light, aqua, black, bumblebee, cmyk, corporate, cupcake, cyberpunk, dracula, emerald, fantasy, forest, garden, halloween, lofi, luxury, nord, autumn, business, acid, lemonade, night, coffee, winter, dim, sunset, caramellatte, abyss, silk, wireframe, pastel, retro, valentine, synthwave;
+  logs: false;
+}
 
 /* ── Motion tokens ───────────────────────────────────────── */
 :root {
@@ -59,7 +65,7 @@
 }
 
 .glow-hover:hover {
-  box-shadow: 0 0 24px oklch(var(--p) / 0.08);
+  box-shadow: 0 0 24px color-mix(in oklch, var(--color-primary) 8%, transparent);
 }
 
 /* prefers-reduced-motion */
@@ -87,8 +93,8 @@ html {
 }
 
 body {
-  background: oklch(var(--b1));
-  color: oklch(var(--bc));
+  background: var(--color-base-100);
+  color: var(--color-base-content);
 }
 
 /* ── Visual depth levels ───────────────────────────────────
@@ -107,8 +113,8 @@ body {
   pointer-events: none;
   z-index: 1;
   background-image:
-    linear-gradient(oklch(var(--bc) / 0.02) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(var(--bc) / 0.02) 1px, transparent 1px);
+    linear-gradient(color-mix(in oklch, var(--color-base-content) 2%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--color-base-content) 2%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
@@ -119,8 +125,8 @@ body {
   pointer-events: none;
   z-index: 2;
   background:
-    radial-gradient(ellipse 60% 50% at 80% 20%, oklch(var(--p) / 0.08), transparent 55%),
-    radial-gradient(ellipse 50% 50% at 20% 80%, oklch(var(--s) / 0.05), transparent 55%);
+    radial-gradient(ellipse 60% 50% at 80% 20%, color-mix(in oklch, var(--color-primary) 8%, transparent), transparent 55%),
+    radial-gradient(ellipse 50% 50% at 20% 80%, color-mix(in oklch, var(--color-secondary) 5%, transparent), transparent 55%);
 }
 
 /* Level 3 — noise texture */
@@ -137,10 +143,10 @@ body {
 
 /* ── Floating nav ── Level 4 ─────────────────────────────── */
 .ds-nav {
-  background: oklch(var(--b2) / 0.72);
+  background: color-mix(in oklch, var(--color-base-200) 72%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid oklch(var(--bc) / 0.08);
+  border: 1px solid color-mix(in oklch, var(--color-base-content) 8%, transparent);
   border-radius: 999px;
   box-shadow: 0 4px 24px rgba(0, 0, 0, 0.1);
   transition: box-shadow var(--duration-slow) ease-out;
@@ -155,30 +161,30 @@ body {
   border-radius: 999px;
   font-size: 0.875rem;
   font-weight: 500;
-  color: oklch(var(--bc) / 0.55);
+  color: color-mix(in oklch, var(--color-base-content) 55%, transparent);
   transition: all var(--duration-base) ease-out;
   white-space: nowrap;
 }
 
 .nav-link:hover {
-  color: oklch(var(--bc) / 0.9);
-  background: oklch(var(--bc) / 0.05);
+  color: color-mix(in oklch, var(--color-base-content) 90%, transparent);
+  background: color-mix(in oklch, var(--color-base-content) 5%, transparent);
 }
 
 .nav-link:focus-visible {
-  outline: 2px solid oklch(var(--p));
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
 .nav-link--active {
-  color: oklch(var(--bc) / 0.9);
+  color: color-mix(in oklch, var(--color-base-content) 90%, transparent);
 }
 
 /* ── Hero background layers ─────────────────────────────── */
 .hero-grid {
   background-image:
-    linear-gradient(to right, oklch(var(--bc) / 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(var(--bc) / 0.03) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklch, var(--color-base-content) 3%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklch, var(--color-base-content) 3%, transparent) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 60% 50% at center, black 30%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse 60% 50% at center, black 30%, transparent 70%);
@@ -187,7 +193,7 @@ body {
 .hero-glow {
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, oklch(var(--p) / 0.05) 0%, transparent 60%);
+  background: radial-gradient(circle, color-mix(in oklch, var(--color-primary) 5%, transparent) 0%, transparent 60%);
   pointer-events: none;
 }
 
@@ -206,7 +212,7 @@ body {
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, oklch(var(--p) / 0.18), transparent 70%);
+  background: radial-gradient(circle, color-mix(in oklch, var(--color-primary) 18%, transparent), transparent 70%);
   filter: blur(80px);
   pointer-events: none;
   z-index: -1;
@@ -218,8 +224,8 @@ body {
   border-radius: 9999px;
   background: radial-gradient(
     circle at center,
-    oklch(var(--p) / 0.10) 0%,
-    oklch(var(--p) / 0.04) 30%,
+    color-mix(in oklch, var(--color-primary) 10%, transparent) 0%,
+    color-mix(in oklch, var(--color-primary) 4%, transparent) 30%,
     transparent 65%
   );
   pointer-events: none;
@@ -242,9 +248,9 @@ body {
   border-radius: 9999px;
   background: linear-gradient(
     135deg,
-    oklch(var(--p) / 0.12) 0%,
+    color-mix(in oklch, var(--color-primary) 12%, transparent) 0%,
     transparent 40%,
-    oklch(var(--s) / 0.06) 100%
+    color-mix(in oklch, var(--color-secondary) 6%, transparent) 100%
   );
   pointer-events: none;
 }
@@ -252,8 +258,8 @@ body {
 /* ── ds-card ── Level 3 ──────────────────────────────────── */
 @layer components {
   .ds-card {
-    background: oklch(var(--b2));
-    border: 1px solid oklch(var(--bc) / 0.06);
+    background: var(--color-base-200);
+    border: 1px solid color-mix(in oklch, var(--color-base-content) 6%, transparent);
     border-radius: 24px;
     box-shadow:
       0 1px 4px rgba(0, 0, 0, 0.10),
@@ -267,14 +273,14 @@ body {
   }
 
   .ds-card:focus-visible {
-    outline: 2px solid oklch(var(--p));
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 
   .ds-card:hover {
     transform: translateY(-3px);
-    background: oklch(var(--b3));
-    border-color: oklch(var(--bc) / 0.10);
+    background: var(--color-base-300);
+    border-color: color-mix(in oklch, var(--color-base-content) 10%, transparent);
     box-shadow:
       0 4px 12px rgba(0, 0, 0, 0.14),
       0 16px 36px rgba(0, 0, 0, 0.18);
@@ -295,27 +301,27 @@ body {
   }
 
   .ds-btn-primary {
-    background: oklch(var(--p));
-    color: oklch(var(--pc));
+    background: var(--color-primary);
+    color: var(--color-primary-content);
     padding: 14px 28px;
-    box-shadow: 0 8px 20px oklch(var(--p) / 0.25);
+    box-shadow: 0 8px 20px color-mix(in oklch, var(--color-primary) 25%, transparent);
   }
 
   .ds-btn-primary:focus-visible,
   .ds-btn-ghost:focus-visible {
-    outline: 2px solid oklch(var(--p));
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 
   .ds-btn-primary:hover {
     transform: translateY(-2px);
-    background: color-mix(in oklch, oklch(var(--p)), oklch(var(--pc)) 20%);
+    background: color-mix(in oklch, var(--color-primary) 80%, var(--color-primary-content));
   }
 
   .ds-btn-ghost {
     background: transparent;
-    border: 1px solid oklch(var(--bc) / 0.10);
-    color: oklch(var(--bc));
+    border: 1px solid color-mix(in oklch, var(--color-base-content) 10%, transparent);
+    color: var(--color-base-content);
     padding: 14px 28px;
   }
 
@@ -330,20 +336,20 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: oklch(var(--b3));
-    border: 1px solid oklch(var(--bc) / 0.05);
-    color: oklch(var(--bc) / 0.6);
+    background: var(--color-base-300);
+    border: 1px solid color-mix(in oklch, var(--color-base-content) 5%, transparent);
+    color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
     transition: all var(--duration-base) ease-out;
   }
 
   .ds-btn-icon:hover {
-    background: oklch(var(--b3));
-    color: oklch(var(--bc));
-    border-color: oklch(var(--bc) / 0.10);
+    background: var(--color-base-300);
+    color: var(--color-base-content);
+    border-color: color-mix(in oklch, var(--color-base-content) 10%, transparent);
   }
 
   .ds-btn-icon:focus-visible {
-    outline: 2px solid oklch(var(--p));
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 
@@ -355,21 +361,21 @@ body {
     border-radius: 999px;
     font-size: 0.85rem;
     font-weight: 500;
-    color: oklch(var(--bc) / 0.6);
-    background: oklch(var(--bc) / 0.04);
-    border: 1px solid oklch(var(--bc) / 0.06);
+    color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
+    background: color-mix(in oklch, var(--color-base-content) 4%, transparent);
+    border: 1px solid color-mix(in oklch, var(--color-base-content) 6%, transparent);
     white-space: nowrap;
     transition: all var(--duration-base) ease-out;
   }
 
   .ds-badge:hover {
-    background: oklch(var(--bc) / 0.06);
-    border-color: oklch(var(--bc) / 0.10);
-    color: oklch(var(--bc));
+    background: color-mix(in oklch, var(--color-base-content) 6%, transparent);
+    border-color: color-mix(in oklch, var(--color-base-content) 10%, transparent);
+    color: var(--color-base-content);
   }
 
   .ds-badge:focus-visible {
-    outline: 2px solid oklch(var(--p));
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
 
@@ -379,12 +385,12 @@ body {
     font-weight: 600;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: oklch(var(--bc) / 0.6);
+    color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
   }
 
   /* ── ds-link ─────────────────────────────────────────────── */
   .ds-link {
-    color: oklch(var(--p));
+    color: var(--color-primary);
     transition: all var(--duration-base) ease-out;
     position: relative;
   }
@@ -396,7 +402,7 @@ body {
     left: 0;
     width: 100%;
     height: 1px;
-    background: oklch(var(--p) / 0.4);
+    background: color-mix(in oklch, var(--color-primary) 40%, transparent);
     transform: scaleX(0);
     transition: transform var(--duration-base) ease-out;
     transform-origin: left;
@@ -407,7 +413,7 @@ body {
   }
 
   .ds-link:focus-visible {
-    outline: 2px solid oklch(var(--p));
+    outline: 2px solid var(--color-primary);
     outline-offset: 2px;
     border-radius: 2px;
   }
@@ -415,7 +421,7 @@ body {
   /* ── ds-section ─────────────────────────────────────────── */
   .ds-section {
     padding: 80px 0;
-    border-top: 1px solid oklch(var(--bc) / 0.04);
+    border-top: 1px solid color-mix(in oklch, var(--color-base-content) 4%, transparent);
   }
 
   @media (min-width: 768px) {
@@ -453,7 +459,7 @@ body {
     font-weight: 600;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: oklch(var(--bc) / 0.6);
+    color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
     margin-bottom: 16px;
   }
 
@@ -462,12 +468,12 @@ body {
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.15;
-    color: oklch(var(--bc));
+    color: var(--color-base-content);
   }
 
   .ds-section-subtitle {
     font-size: 1.1rem;
-    color: oklch(var(--bc) / 0.6);
+    color: color-mix(in oklch, var(--color-base-content) 60%, transparent);
     margin-top: 12px;
     max-width: 560px;
     margin-left: auto;

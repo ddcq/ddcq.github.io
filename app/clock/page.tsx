@@ -21,7 +21,7 @@ export default function Clock() {
   useInterval(shiftAllNumbers, 1000)
   return (
     <div className="w-screen h-screen flex items-center justify-center transform">
-      <div id="clock" className="flex gap-2 text-center fluid-3xl mt-vw-72">
+      <div id="clock" className="flex gap-2 text-center text-fluid-3xl mt-vw-72">
         {times(3)}
         {times(10)}
         <div>:</div>

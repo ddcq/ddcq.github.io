@@ -2,7 +2,7 @@
 
 import { useTheme } from '@/hooks/useTheme'
 import cx from '@/utils/classnames'
-import daisyThemes from 'daisyui/src/theming/themes'
+import daisyThemes from 'daisyui/theme/object'
 import { useRouter } from 'next/navigation'
 import { useMemo } from 'react'
 
@@ -12,11 +12,8 @@ export default function ThemeSelector() {
 
   const themes = useMemo(() => {
     return Object.entries(
-      Object.groupBy(
-        Object.entries(daisyThemes as Record<string, Record<string, string>>),
-        ([, theme]) => theme['color-scheme']
-      )
-    ) as [string, [string, Record<string, string>][]][]
+      Object.groupBy(Object.entries(daisyThemes), ([, theme]) => theme['color-scheme'])
+    ) as [string, [string, (typeof daisyThemes)[string]][]][]
   }, [])
 
   return (

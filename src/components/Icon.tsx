@@ -12,7 +12,7 @@ export function Icon({
 }: IconProps) {
   const child = Children.only(children)
   return (
-    cloneElement(child as React.ReactElement, {
+    cloneElement(child as React.ReactElement<ComponentPropsWithoutRef<'svg'>>, {
       className,
       'aria-hidden': 'true',
       focusable: 'false',
