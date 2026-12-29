@@ -4,27 +4,15 @@ const withBundleAnalyzer = require('@next/bundle-analyzer')({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-    output: 'export',
-    images: {
-      unoptimized: true,
-    },
-    turbopack: {
-      rules: {
-        '*.svg': {
-          loaders: ['@svgr/webpack'],
-          as: '*.js',
-        },
-      },
-    },
-    webpack(config) {
-      config.module.rules.push({
-        test: /\.svg$/i,
-        issuer: /\.[jt]sx?$/,
-        use: ['@svgr/webpack'],
-      })
-
-      return config
-    },
+  output: 'export',
+  trailingSlash: true,
+  devIndicators: false,
+  // Accès au serveur de dev depuis le réseau local / l'hôte (sinon Next 16
+  // bloque les ressources /_next et l'application reste sur l'écran SIGNAL).
+  allowedDevOrigins: ['192.168.1.140', '100.111.155.3'],
+  images: {
+    unoptimized: true,
+  },
 }
 
 module.exports = withBundleAnalyzer(nextConfig)

@@ -1,10 +1,3 @@
-const fonts = {
-  aqua: "'Agbalumo', system-ui",
-  dark: "'Montserrat Variable', system-ui",
-  synthwave: "'Courier Prime', monospace",
-  cupcake: 'Nothing You Could Do',
-}
-
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   darkMode: ['class', '[color-scheme="dark"]'],
@@ -12,7 +5,10 @@ module.exports = {
 
   theme: {
     fontFamily: {
-      title: ['Nothing You Could Do', 'cursive'],
+      title: ['Unbounded Variable', 'system-ui', 'sans-serif'],
+      display: ['Unbounded Variable', 'system-ui', 'sans-serif'],
+      sans: ['Space Grotesk Variable', 'system-ui', 'sans-serif'],
+      mono: ['JetBrains Mono Variable', 'ui-monospace', 'monospace'],
     },
 
     extend: {

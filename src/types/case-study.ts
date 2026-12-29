@@ -23,14 +23,16 @@ export interface CaseStudyHero {
   role: string
   company: string
   period: string
-  image: string
+  image?: string
+  logo?: string
   context?: string
 }
 
 export interface CaseStudyNext {
   title: string
   slug: string
-  image: string
+  image?: string
+  logo?: string
 }
 
 export interface CaseStudy {

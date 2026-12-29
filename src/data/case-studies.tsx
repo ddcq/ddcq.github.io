@@ -1,6 +1,141 @@
 import type { CaseStudy } from '@/types/case-study'
 
 export const caseStudies: Record<string, CaseStudy> = {
+  lighthouse: {
+    slug: 'lighthouse',
+    hero: {
+      title: 'Lighthouse & Polaris',
+      tagline: "La convergence européenne d'Adevinta, de Polaris Connect au pilote Kleinanzeigen",
+      role: 'Développeur web fullstack sénior',
+      company: 'Adevinta · Leboncoin',
+      period: '2023 - 2025',
+      image: '',
+      logo: '/img/lighthouse/logo.svg',
+      context: 'Marketplace',
+    },
+    overview: {
+      title: 'Le Produit',
+      content: (
+        <>
+          <p>
+            <strong>Lighthouse</strong> portait la convergence européenne d&apos;Adevinta. <strong>Polaris</strong> en était la plateforme produit et
+            technique, bâtie sur le socle <strong>Leboncoin</strong>, avec <strong>Kleinanzeigen</strong> comme premier marché pilote.
+          </p>
+          <p>
+            La démo de juin 2023 déroulait des parcours acheteur et vendeur complets, de la connexion à la recherche, au dépôt d&apos;annonce, à la messagerie
+            et aux transactions. <strong>Polaris Connect</strong> constituait la brique d&apos;authentification : le kick-off visait un compte utilisable sur
+            plusieurs marketplaces, sous réserve des règles et conditions locales, et le login du site allemand existant a servi de première livraison.
+          </p>
+        </>
+      ),
+      image: { src: '', alt: 'Lighthouse — Le Produit' },
+    },
+    challenge: {
+      title: 'Le Défi',
+      content: (
+        <>
+          <p>
+            Les utilisateurs devaient pouvoir retrouver leurs données et continuer à utiliser Kleinanzeigen pendant la coexistence des deux plateformes. Il
+            fallait préserver autant que possible la session, les identifiants et les vérifications déjà acquises, et synchroniser les comptes particuliers,
+            les annonces et les messages entre les deux systèmes.
+          </p>
+          <p>
+            L&apos;expérience locale et l&apos;exploitation ajoutaient leur propre complexité : adapter la langue, le thème, les catégories et les règles
+            antifraude, tester les deux marques, confirmer la capacité sous charge et préparer le support ainsi que les conditions locales.
+          </p>
+        </>
+      ),
+      image: { src: '', alt: 'Lighthouse — Le Défi' },
+    },
+    solution: {
+      title: 'Notre Approche',
+      content: (
+        <>
+          <p>
+            Le chantier <strong>Account</strong> a réuni Authentification Leboncoin, la Green Team de Kleinanzeigen et Central Identity. La priorité était de
+            livrer le login avant la bascule du site : cartographier les écarts de login et d&apos;inscription, puis arbitrer les évolutions avec les équipes
+            produit et techniques. Le dépôt dynamique et la messagerie ont suivi leurs propres chantiers.
+          </p>
+          <p>
+            Le changement a été mis sous contrôle par des ateliers techniques, du mob programming et des points hebdomadaires, puis par un pilotage quotidien
+            du trafic, de la latence et des erreurs. Le login Polaris Connect a été lancé sur KA Legacy en octobre 2023, d&apos;après la candidature de
+            l&apos;équipe.
+          </p>
+          <p>
+            Le périmètre a évolué entre les prévisions : le bilan de juillet confirme une cohorte <strong>KD1 de 50 000 utilisateurs Kleinanzeigen</strong>.
+            Alpha et KD0 avaient d&apos;abord servi à tester l&apos;expérience en production avec des collaborateurs, puis à valider la synchronisation des
+            données des particuliers et la capacité à rediriger le trafic. Le 29 avril 2024 était la date annoncée pour KD1, après deux points de
+            validation, avec une évaluation métier envisagée sur 200 000 utilisateurs avant une éventuelle ouverture plus large.
+          </p>
+        </>
+      ),
+      image: { src: '', alt: 'Lighthouse — Notre Approche' },
+    },
+    architecture: {
+      description:
+        "La topologie web documentée à l'automne 2024 distinguait l'application de marketplace et le frontal de connexion. Polaris Web reposait sur un serveur par marque, avec un build multimarque et des configurations par marque pour les thèmes, langues et fonctionnalités. Polaris Connect était un serveur multimarque dont le contexte de traduction dépendait de la requête, ce qui excluait une fonction globale de traduction partagée entre marques. La coexistence reposait sur des échanges dans les deux sens : CIS permettait à des services KA d'appeler des services LBC pour migrer les données, et le plan prévoyait de répercuter vers KA les changements importants, comme l'e-mail et le mot de passe. Côté métier, les options de visibilité prévoyaient une API par marque et une publication Kafka pour la synchronisation retour ; paiement documentait la création d'un compte Adyen et d'un portefeuille.",
+      techs: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Spark', 'Tailwind', 'Go', 'Kafka', 'Kubernetes', 'GitHub Actions', 'Ariane', 'Datadog', 'Lighthouse CI'],
+      image: { src: '', alt: 'Lighthouse — Architecture' },
+    },
+    highlights: [
+      {
+        emoji: '🔐',
+        title: 'Polaris Connect avant KD1',
+        description:
+          "Le dossier de candidature rapporte ≈ 400 000 connexions KA par jour via Polaris Connect et ≈ 70 000 utilisateurs soumis à un challenge 2FA par e-mail ou SMS, ainsi qu'environ 10 000 utilisateurs bloqués selon ThreatMetrix. Ces ordres de grandeur décrivent le login KA Legacy et ne mesurent pas la cohorte KD1.",
+      },
+      {
+        emoji: '🖥️',
+        title: 'Le web Authent multimarque',
+        description:
+          "Migration serveur, traduction et theming ont rejoint les parcours quotidiens de connexion et de gestion du compte. Le plan Account demandait de traduire le web et les e-mails, de migrer les écrans vers Spark et d'éliminer les fallbacks leboncoin pour KA ; le suivi de novembre indique que « Connexion et sécurité » avait été migré.",
+      },
+      {
+        emoji: '🧪',
+        title: 'Validation avec la Green Team',
+        description:
+          "Les dailies documentent des contrôles sur le reset mot de passe, les traductions 2FA, l'envoi des e-mails et la latence. L'équipe a baissé puis remonté le trafic selon les signaux observés.",
+      },
+      {
+        emoji: '👥',
+        title: 'KD1 limité à 50 000 particuliers',
+        description:
+          "La cohorte KD1 a finalement été limitée à 50 000 utilisateurs Kleinanzeigen. Après Alpha et KD0, le plan prévoyait une évaluation métier sur 200 000 utilisateurs avant une éventuelle ouverture plus large.",
+      },
+      {
+        emoji: '↩️',
+        title: 'Retour de cohorte en juillet 2024',
+        description:
+          "Le 19 juillet, l'arrêt de Lighthouse s'accompagne d'une consigne de retour pour les 50 000 utilisateurs passés sur Polaris pendant KD1. La consigne conserve les travaux de marque et de localisation ; en 2025, Delorean vise l'autonomie des marketplaces et Liberty, l'outil d'A/B testing publicitaire venu de KA, est repris par Leboncoin sous le nom Libertix.",
+      },
+    ],
+    lessons: {
+      title: 'Leçons Apprises',
+      content: (
+        <>
+          <p>
+            <strong>Prévoir la réversibilité dès le premier pilote.</strong> Le login sur KA Legacy a permis de tester l&apos;authentification à grande échelle
+            avant la bascule de l&apos;ensemble du parcours ; des paliers de trafic donnent le temps d&apos;observer et de corriger.
+          </p>
+          <p>
+            La présence de composants hérités a contribué au report de KD1 : une validation doit couvrir la marque de bout en bout — thème, erreurs
+            traduites, e-mails et dépendances serveur. Le double fonctionnement implique aussi de définir les données à répliquer, la direction des échanges
+            et les conditions du retour avant l&apos;ouverture à de vrais utilisateurs.
+          </p>
+          <p>
+            Les archives établissent le déploiement du login sur KA Legacy, la bascule d&apos;une cohorte de 50 000 utilisateurs pendant KD1 et la décision de
+            retour annoncée en juillet 2024. La date effective du retour complet, les résultats métier de la cohorte et les objectifs éventuellement atteints
+            par les jalons suivants restent à confirmer : le dossier central de synthèse et le deck de rollback renvoient un accès refusé. Confluence, Jira,
+            Drive, Slack et Gmail ont été consultés ; GitHub Enterprise a refusé la lecture directe, et les références aux PR proviennent des liens et
+            descriptions conservés dans Slack.
+          </p>
+        </>
+      ),
+      image: { src: '', alt: 'Lighthouse — Leçons Apprises' },
+    },
+    next: { title: 'Evenium Net', slug: 'eveniumnet', image: '/img/ev/a.webp' },
+  },
+
   eveniumnet: {
     slug: 'eveniumnet',
     hero: {
@@ -764,7 +899,7 @@ export const caseStudies: Record<string, CaseStudy> = {
         </>
       ),
     },
-    next: { title: 'Evenium Net', slug: 'eveniumnet', image: '/img/event.jpg' },
+    next: { title: 'Lighthouse & Polaris', slug: 'lighthouse', logo: '/img/lighthouse/logo.svg' },
   },
 }
 

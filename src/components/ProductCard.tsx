@@ -23,11 +23,17 @@ export default function ProductCard({ project, index, revealed }: ProductCardPro
       <Card className="group flex flex-col h-full">
         {/* Hero Image 16:9 */}
         <div className="relative aspect-[16/10] overflow-hidden bg-base-200">
-          <img
-            src={project.img}
-            alt={`${project.project} — ${project.society}`}
-            className="w-full h-full object-cover transition-transform duration-400 ease-out group-hover:scale-[1.03]"
-          />
+          {project.img ? (
+            <img
+              src={project.img}
+              alt={`${project.project} — ${project.society}`}
+              className="w-full h-full object-cover transition-transform duration-400 ease-out group-hover:scale-[1.03]"
+            />
+          ) : project.logo ? (
+            <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-violet-950/60 via-base-200 to-base-300">
+              <img src={project.logo} alt={`Logo du projet ${project.project}`} className="h-[58%] w-auto object-contain drop-shadow-[0_0_28px_rgba(139,92,246,0.45)]" />
+            </div>
+          ) : null}
           <div className="absolute inset-0 bg-gradient-to-t from-base-100/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
         </div>
 

@@ -3,6 +3,7 @@ export type ProjectStatus = 'shipped' | 'live' | 'production' | 'completed' | 'r
 export interface Project {
   slug: string
   img: string
+  logo?: string
   society: string
   project: string
   description: string
@@ -20,6 +21,30 @@ export interface Project {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'lighthouse',
+    img: '',
+    logo: '/img/lighthouse/logo.svg',
+    society: 'Adevinta',
+    project: 'Lighthouse',
+    description: "Convergence européenne des marketplaces autour de Polaris et de Polaris Connect",
+    path: '/lighthouse',
+    context:
+      "Lighthouse portait la convergence européenne d'Adevinta. Polaris en était la plateforme produit et technique, bâtie sur le socle Leboncoin, avec Kleinanzeigen comme premier marché pilote.",
+    challenge:
+      "Les utilisateurs devaient retrouver leurs données et continuer à utiliser Kleinanzeigen pendant la coexistence des deux plateformes : préserver session, identifiants et vérifications, synchroniser comptes, annonces et messages, tout en adaptant langue, thème, catégories et règles antifraude.",
+    solution:
+      "Livrer le login avant la bascule du site avec le chantier Account réunissant Authentification Leboncoin, la Green Team de Kleinanzeigen et Central Identity. Cartographie des écarts, ateliers et mob programming, pilotage quotidien du trafic, de la latence et des erreurs, puis cohorte KD1 limitée à 50 000 particuliers.",
+    architecture:
+      "Deux déploiements : Polaris Web (un serveur par marque, build multimarque, configurations thème/langue/fonctionnalités) et Polaris Connect (serveur multimarque avec traduction dépendante de la requête). Coexistence via CIS, API par marque et Kafka pour les échanges bidirectionnels. React/Next.js/TypeScript/Node.js, Spark, Tailwind, Go, Kafka, Kubernetes, GitHub Actions, Ariane, Datadog et Lighthouse CI.",
+    techs: ['React', 'Next.js', 'TypeScript', 'Node.js', 'Spark', 'Tailwind', 'Go', 'Kafka', 'Kubernetes', 'GitHub Actions', 'Datadog', 'Lighthouse CI'],
+    result:
+      "Login Polaris Connect livré sur KA Legacy, cohorte KD1 de 50 000 utilisateurs Kleinanzeigen basculée, puis arrêt de Lighthouse et consigne de retour annoncée le 19 juillet 2024.",
+    buttons: [{ label: 'Étude de cas', href: '/lighthouse', variant: 'primary' }],
+    category: 'Marketplace',
+    role: 'Développeur web fullstack sénior',
+    status: 'completed',
+  },
   {
     slug: 'eveniumnet',
     img: 'img/event.jpg',
