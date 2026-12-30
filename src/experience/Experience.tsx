@@ -44,6 +44,7 @@ export default function Experience({ onReady, onFallback }: ExperienceProps) {
   const rootRef = useRef<HTMLDivElement>(null)
   const engineRef = useRef<VoyageEngine | null>(null)
   const audioRef = useRef<AmbientAudio | null>(null)
+  const pointerRef = useRef({ x: 0, y: 0, t: 0, active: false })
   const pctRef = useRef<HTMLSpanElement>(null)
   const chapterRef = useRef(0)
   const readyRef = useRef(false)
@@ -62,9 +63,24 @@ export default function Experience({ onReady, onFallback }: ExperienceProps) {
     }
 
     let ticking = false
+    let idleTimer = 0
+    let lastY = window.scrollY
+    let lastT = performance.now()
     const apply = () => {
       ticking = false
-      engineRef.current?.setProgress(progressFromScroll(window.scrollY))
+      const y = window.scrollY
+      const now = performance.now()
+      const p = progressFromScroll(y)
+      engineRef.current?.setProgress(p)
+      const dt = now - lastT
+      const velocity = dt > 0 && dt < 400 ? (y - lastY) / (dt / 1000) : 0
+      lastY = y
+      lastT = now
+      audioRef.current?.setScrollMotion(p, velocity)
+      if (idleTimer) window.clearTimeout(idleTimer)
+      idleTimer = window.setTimeout(() => {
+        audioRef.current?.setScrollMotion(progressFromScroll(window.scrollY), 0)
+      }, 140)
     }
     const onScroll = () => {
       if (ticking) return
@@ -77,6 +93,7 @@ export default function Experience({ onReady, onFallback }: ExperienceProps) {
     return () => {
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('resize', onScroll)
+      if (idleTimer) window.clearTimeout(idleTimer)
     }
   }, [])
 
@@ -84,9 +101,25 @@ export default function Experience({ onReady, onFallback }: ExperienceProps) {
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return
     const onMove = (e: PointerEvent) => {
-      engineRef.current?.setPointer((e.clientX / window.innerWidth) * 2 - 1, (e.clientY / window.innerHeight) * 2 - 1)
+      const nx = (e.clientX / window.innerWidth) * 2 - 1
+      const ny = (e.clientY / window.innerHeight) * 2 - 1
+      engineRef.current?.setPointer(nx, ny)
+      const now = performance.now()
+      const prev = pointerRef.current
+      if (prev.active) {
+        const dt = now - prev.t
+        if (dt > 0 && dt < 300) {
+          const speed = Math.hypot(e.clientX - prev.x, e.clientY - prev.y) / (dt / 1000)
+          audioRef.current?.setPointerMotion(speed, nx)
+        }
+      }
+      pointerRef.current = { x: e.clientX, y: e.clientY, t: now, active: true }
     }
-    const onLeave = () => engineRef.current?.setPointer(0, 0)
+    const onLeave = () => {
+      engineRef.current?.setPointer(0, 0)
+      pointerRef.current.active = false
+      audioRef.current?.setPointerMotion(0, 0)
+    }
     window.addEventListener('pointermove', onMove, { passive: true })
     document.documentElement.addEventListener('pointerleave', onLeave)
     return () => {
@@ -143,7 +176,7 @@ export default function Experience({ onReady, onFallback }: ExperienceProps) {
     if (info.chapter !== chapterRef.current) {
       chapterRef.current = info.chapter
       setChapter(info.chapter)
-      audioRef.current?.setMood(info.chapter)
+      audioRef.current?.setProgress(info.p)
     }
   }, [])
 
@@ -159,11 +192,9 @@ export default function Experience({ onReady, onFallback }: ExperienceProps) {
       setSoundOn(false)
       return
     }
+    audio.setProgress(progressFromScroll(window.scrollY))
     const ok = await audio.enable()
-    if (ok) {
-      audio.setMood(chapterRef.current)
-      setSoundOn(true)
-    }
+    if (ok) setSoundOn(true)
   }, [])
 
   const meta = chapters[chapter] ?? chapters[0]

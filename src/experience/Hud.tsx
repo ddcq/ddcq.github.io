@@ -40,8 +40,8 @@ export default function Hud({ chapter, onNavigate, soundOn, onToggleSound, pctRe
             type="button"
             className="hud-pill hud-pill--icon"
             aria-pressed={soundOn}
-            aria-label={soundOn ? 'Couper la nappe sonore générative' : 'Activer la nappe sonore générative'}
-            title="Nappe sonore générative (Web Audio)"
+            aria-label={soundOn ? 'Couper la musique de fond' : 'Activer la musique de fond'}
+            title="Deep Space Discovery — musique de fond"
             onClick={onToggleSound}
           >
             <SoundIcon on={soundOn} />
