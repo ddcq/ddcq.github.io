@@ -103,7 +103,6 @@ export const creator = {
   body: "Depuis 24 ans, je conçois des applications et des expériences numériques : de l'aéronautique à la fintech, du retail à l'événementiel, jusqu'aux jeux 3D, à l'IA locale et aux objets embarqués. Mon terrain de jeu : rendre le complexe évident et l'usage mémorable.",
   facts: [
     { k: 'Formation', v: 'Master 2 Génie des logiciels applicatifs — UPMC' },
-    { k: 'Terrain', v: 'Aéronautique · Fintech · Énergie · Assurance · Événementiel · Retail' },
     { k: 'Posture', v: 'Ingénieur R&D, lead fullstack, architecte, mentor' },
     { k: 'Base', v: 'Paris, France' },
   ],
@@ -134,7 +133,7 @@ export const creator = {
     },
   ],
   timeline: [
-    { year: '2001', label: 'Oredis · Oresys', note: 'Premier logiciel complet, en solo' },
+    { year: '2001', label: 'Oredis · Oresys', note: 'Premier logiciel complet' },
     { year: '2003', label: 'NCR · Cegetel', note: 'Data engineering & automatisation' },
     { year: '2004', label: 'Air France · Declic', note: 'R&D aéronautique embarquée' },
     { year: '2007', label: 'Crédit Agricole · Alphée', note: 'Java / Spring, plateforme financière' },
@@ -142,7 +141,6 @@ export const creator = {
     { year: '2014', label: 'Texa · iTex & Texi Mobile', note: 'Assurance & mobile' },
     { year: '2017', label: 'Evenium · Net', note: 'Lead fullstack, modernisation' },
     { year: '2020', label: 'Leboncoin · Adevinta', note: 'Webperf, accessibilité, produit' },
-    { year: '2026', label: 'Laboratoire personnel', note: 'IA locale, ESP32-S3, 3D temps réel' },
   ],
 } as const
 

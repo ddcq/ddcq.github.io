@@ -445,8 +445,8 @@
 
 .sv-timeline-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem 1.4rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.1rem 1.4rem;
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;

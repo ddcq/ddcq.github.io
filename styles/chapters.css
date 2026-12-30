@@ -632,14 +632,6 @@
     --hud-top: 3.9rem;
   }
 
-  .hud-center {
-    display: none;
-  }
-
-  .hud-pill--contact {
-    display: none;
-  }
-
   .beat,
   .ch-split {
     left: var(--pad-x);

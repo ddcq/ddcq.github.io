@@ -1,8 +1,9 @@
 'use client'
 
 import type { RefObject } from 'react'
-import { chapters } from './content'
-import { ArrowUpRight, Sigil, SoundIcon } from './icons'
+import Link from 'next/link'
+import { chapters, identity } from './content'
+import { ClockIcon, EmailIcon, SoundIcon } from './icons'
 
 interface HudProps {
   chapter: number
@@ -18,33 +19,23 @@ export default function Hud({ chapter, onNavigate, soundOn, onToggleSound, pctRe
   return (
     <>
       <header className="hud-top">
-        <a
-          className="hud-brand"
-          href="#awakening"
-          onClick={(e) => {
-            e.preventDefault()
-            onNavigate(0, 0)
-          }}
-          aria-label="SIGNAL — revenir au début du voyage"
-        >
-          <Sigil className="hud-brand-sigil" />
-          <span className="hud-brand-word">Signal</span>
-          <span className="hud-brand-divider" aria-hidden="true" />
-          <span className="hud-brand-sub">Denis Declercq</span>
-        </a>
-
-        <div className="hud-center" aria-live="polite">
-          <span className="hud-center-dot" aria-hidden="true" />
-          <span className="hud-center-index">{meta.index}</span>
-          <span>{meta.title}</span>
-          <span aria-hidden="true">—</span>
-          <span>{meta.subtitle}</span>
-        </div>
-
         <div className="hud-actions">
-          <button type="button" className="hud-pill hud-pill--contact" onClick={() => onNavigate(5, 0.05)}>
-            Contact <ArrowUpRight />
-          </button>
+          <a
+            className="hud-pill hud-pill--icon"
+            href={`mailto:${identity.email}`}
+            aria-label={`Envoyer un email à ${identity.email}`}
+            title={identity.email}
+          >
+            <EmailIcon />
+          </a>
+          <Link
+            className="hud-pill hud-pill--icon"
+            href="/clock"
+            aria-label="Ouvrir l'horloge"
+            title="Horloge"
+          >
+            <ClockIcon />
+          </Link>
           <button
             type="button"
             className="hud-pill hud-pill--icon"
