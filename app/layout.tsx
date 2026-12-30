@@ -7,13 +7,14 @@ import '../styles/experience.css'
 import '../styles/chapters.css'
 import '../styles/static.css'
 import '../styles/case-study.css'
+import '../styles/clock.css'
 import Providers from './providers'
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://ddcq.github.io'),
   title: 'SIGNAL — Denis Declercq · Développeur web fullstack sénior',
   description:
-    "Portfolio immersif de Denis Declercq : 24 ans à construire des systèmes. Un voyage 3D à travers six chapitres — le créateur, les systèmes, huit projets, le laboratoire et l'horizon.",
+    "Portfolio immersif de Denis Declercq : 26 ans à construire des systèmes. Un voyage 3D à travers six chapitres — le créateur, les systèmes, huit projets, le laboratoire et l'horizon.",
   keywords: [
     'Denis Declercq',
     'développeur fullstack',
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     url: 'https://ddcq.github.io',
     title: 'SIGNAL — Denis Declercq · Développeur web fullstack sénior',
     description:
-      "24 ans à construire des systèmes. Un voyage immersif à travers le créateur, les systèmes, les projets et le laboratoire.",
+      "26 ans à construire des systèmes. Un voyage immersif à travers le créateur, les systèmes, les projets et le laboratoire.",
     siteName: 'SIGNAL — Denis Declercq',
     images: [
       {
@@ -51,7 +52,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'SIGNAL — Denis Declercq · Développeur web fullstack sénior',
-    description: '24 ans à construire des systèmes. Un voyage immersif à travers projets, systèmes et laboratoire.',
+    description: '26 ans à construire des systèmes. Un voyage immersif à travers projets, systèmes et laboratoire.',
     images: ['/og-image.jpg'],
   },
   icons: {

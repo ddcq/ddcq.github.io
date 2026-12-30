@@ -1,0 +1,578 @@
+/* ══════════════════════════════════════════════════════════════
+ * SIGNAL — page Horloge
+ * Instrument chronométrique : cadran orbital + lecture digitale.
+ * ══════════════════════════════════════════════════════════════ */
+
+.clock-page {
+  --accent: #46e6ff;
+  --accent-2: #ff4fa3;
+  --accent-3: #8a6cff;
+  --ink: #f0f5ff;
+  --ink-dim: rgba(219, 232, 255, 0.74);
+  --ink-faint: rgba(183, 206, 246, 0.52);
+  --line: rgba(158, 194, 255, 0.16);
+  --pad-x: clamp(1.25rem, 5vw, 5rem);
+
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: #04050d;
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.clock-page ::selection {
+  background: color-mix(in oklab, var(--accent) 78%, transparent);
+  color: #02141c;
+}
+
+/* ── Fonds cosmiques ─────────────────────────────────────────── */
+
+.clock-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.clock-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 62% 52% at 12% 4%, rgba(61, 107, 255, 0.26), transparent 62%),
+    radial-gradient(ellipse 52% 46% at 90% 16%, rgba(138, 108, 255, 0.2), transparent 64%),
+    radial-gradient(ellipse 56% 48% at 84% 92%, rgba(255, 79, 163, 0.13), transparent 64%),
+    radial-gradient(ellipse 48% 42% at 14% 88%, rgba(70, 230, 255, 0.1), transparent 64%),
+    #04050d;
+}
+
+.clock-stars {
+  position: absolute;
+  inset: 0;
+  opacity: 0.8;
+  background-image:
+    radial-gradient(1px 1px at 18% 22%, rgba(235, 245, 255, 0.72), transparent),
+    radial-gradient(1px 1px at 72% 12%, rgba(190, 225, 255, 0.58), transparent),
+    radial-gradient(1.2px 1.2px at 42% 64%, rgba(255, 255, 255, 0.64), transparent),
+    radial-gradient(1px 1px at 88% 48%, rgba(190, 225, 255, 0.5), transparent),
+    radial-gradient(1px 1px at 8% 52%, rgba(255, 255, 255, 0.46), transparent),
+    radial-gradient(1.2px 1.2px at 62% 86%, rgba(255, 200, 235, 0.5), transparent),
+    radial-gradient(1px 1px at 30% 8%, rgba(200, 235, 255, 0.48), transparent),
+    radial-gradient(1px 1px at 78% 70%, rgba(210, 225, 255, 0.44), transparent);
+  background-size: 420px 420px, 360px 360px, 520px 520px, 480px 480px, 400px 400px, 560px 560px, 380px 380px, 440px 440px;
+  animation: clock-drift 90s linear infinite;
+}
+
+@keyframes clock-drift {
+  to {
+    background-position: 420px 420px, -360px 360px, 520px -520px, -480px 480px, 400px 400px, -560px -560px, 380px 380px, -440px 440px;
+  }
+}
+
+.clock-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(158, 194, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(158, 194, 255, 0.045) 1px, transparent 1px);
+  background-size: 88px 88px;
+  mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 12%, transparent 78%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 64% at 50% 50%, #000 12%, transparent 78%);
+}
+
+.clock-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.055;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+/* ── En-tête ─────────────────────────────────────────────────── */
+
+.clock-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: calc(1.1rem + env(safe-area-inset-top, 0px)) var(--pad-x) 0;
+}
+
+.clock-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.clock-brand-sigil {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--accent) 60%, transparent));
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.clock-brand:hover .clock-brand-sigil {
+  transform: rotate(120deg);
+}
+
+.clock-brand-word {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+.clock-brand-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(170, 200, 255, 0.28);
+}
+
+.clock-brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.clock-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 38px;
+  padding: 0 1rem 0 0.8rem;
+  border: 1px solid rgba(170, 200, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(8, 12, 30, 0.5);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.clock-back svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.clock-back:hover {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+  background: color-mix(in srgb, var(--accent) 12%, rgba(8, 12, 30, 0.6));
+}
+
+.clock-back:hover svg {
+  transform: translateX(-3px);
+}
+
+/* ── Scène ───────────────────────────────────────────────────── */
+
+.clock-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1.6rem, 4vh, 3rem) var(--pad-x);
+}
+
+.clock-instrument {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(1180px, 132vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.62;
+}
+
+.clock-instrument::before {
+  content: '';
+  position: absolute;
+  inset: 26%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(70, 230, 255, 0.16), rgba(138, 108, 255, 0.08) 44%, transparent 70%);
+  filter: blur(18px);
+}
+
+.clock-dial {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.clock-dial-rotor {
+  transform-origin: 300px 300px;
+  animation: clock-rotor 140s linear infinite;
+}
+
+@keyframes clock-rotor {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Panneau verre spatial ───────────────────────────────────── */
+
+.clock-panel {
+  position: relative;
+  z-index: 1;
+  width: min(760px, 100%);
+  padding: 0 clamp(0.25rem, 1.5vw, 1.25rem);
+  transition: opacity 0.6s ease;
+}
+
+.clock-panel[data-ready='false'] {
+  opacity: 0.55;
+}
+
+.clock-panel[data-ready='false'] .clock-readout,
+.clock-panel[data-ready='false'] .clock-progress {
+  opacity: 0;
+}
+
+.clock-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem 1.2rem;
+  padding-bottom: clamp(0.35rem, 0.8vw, 0.55rem);
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-shadow: 0 1px 12px rgba(4, 5, 13, 0.9);
+}
+
+.clock-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: color-mix(in srgb, var(--accent) 68%, white);
+}
+
+.clock-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: clock-live 2.2s ease-in-out infinite;
+}
+
+@keyframes clock-live {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.72);
+  }
+}
+
+.clock-coords {
+  white-space: nowrap;
+}
+
+/* ── Lecture digitale ────────────────────────────────────────── */
+
+.clock-readout {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin: clamp(0.8rem, 1.8vw, 1.35rem) 0 clamp(0.9rem, 1.8vw, 1.45rem);
+  color: #f6f9ff;
+  font-family: var(--font-display);
+  font-weight: 650;
+  font-size: clamp(2rem, min(13vw, 6vh), 3.75rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 60px rgba(70, 230, 255, 0.16);
+  transition: opacity 0.45s ease;
+  user-select: none;
+}
+
+/* Halo très diffus derrière la ligne active, sans cadre ni trait. */
+.clock-readout::before {
+  content: '';
+  position: absolute;
+  left: -12%;
+  right: -12%;
+  top: 2.4em;
+  height: 4.2em;
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    rgba(70, 230, 255, 0.08),
+    rgba(138, 108, 255, 0.05) 42%,
+    transparent 72%
+  );
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.clock-readout {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.18) 8%,
+    rgba(0, 0, 0, 0.62) 22%,
+    #000 40%,
+    #000 58%,
+    rgba(0, 0, 0, 0.62) 78%,
+    rgba(0, 0, 0, 0.18) 92%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.18) 8%,
+    rgba(0, 0, 0, 0.62) 22%,
+    #000 40%,
+    #000 58%,
+    rgba(0, 0, 0, 0.62) 78%,
+    rgba(0, 0, 0, 0.18) 92%,
+    transparent 100%
+  );
+}
+
+.clock-readout-digits {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.clock-group {
+  display: inline-flex;
+}
+
+.clock-ladder {
+  position: relative;
+  display: inline-block;
+  width: 0.9em;
+  height: 10em;
+  overflow: hidden;
+}
+
+.clock-ladder-track {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.75s cubic-bezier(0.22, 0.8, 0.24, 1);
+  will-change: transform;
+}
+
+.clock-ladder-digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 1em;
+  line-height: 1;
+  transition: opacity 0.75s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+.clock-colon {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.26em;
+  height: 1em;
+  margin-top: 4em;
+  padding: 0 clamp(0.06em, 0.25vw, 0.16em);
+  color: var(--accent);
+}
+
+.clock-colon i {
+  display: block;
+  width: 0.115em;
+  height: 0.115em;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 0.16em color-mix(in srgb, var(--accent) 80%, transparent);
+  animation: clock-pulse 2s ease-in-out infinite;
+}
+
+@keyframes clock-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ── Pied du panneau ─────────────────────────────────────────── */
+
+.clock-panel-foot {
+  display: grid;
+  grid-template-columns: minmax(0, auto) minmax(70px, 1fr) minmax(0, auto);
+  align-items: center;
+  gap: clamp(0.8rem, 2vw, 1.6rem);
+  padding-top: clamp(0.35rem, 0.8vw, 0.55rem);
+  text-shadow: 0 1px 12px rgba(4, 5, 13, 0.9);
+}
+
+.clock-date {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(0.82rem, 1.45vw, 1.02rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: #eef4ff;
+  white-space: nowrap;
+}
+
+.clock-date::first-letter {
+  text-transform: uppercase;
+}
+
+.clock-progress {
+  position: relative;
+  height: 2px;
+  background: rgba(150, 190, 255, 0.14);
+  overflow: hidden;
+  transition: opacity 0.45s ease;
+}
+
+.clock-progress span {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  background: linear-gradient(90deg, var(--accent), var(--accent-3), var(--accent-2));
+  box-shadow: 0 0 12px var(--accent);
+  transition: transform 1s linear;
+}
+
+.clock-zone {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* ── Pied de page ────────────────────────────────────────────── */
+
+.clock-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 var(--pad-x) calc(1.15rem + env(safe-area-inset-bottom, 0px));
+  font-family: var(--font-mono);
+  font-size: 0.54rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(170, 196, 240, 0.42);
+}
+
+.clock-foot-mid {
+  text-align: center;
+}
+
+/* ── Responsive ──────────────────────────────────────────────── */
+
+@media (max-width: 700px) {
+  .clock-brand-divider,
+  .clock-brand-sub {
+    display: none;
+  }
+
+  .clock-back {
+    height: 34px;
+    padding: 0 0.8rem 0 0.65rem;
+    font-size: 0.52rem;
+    letter-spacing: 0.12em;
+  }
+
+  .clock-back span {
+    display: none;
+  }
+
+  .clock-panel-head {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.9rem;
+  }
+
+  .clock-panel-foot {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 0.55rem;
+    text-align: center;
+  }
+
+  .clock-progress {
+    order: 3;
+    width: 100%;
+  }
+
+  .clock-zone {
+    text-align: center;
+    white-space: normal;
+  }
+
+  .clock-date {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .clock-foot {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .clock-foot > span:first-child,
+  .clock-foot-mid {
+    display: none;
+  }
+}
+
+@media (max-height: 620px) and (min-width: 701px) {
+  .clock-stage {
+    padding-top: 1.4rem;
+    padding-bottom: 1.4rem;
+  }
+
+  .clock-readout {
+    margin: 0.8rem 0 1rem;
+  }
+}
