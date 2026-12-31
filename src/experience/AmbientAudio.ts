@@ -10,7 +10,7 @@ const TARGET_VOLUME = 0.3
 const FADE_IN_MS = 1800
 const FADE_OUT_MS = 700
 
-export interface FilterProfile {
+interface FilterProfile {
   highpass: number
   lowpass: number
   lowGain: number
@@ -257,7 +257,7 @@ function boostProfile(profile: FilterProfile): FilterProfile {
 }
 
 /** Profil de filtres pour une progression globale 0 → 6. */
-export function profileAt(progress: number): FilterProfile {
+function profileAt(progress: number): FilterProfile {
   const p = clamp(progress, 0, 6)
   const chapter = Math.min(5, Math.floor(p))
   const u = clamp(p - chapter, 0, 1)

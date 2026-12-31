@@ -5,19 +5,19 @@ export interface CaseStudyImage {
   alt?: string
 }
 
-export interface CaseStudySection {
+interface CaseStudySection {
   title?: string
   content: ReactNode
   image?: CaseStudyImage
 }
 
-export interface CaseStudyHighlight {
+interface CaseStudyHighlight {
   emoji: string
   title: string
   description: string
 }
 
-export interface CaseStudyHero {
+interface CaseStudyHero {
   title: string
   tagline: string
   role: string
@@ -28,7 +28,7 @@ export interface CaseStudyHero {
   context?: string
 }
 
-export interface CaseStudyNext {
+interface CaseStudyNext {
   title: string
   slug: string
   image?: string

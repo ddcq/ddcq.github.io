@@ -489,95 +489,9 @@ export function createEnergyCoreMaterial(opts: EnergyCoreOptions): THREE.ShaderM
   })
 }
 
-export function createBeamMaterial(colorA: string, colorB: string, speed = 0.35, offset = 0): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uColorA: { value: C(colorA) },
-      uColorB: { value: C(colorB) },
-      uSpeed: { value: speed },
-      uOffset: { value: offset },
-      uPower: { value: 1 },
-      uOpacity: { value: 1 },
-    },
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    vertexShader: /* glsl */ `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform float uTime;
-      uniform vec3 uColorA;
-      uniform vec3 uColorB;
-      uniform float uSpeed;
-      uniform float uOffset;
-      uniform float uPower;
-      uniform float uOpacity;
-      varying vec2 vUv;
-      void main() {
-        float t = fract(vUv.x * 2.0 - uTime * uSpeed + uOffset);
-        float pulse = smoothstep(0.0, 0.09, t) * smoothstep(0.3, 0.06, t);
-        float base = 0.3 + 0.22 * sin(vUv.x * 14.0 - uTime * 1.4 + uOffset * 6.2831);
-        vec3 col = mix(uColorA, uColorB, pulse);
-        float lum = (base * 0.55 + pulse * 2.8) * uPower;
-        gl_FragColor = vec4(col * lum * uOpacity, lum * uOpacity);
-      }
-    `,
-  })
-}
 
-export function createHologramMaterial(color: string, opacity = 0.5, scan = 1): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uColor: { value: C(color) },
-      uOpacity: { value: opacity },
-      uScan: { value: scan },
-    },
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    side: THREE.DoubleSide,
-    vertexShader: /* glsl */ `
-      varying vec2 vUv;
-      varying vec3 vNormal;
-      varying vec3 vView;
-      void main() {
-        vUv = uv;
-        vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vNormal = normalize(normalMatrix * normal);
-        vView = normalize(-mv.xyz);
-        gl_Position = projectionMatrix * mv;
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform float uTime;
-      uniform vec3 uColor;
-      uniform float uOpacity;
-      uniform float uScan;
-      varying vec2 vUv;
-      varying vec3 vNormal;
-      varying vec3 vView;
-      void main() {
-        float fres = pow(1.0 - abs(dot(normalize(vNormal), normalize(vView))), 2.2);
-        float scan = 0.5 + 0.5 * sin(vUv.y * 90.0 - uTime * 2.4 * uScan);
-        float sweep = smoothstep(0.92, 1.0, fract(vUv.y - uTime * 0.16 * uScan));
-        float flicker = 0.9 + 0.1 * sin(uTime * 31.0 + vUv.x * 12.0);
-        float alpha = (fres * 0.62 + scan * 0.05 + sweep * 0.22 + 0.035) * uOpacity * flicker;
-        vec3 col = uColor * (0.55 + fres * 1.7 + sweep * 0.8 + scan * 0.2);
-        gl_FragColor = vec4(col * alpha, alpha);
-      }
-    `,
-  })
-}
 
-export function createRadialGlowMaterial(color: string, opacity = 0.5, power = 2.6): THREE.ShaderMaterial {
+function createRadialGlowMaterial(color: string, opacity = 0.5, power = 2.6): THREE.ShaderMaterial {
   return new THREE.ShaderMaterial({
     uniforms: {
       uColor: { value: C(color) },
@@ -608,51 +522,6 @@ export function createRadialGlowMaterial(color: string, opacity = 0.5, power = 2
   })
 }
 
-export function createPortalMaterial(colA: string, colB: string, colC: string): THREE.ShaderMaterial {
-  return new THREE.ShaderMaterial({
-    uniforms: {
-      uTime: { value: 0 },
-      uColA: { value: C(colA) },
-      uColB: { value: C(colB) },
-      uColC: { value: C(colC) },
-      uIntensity: { value: 1 },
-    },
-    transparent: true,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    vertexShader: /* glsl */ `
-      varying vec2 vUv;
-      void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-      }
-    `,
-    fragmentShader: /* glsl */ `
-      uniform float uTime;
-      uniform vec3 uColA;
-      uniform vec3 uColB;
-      uniform vec3 uColC;
-      uniform float uIntensity;
-      varying vec2 vUv;
-      void main() {
-        vec2 p = vUv * 2.0 - 1.0;
-        float r = length(p);
-        float a = atan(p.y, p.x);
-        float swirl = 0.5 + 0.5 * sin(a * 5.0 + r * 8.0 - uTime * 1.3 + sin(r * 6.0 - uTime) * 1.2);
-        float swirl2 = 0.5 + 0.5 * sin(a * 11.0 - r * 13.0 + uTime * 0.8);
-        float core = smoothstep(0.9, 0.0, r);
-        float ring = smoothstep(0.58, 0.86, r) * smoothstep(1.0, 0.84, r);
-        vec3 col = mix(uColA, uColB, swirl) * pow(core, 1.7) * 1.5;
-        col += uColC * pow(swirl * swirl2, 2.0) * core * 1.6;
-        col += vec3(1.0, 0.94, 0.86) * pow(core, 6.0) * 2.4;
-        col += mix(uColB, uColC, swirl2) * ring * 0.9;
-        float edge = smoothstep(1.0, 0.76, r);
-        col *= edge * uIntensity;
-        gl_FragColor = vec4(col, 1.0);
-      }
-    `,
-  })
-}
 
 /* ── Particules orbitales ────────────────────────────────────── */
 

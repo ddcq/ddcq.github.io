@@ -7,4 +7,4 @@ if (typeof window !== 'undefined' && !registered) {
   registered = true
 }
 
-export { gsap, ScrollTrigger }
+export { gsap }

@@ -903,4 +903,3 @@ export const caseStudies: Record<string, CaseStudy> = {
   },
 }
 
-export const caseStudySlugs = Object.keys(caseStudies)

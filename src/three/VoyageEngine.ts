@@ -131,7 +131,6 @@ export class VoyageEngine {
   private pointerTarget = new THREE.Vector2(0, 0)
   private pointer = new THREE.Vector2(0, 0)
   private time = 0
-  private warp = 0
 
   private running = false
   private disposed = false
@@ -424,7 +423,6 @@ export class VoyageEngine {
       const W = 0.052
       if (dist < W) warp = 0.5 + 0.5 * Math.cos((Math.PI * dist) / W)
     }
-    this.warp = warp
 
     if (chapter !== this.activeChapter) this.activateChapter(chapter)
     if (u > 0.88 && chapter < N - 1) this.ensureZone(chapter + 1)

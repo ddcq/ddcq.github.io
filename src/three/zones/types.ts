@@ -27,7 +27,7 @@ export interface UpdateContext {
   view: ViewInfo
 }
 
-export interface ZonePalette {
+interface ZonePalette {
   deep: string
   a: string
   b: string

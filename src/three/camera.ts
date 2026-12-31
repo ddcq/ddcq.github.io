@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { CameraPose, ViewInfo } from './zones/types'
 
-export const UP = new THREE.Vector3(0, 1, 0)
+const UP = new THREE.Vector3(0, 1, 0)
 
 export const clamp = (x: number, a = 0, b = 1) => Math.min(b, Math.max(a, x))
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t
@@ -25,7 +25,7 @@ export const V3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z
  * / demi-hauteur du cadre au point visé (0.3 → sujet décalé de 15 % de l'écran).
  * shiftX > 0 → sujet à droite ; shiftY > 0 → sujet en haut.
  */
-export function framePose(
+function framePose(
   pos: THREE.Vector3,
   look: THREE.Vector3,
   fov: number,
@@ -49,14 +49,6 @@ export function framePose(
   return { pos, look, fov, roll }
 }
 
-export function lerpPose(a: CameraPose, b: CameraPose, t: number): CameraPose {
-  return {
-    pos: a.pos.clone().lerp(b.pos, t),
-    look: a.look.clone().lerp(b.look, t),
-    fov: lerp(a.fov, b.fov, t),
-    roll: lerp(a.roll, b.roll, t),
-  }
-}
 
 /** Échantillonne une courbe ouverte/fermée avec lissage centripète. */
 export function sampleCurve(points: THREE.Vector3[], t: number, closed = false): THREE.Vector3 {

@@ -1,5 +1,4 @@
 import * as THREE from 'three'
-import { smootherstep } from '../camera'
 
 /** Arêtes lumineuses (additives) d'une géométrie. */
 export function edgeLines(geometry: THREE.BufferGeometry, color: string, opacity = 0.85, mult = 1.7): THREE.LineSegments {
@@ -41,10 +40,6 @@ export function glowSegments(points: THREE.Vector3[], color: string, opacity = 0
   return new THREE.LineSegments(geo, mat)
 }
 
-/** Orientation d'un plan de glow vers la caméra. */
-export function faceCamera(obj: THREE.Object3D, cameraPos: THREE.Vector3) {
-  obj.lookAt(cameraPos)
-}
 
 /** Anneau métallique + graduations lumineuses (style instrument d'astrolabe / mécanisme). */
 export function createInstrumentRing(radius: number, color: string, ticks = 16, metalColor = 0x27335e): THREE.Group {
@@ -76,10 +71,3 @@ export function createInstrumentRing(radius: number, color: string, ticks = 16, 
   return g
 }
 
-/**
- * Mélange de poses caméra pour les chapitres à étapes.
- * Retourne la fraction de transition (0 = étape k stable, 1 = étape suivante atteinte).
- */
-export function stepBlend(f: number, from = 0.68, to = 0.98): number {
-  return smootherstep(from, to, f)
-}

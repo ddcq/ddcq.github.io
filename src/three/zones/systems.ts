@@ -75,7 +75,7 @@ function buildFrontend(high: boolean): ReturnType<StationDef['build']> {
     obj.add(parts.points)
     return {
       obj,
-      update: (t, dt, focus) => {
+      update: (t, focus) => {
         parts.uniforms.uTime.value = t
         parts.uniforms.uOpacity.value = 0.25 + 0.5 * focus
         slabs.forEach((s, i) => {
@@ -151,7 +151,7 @@ function buildBackend(high: boolean): ReturnType<StationDef['build']> {
 }
 
 /* ── 03 · Data — réseau cristallin ───────────────────────────── */
-function buildData(high: boolean): ReturnType<StationDef['build']> {
+function buildData(): ReturnType<StationDef['build']> {
   const obj = new THREE.Group()
   const lattice = new THREE.Group()
   lattice.rotation.set(0.4, 0.6, 0.12)

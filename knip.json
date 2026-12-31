@@ -1,0 +1,7 @@
+{
+  "ignore": [
+    "public/oracle/**",
+    "public/tank-3d/**",
+    "next.config.release.js"
+  ]
+}

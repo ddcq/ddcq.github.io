@@ -70,10 +70,3 @@ export function Sigil(props: P) {
   )
 }
 
-export function CornerTicks(props: P) {
-  return (
-    <svg viewBox="0 0 100 100" fill="none" stroke="currentColor" strokeWidth="1" preserveAspectRatio="none" aria-hidden="true" {...props}>
-      <path d="M0 14V0h14M86 0h14v14M100 86v14H86M14 100H0V86" />
-    </svg>
-  )
-}
