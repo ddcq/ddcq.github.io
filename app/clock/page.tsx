@@ -1,16 +1,12 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Sigil } from '../../src/experience/icons'
 
-// Colonne de chiffres : les 10 chiffres sont toujours visibles, le chiffre
+// Colonne de chiffres : seuls les chiffres nécessaires sont présents, le chiffre
 // actif est ramené sur la ligne centrale par translation verticale.
-const LADDER_ROWS = 10
 const LADDER_ACTIVE_ROW = 4
-const LADDER_COPIES = 12
-const LADDER_TRACK_LENGTH = LADDER_COPIES * 10
-const LADDER_MAX_START = LADDER_TRACK_LENGTH - LADDER_ROWS
 const OPACITY_GRADIENT = [1, 0.6, 0.4, 0.2, 0.1]
 
 function ladderOpacity(distance: number) {
@@ -39,68 +35,32 @@ function formatOffset(date: Date) {
   return `UTC${sign}${pad(Math.floor(absolute / 60))}:${pad(absolute % 60)}`
 }
 
-function DigitLadder({ digit }: { digit: number }) {
-  const initialStart = (digit + 6) % 10
-  const [state, setState] = useState({ start: initialStart, snap: false })
-  const prevDigit = useRef(digit)
-  const prevStart = useRef(initialStart)
-
-  useLayoutEffect(() => {
-    if (prevDigit.current === digit) return
-    prevDigit.current = digit
-
-    const prev = prevStart.current
-    const base = (digit + 6) % 10
-    const raw = base + Math.round((prev - base) / 10) * 10
-    let next = raw
-    if (next < 0) next += 10
-    if (next > LADDER_MAX_START) next -= 10
-
-    prevStart.current = next
-    setState({ start: next, snap: next !== raw })
-  }, [digit])
-
-  // Après un recalage invisible sur la piste cyclique, on réactive la transition.
-  useEffect(() => {
-    if (!state.snap) return
-    const frame = requestAnimationFrame(() => {
-      setState((current) => (current.snap ? { ...current, snap: false } : current))
-    })
-    return () => cancelAnimationFrame(frame)
-  }, [state.snap])
-
+function DigitLadder({ digit, count }: { digit: number; count: number }) {
   return (
     <span className="clock-ladder" aria-hidden="true">
       <span
         className="clock-ladder-track"
-        style={{
-          transform: `translateY(-${state.start}em)`,
-          transition: state.snap ? 'none' : undefined,
-        }}
+        style={{ transform: `translateY(${LADDER_ACTIVE_ROW - digit}em)` }}
       >
-        {Array.from({ length: LADDER_TRACK_LENGTH }, (_, index) => {
-          const row = index - state.start
-          const distance = Math.abs(row - LADDER_ACTIVE_ROW)
-          return (
-            <span
-              key={index}
-              className="clock-ladder-digit"
-              style={{ opacity: ladderOpacity(distance) }}
-            >
-              {index % 10}
-            </span>
-          )
-        })}
+        {Array.from({ length: count }, (_, index) => (
+          <span
+            key={index}
+            className="clock-ladder-digit"
+            style={{ opacity: ladderOpacity(Math.abs(index - digit)) }}
+          >
+            {index}
+          </span>
+        ))}
       </span>
     </span>
   )
 }
 
-function DigitPair({ value }: { value: string }) {
+function DigitPair({ value, tensCount }: { value: string; tensCount: number }) {
   return (
     <span className="clock-group">
-      <DigitLadder digit={Number(value[0])} />
-      <DigitLadder digit={Number(value[1])} />
+      <DigitLadder digit={Number(value[0])} count={tensCount} />
+      <DigitLadder digit={Number(value[1])} count={10} />
     </span>
   )
 }
@@ -286,17 +246,17 @@ export default function Clock() {
             aria-label={fullLabel}
           >
             <span aria-hidden="true" className="clock-readout-digits">
-              <DigitPair value={hours} />
+              <DigitPair value={hours} tensCount={3} />
               <span className="clock-colon">
                 <i />
                 <i />
               </span>
-              <DigitPair value={minutes} />
+              <DigitPair value={minutes} tensCount={6} />
               <span className="clock-colon">
                 <i />
                 <i />
               </span>
-              <DigitPair value={seconds} />
+              <DigitPair value={seconds} tensCount={6} />
             </span>
           </time>
 
