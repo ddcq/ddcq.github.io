@@ -240,119 +240,511 @@ function buildNexus(accent: string, accent2: string, high: boolean): ArtifactBui
 }
 
 /* ── 02 · Prism — bouclier & rayons ──────────────────────────── */
-function buildPrism(accent: string, accent2: string, _high: boolean): ArtifactBuilt {
+function buildPrism(accent: string, accent2: string, high: boolean): ArtifactBuilt {
   const g = new THREE.Group()
-  const crystalGeo = new THREE.OctahedronGeometry(1.2, 0)
-  const crystal = new THREE.Mesh(crystalGeo, makeMetal(0x4a2a12, 0.18, 0.95))
-  crystal.scale.set(1.3, 2.0, 0.72)
-  crystal.add(edgeLines(crystalGeo, accent, 0.95))
-  g.add(crystal)
-  const innerMat = createEnergyCoreMaterial({ core: '#fff8e8', mid: accent2, edge: accent, amp: 0.2, opacity: 0.85 })
-  const inner = new THREE.Mesh(new THREE.OctahedronGeometry(0.72, 0), innerMat)
-  inner.scale.set(1.1, 1.8, 0.5)
-  g.add(inner)
-  const glow = makeGlowSprite(accent2, 5.6, 0.4, 2.6)
-  g.add(glow)
 
-  const rays: Array<{ mesh: THREE.Mesh; base: number }> = []
-  const rayColors = [accent, accent2, '#ff6b5e']
-  rayColors.forEach((c, i) => {
-    const mat = new THREE.MeshBasicMaterial({
-      transparent: true,
-      opacity: 0.7,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-      side: THREE.DoubleSide,
-    })
-    mat.color.set(c).multiplyScalar(1.8)
-    const ray = new THREE.Mesh(new THREE.PlaneGeometry(3.0, 0.08), mat)
-    const ang = (i - 1) * 0.3
-    ray.position.set(2.1 + Math.cos(ang) * 1.2, Math.sin(ang) * 1.9, 0)
-    ray.rotation.z = ang
-    g.add(ray)
-    rays.push({ mesh: ray, base: ang })
+  // ── Maison traditionnelle fracturée, version néon futuriste ──
+  const wallMat = new THREE.MeshStandardMaterial({
+    color: 0x27344e,
+    roughness: 0.42,
+    metalness: 0.68,
+    envMapIntensity: 1.25,
+  })
+  const roofMat = new THREE.MeshStandardMaterial({
+    color: 0x1b2740,
+    roughness: 0.32,
+    metalness: 0.78,
+    envMapIntensity: 1.3,
+  })
+  const trimMat = makeMetal(0x0d1424, 0.26, 0.94)
+  const shutterMat = new THREE.MeshStandardMaterial({
+    color: 0x1d3958,
+    roughness: 0.44,
+    metalness: 0.52,
+    envMapIntensity: 1.15,
+  })
+  const doorMat = new THREE.MeshStandardMaterial({
+    color: 0x332b3f,
+    roughness: 0.48,
+    metalness: 0.5,
+    envMapIntensity: 1.0,
+  })
+  const baseMat = new THREE.MeshStandardMaterial({
+    color: 0x131b2c,
+    roughness: 0.62,
+    metalness: 0.45,
+    envMapIntensity: 0.95,
+  })
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0x9fe9ff,
+    roughness: 0.08,
+    metalness: 0.25,
+    transparent: true,
+    opacity: 0.32,
+    envMapIntensity: 2.1,
+    depthWrite: false,
+  })
+  const warmMat = new THREE.MeshStandardMaterial({
+    color: 0xffe2ae,
+    emissive: accent2,
+    emissiveIntensity: 1.0,
+    roughness: 0.28,
+    metalness: 0.05,
+  })
+  const crackMat = new THREE.MeshStandardMaterial({
+    color: accent,
+    emissive: accent,
+    emissiveIntensity: 1.4,
+    roughness: 0.24,
+    metalness: 0.2,
+  })
+  const particleMat = new THREE.MeshStandardMaterial({
+    color: 0xfff2c8,
+    emissive: accent2,
+    emissiveIntensity: 1.8,
+    roughness: 0.1,
+    metalness: 0.1,
   })
 
-  const halo = createAdditiveRing(2.65, 0.028, accent, 0.65, 1.8)
+  const fractureNoise = (y: number, z: number) =>
+    Math.sin(y * 2.4 + z * 1.1) * 0.16 +
+    Math.cos(z * 2.9 - y * 1.6) * 0.12 +
+    Math.sin((y + z) * 4.5) * 0.06
+
+  const createWindow = (width: number, height: number) => {
+    const win = new THREE.Group()
+    const glowPane = new THREE.Mesh(new THREE.PlaneGeometry(width - 0.04, height - 0.04), warmMat)
+    glowPane.position.z = -0.015
+    win.add(glowPane)
+    const glassPane = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.03), glassMat)
+    glassPane.position.z = 0.01
+    win.add(glassPane)
+
+    const t = 0.085
+    const topBar = new THREE.Mesh(new THREE.BoxGeometry(width + 0.18, t, 0.12), trimMat)
+    topBar.position.y = height / 2 + t / 2
+    win.add(topBar)
+    const bottomSill = new THREE.Mesh(new THREE.BoxGeometry(width + 0.28, 0.12, 0.24), baseMat)
+    bottomSill.position.set(0, -height / 2 - 0.06, 0.05)
+    win.add(bottomSill)
+    for (const sx of [-1, 1]) {
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(t, height, 0.12), trimMat)
+      bar.position.x = sx * (width / 2 + t / 2)
+      win.add(bar)
+    }
+    const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.045, height, 0.06), trimMat)
+    vBar.position.z = 0.025
+    win.add(vBar)
+    const hBar = new THREE.Mesh(new THREE.BoxGeometry(width, 0.045, 0.06), trimMat)
+    hBar.position.z = 0.025
+    win.add(hBar)
+
+    const shutterW = width * 0.46
+    for (const ss of [-1, 1]) {
+      const shutter = new THREE.Group()
+      const body = new THREE.Mesh(new THREE.BoxGeometry(shutterW, height + 0.04, 0.055), shutterMat)
+      shutter.add(body)
+      for (let i = 0; i < 4; i++) {
+        const sy = -height / 2 + 0.16 + i * ((height - 0.32) / 3)
+        const slat = new THREE.Mesh(new THREE.BoxGeometry(shutterW - 0.05, 0.04, 0.075), shutterMat)
+        slat.position.y = sy
+        shutter.add(slat)
+      }
+      shutter.position.set(ss * (width / 2 + t + shutterW / 2 + 0.025), 0, 0.07)
+      shutter.rotation.y = ss * 0.15
+      win.add(shutter)
+    }
+    return win
+  }
+
+  const houseRoot = new THREE.Group()
+  houseRoot.scale.setScalar(0.64)
+  houseRoot.position.y = -2.15
+  g.add(houseRoot)
+
+  const buildHalf = (side: number) => {
+    const half = new THREE.Group()
+    const w = 3.2
+    const h = 3.0
+    const d = 4.6
+    const roofPeakH = 1.65
+    const seg = high ? 14 : 8
+
+    const geo = new THREE.BoxGeometry(w, h, d, seg, seg, seg)
+    geo.translate(side * (w / 2), h / 2, 0)
+    const pos = geo.attributes.position
+    const v = new THREE.Vector3()
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i)
+      if (Math.abs(v.x) < 0.48) {
+        const factor = 1 - Math.abs(v.x) / 0.48
+        v.x += fractureNoise(v.y, v.z) * factor
+        v.y += Math.sin(v.z * 3.0 + side * 0.6) * 0.03 * factor
+        v.z += Math.cos(v.y * 2.6 - side * 0.6) * 0.03 * factor
+        pos.setXYZ(i, v.x, v.y, v.z)
+      }
+    }
+    geo.computeVertexNormals()
+
+    const nonIndexed = geo.toNonIndexed()
+    const nPos = nonIndexed.attributes.position
+    const a = new THREE.Vector3()
+    const b = new THREE.Vector3()
+    const c = new THREE.Vector3()
+    const triCenter = new THREE.Vector3()
+    const cb = new THREE.Vector3()
+    const ab = new THREE.Vector3()
+    const wallVerts: number[] = []
+    const crackVerts: number[] = []
+    for (let i = 0; i < nPos.count; i += 3) {
+      a.fromBufferAttribute(nPos, i)
+      b.fromBufferAttribute(nPos, i + 1)
+      c.fromBufferAttribute(nPos, i + 2)
+      triCenter.addVectors(a, b).add(c).multiplyScalar(1 / 3)
+      cb.subVectors(c, b)
+      ab.subVectors(a, b)
+      cb.cross(ab).normalize()
+      const isCrack = Math.abs(triCenter.x) < 0.52 && Math.abs(cb.x) > 0.35
+      const target = isCrack ? crackVerts : wallVerts
+      for (let k = 0; k < 3; k++) {
+        target.push(nPos.getX(i + k), nPos.getY(i + k), nPos.getZ(i + k))
+      }
+    }
+    geo.dispose()
+    nonIndexed.dispose()
+
+    const wallGeo = new THREE.BufferGeometry()
+    wallGeo.setAttribute('position', new THREE.Float32BufferAttribute(wallVerts, 3))
+    wallGeo.computeVertexNormals()
+    half.add(new THREE.Mesh(wallGeo, wallMat))
+
+    if (crackVerts.length > 0) {
+      const crackGeo = new THREE.BufferGeometry()
+      crackGeo.setAttribute('position', new THREE.Float32BufferAttribute(crackVerts, 3))
+      crackGeo.computeVertexNormals()
+      half.add(new THREE.Mesh(crackGeo, crackMat))
+    }
+
+    // soubassement
+    const baseGeo = new THREE.BoxGeometry(w + 0.08, 0.44, d + 0.08)
+    baseGeo.translate(side * (w / 2), 0.22, 0)
+    half.add(new THREE.Mesh(baseGeo, baseMat))
+
+    // pignon
+    const gableShape = new THREE.Shape()
+    gableShape.moveTo(-d / 2, 0)
+    gableShape.lineTo(0, roofPeakH)
+    gableShape.lineTo(d / 2, 0)
+    gableShape.closePath()
+    const gableGeo = new THREE.ExtrudeGeometry(gableShape, { depth: w, bevelEnabled: false })
+    gableGeo.rotateY(Math.PI / 2)
+    gableGeo.translate(side < 0 ? -w : 0, h, 0)
+    half.add(new THREE.Mesh(gableGeo, wallMat))
+
+    // toit à deux versants
+    const halfSpan = d / 2 + 0.48
+    const slopeLen = Math.hypot(halfSpan, roofPeakH + 0.14)
+    const slopeAngle = Math.atan2(roofPeakH + 0.14, halfSpan)
+    const roofLen = w + 0.36
+    for (const zSide of [-1, 1]) {
+      const slope = new THREE.Mesh(new THREE.BoxGeometry(roofLen, 0.2, slopeLen), roofMat)
+      slope.position.set(
+        side * (roofLen / 2 - 0.06),
+        h + roofPeakH - (roofPeakH + 0.14) / 2 + 0.06,
+        zSide * (halfSpan / 2),
+      )
+      slope.rotation.x = zSide * slopeAngle
+      half.add(slope)
+    }
+    const ridge = new THREE.Mesh(new THREE.BoxGeometry(roofLen, 0.18, 0.22), trimMat)
+    ridge.position.set(side * (roofLen / 2 - 0.06), h + roofPeakH + 0.08, 0)
+    half.add(ridge)
+
+    // cheminée
+    if (side < 0) {
+      const chimney = new THREE.Mesh(new THREE.BoxGeometry(0.68, 1.2, 0.68), baseMat)
+      chimney.position.set(-2.0, h + roofPeakH - 0.18, -0.75)
+      half.add(chimney)
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.12, 0.84), trimMat)
+      cap.position.set(-2.0, h + roofPeakH + 0.45, -0.75)
+      half.add(cap)
+    }
+
+    const winZ = d / 2 + 0.02
+    if (side < 0) {
+      const frontWin = createWindow(1.16, 1.38)
+      frontWin.position.set(side * 1.8, 1.65, winZ)
+      half.add(frontWin)
+    }
+    const sideWin = createWindow(1.1, 1.24)
+    sideWin.rotation.y = side * (Math.PI / 2)
+    sideWin.position.set(side * (w + 0.02), 1.65, 0)
+    half.add(sideWin)
+
+    if (side > 0) {
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.16, 2.28, 0.14), trimMat)
+      frame.position.set(0.65, 1.14, winZ)
+      half.add(frame)
+      const door = new THREE.Mesh(new THREE.BoxGeometry(0.98, 2.16, 0.16), doorMat)
+      door.position.set(0.65, 1.08, winZ + 0.01)
+      half.add(door)
+      const transom = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.36, 0.18), warmMat)
+      transom.position.set(0.65, 1.78, winZ + 0.02)
+      half.add(transom)
+      const handle = new THREE.Mesh(new THREE.SphereGeometry(0.055, 12, 12), warmMat)
+      handle.position.set(0.32, 1.08, winZ + 0.12)
+      half.add(handle)
+      const step = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.22, 0.68), baseMat)
+      step.position.set(0.65, 0.11, winZ + 0.34)
+      half.add(step)
+      const awning = new THREE.Mesh(new THREE.BoxGeometry(1.56, 0.1, 0.72), roofMat)
+      awning.position.set(0.65, 2.48, winZ + 0.32)
+      awning.rotation.x = 0.28
+      half.add(awning)
+    }
+    return half
+  }
+
+  const halfLeft = buildHalf(-1)
+  const halfRight = buildHalf(1)
+  houseRoot.add(halfLeft, halfRight)
+
+  // Particules énergétiques dans la faille
+  const PARTICLE_COUNT = high ? 70 : 36
+  const particleGeo = new THREE.IcosahedronGeometry(0.045, 0)
+  const particles = new THREE.InstancedMesh(particleGeo, particleMat, PARTICLE_COUNT)
+  particles.frustumCulled = false
+  houseRoot.add(particles)
+  const particleMeta = Array.from({ length: PARTICLE_COUNT }, () => ({
+    baseX: (Math.random() - 0.5) * 0.32,
+    baseY: 0.25 + Math.random() * 4.3,
+    baseZ: (Math.random() - 0.5) * 4.4,
+    scale: 0.45 + Math.random() * 1.05,
+    speed: 0.7 + Math.random() * 1.4,
+    phase: Math.random() * Math.PI * 2,
+    ampY: 0.08 + Math.random() * 0.16,
+    ampX: 0.03 + Math.random() * 0.07,
+  }))
+  const particleDummy = new THREE.Object3D()
+
+  // Lumières néon dans la fracture et lumière chaude des fenêtres
+  const crackLightA = new THREE.PointLight(accent, 6, 8, 1.8)
+  crackLightA.position.set(0, 1.2, 0.4)
+  houseRoot.add(crackLightA)
+  const crackLightB = new THREE.PointLight(accent2, 5, 7, 1.8)
+  crackLightB.position.set(0, 3.0, -0.2)
+  houseRoot.add(crackLightB)
+  const windowLight = new THREE.PointLight(accent2, 5, 8, 1.8)
+  windowLight.position.set(0, 1.7, 3.1)
+  houseRoot.add(windowLight)
+
+  const glow = makeGlowSprite(accent, 4.2, 0.22, 2.7)
+  glow.position.y = -0.35
+  g.add(glow)
+  const warmGlow = makeGlowSprite(accent2, 2.0, 0.24, 2.4)
+  warmGlow.position.set(0, -1.0, 1.35)
+  g.add(warmGlow)
+
+  const halo = createAdditiveRing(2.8, 0.028, accent, 0.42, 1.8)
   halo.rotation.x = 1.15
   g.add(halo)
-  const halo2 = createAdditiveRing(3.0, 0.02, accent2, 0.45, 1.6)
+  const halo2 = createAdditiveRing(3.15, 0.02, accent2, 0.3, 1.6)
   halo2.rotation.x = -0.8
   g.add(halo2)
 
   return {
     group: g,
-    glows: [glow],
+    glows: [glow, warmGlow],
     update: (t, _dt, active) => {
-      crystal.rotation.y = Math.sin(t * 0.45) * 0.5 + 0.25
-      crystal.rotation.z = Math.sin(t * 0.35) * 0.08
-      innerMat.uniforms.uTime.value = t
-      innerMat.uniforms.uIgnite.value = 0.7 + active * 0.4
-      inner.rotation.y = -t * 0.3
-      rays.forEach((r, i) => {
-        const m = r.mesh.material as THREE.MeshBasicMaterial
-        r.mesh.scale.y = 0.7 + 0.5 * Math.abs(Math.sin(t * 1.4 + i * 1.3))
-        m.opacity = (0.3 + 0.45 * Math.abs(Math.sin(t * 1.1 + i * 0.9))) * (0.45 + 0.55 * active)
-      })
+      const gap = 0.62 + Math.sin(t * 0.85) * 0.14 + active * 0.1
+      halfLeft.position.x = -gap * 0.5
+      halfRight.position.x = gap * 0.5
+      houseRoot.position.y = -2.15 + Math.sin(t * 0.75) * 0.05
+      houseRoot.rotation.y = Math.sin(t * 0.3) * 0.16
+      houseRoot.rotation.z = Math.sin(t * 0.42) * 0.012
+
+      crackMat.emissiveIntensity = 1.15 + 0.28 * Math.sin(t * 4.3) + active * 0.2
+      warmMat.emissiveIntensity = 0.85 + 0.12 * Math.sin(t * 2.8 + 0.6) + active * 0.1
+      particleMat.emissiveIntensity = 1.5 + 0.25 * Math.sin(t * 5.1)
+      crackLightA.intensity = 5 + 1.5 * Math.abs(Math.sin(t * 3.8)) + active * 2
+      crackLightB.intensity = 4 + 1.2 * Math.abs(Math.sin(t * 4.4 + 1.2)) + active * 1.5
+      windowLight.intensity = 4 + 0.8 * Math.sin(t * 2.4 + 0.4) + active * 1.2
+
+      for (let i = 0; i < particleMeta.length; i++) {
+        const p = particleMeta[i]
+        particleDummy.position.set(
+          p.baseX + Math.cos(t * p.speed * 0.7 + p.phase) * p.ampX,
+          p.baseY + Math.sin(t * p.speed + p.phase) * p.ampY,
+          p.baseZ + Math.sin(t * p.speed * 0.5 + p.phase) * 0.06,
+        )
+        particleDummy.rotation.set(t * 0.5 + p.phase, t * 0.8 + p.phase, 0)
+        particleDummy.scale.setScalar(p.scale)
+        particleDummy.updateMatrix()
+        particles.setMatrixAt(i, particleDummy.matrix)
+      }
+      particles.instanceMatrix.needsUpdate = true
+
       halo.rotation.z = t * 0.3
       halo2.rotation.z = -t * 0.2
-      ;(glow.material as THREE.ShaderMaterial).uniforms.uOpacity.value = 0.24 + active * 0.22
+      ;(glow.material as THREE.ShaderMaterial).uniforms.uOpacity.value = 0.12 + active * 0.1
+      ;(warmGlow.material as THREE.ShaderMaterial).uniforms.uOpacity.value =
+        0.14 + active * 0.08 + 0.03 * Math.sin(t * 2.6)
     },
   }
 }
 
 /* ── 03 · Grid — réseau d'énergie ────────────────────────────── */
-function buildGrid(accent: string, accent2: string, _high: boolean): ArtifactBuilt {
+function buildGrid(accent: string, accent2: string, high: boolean): ArtifactBuilt {
   const g = new THREE.Group()
-  const plane = new THREE.Group()
-  plane.rotation.set(-0.52, 0.28, 0.06)
-  g.add(plane)
 
-  const N = 5
-  const S = 4.2
-  const nodePts: THREE.Vector3[] = []
-  const segPts: THREE.Vector3[] = []
-  const nodePos: THREE.Vector3[] = []
-  for (let i = 0; i < N; i++) {
-    for (let j = 0; j < N; j++) {
-      const x = (i / (N - 1) - 0.5) * S
-      const z = (j / (N - 1) - 0.5) * S
-      const y = 0.07 * Math.sin(i * 1.3 + j * 0.9)
-      const p = V3(x, y, z)
-      nodePos.push(p)
-      nodePts.push(p)
-      if (i < N - 1) segPts.push(p, V3((i + 1 - 0.5) * (S / (N - 1)), 0.07 * Math.sin((i + 1) * 1.3 + j * 0.9), z))
-      if (j < N - 1) segPts.push(p, V3(x, 0.07 * Math.sin(i * 1.3 + (j + 1) * 0.9), (j + 1 - 0.5) * (S / (N - 1))))
+  // Boule de Tesla : sphère énergétique centrale d'où partent les arcs.
+  const orb = new THREE.Group()
+  orb.position.y = 0.18
+  g.add(orb)
+
+  const orbMat = createEnergyCoreMaterial({
+    core: '#f4fdff',
+    mid: accent,
+    edge: '#072457',
+    amp: 0.16,
+  })
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.5, high ? 3 : 2), orbMat)
+  orb.add(core)
+  const inner = new THREE.Mesh(new THREE.SphereGeometry(0.24, 20, 14), makeEmissive('#e8fbff', 2.1))
+  orb.add(inner)
+  const shell = new THREE.Mesh(
+    new THREE.IcosahedronGeometry(0.65, 1),
+    new THREE.MeshBasicMaterial({
+      color: new THREE.Color(accent).multiplyScalar(1.5),
+      wireframe: true,
+      transparent: true,
+      opacity: 0.28,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    }),
+  )
+  orb.add(shell)
+  const orbRing = createAdditiveRing(0.8, 0.018, accent, 0.65, 1.8)
+  orbRing.rotation.x = 1.2
+  orb.add(orbRing)
+
+  // Arcs électriques générés procéduralement (segments additifs HDR).
+  const arcs = new THREE.Group()
+  arcs.position.copy(orb.position)
+  g.add(arcs)
+
+  interface ArcBuffer {
+    lines: THREE.LineSegments
+    pos: Float32Array
+    attr: THREE.BufferAttribute
+    max: number
+    count: number
+    mat: THREE.LineBasicMaterial
+  }
+  const makeArcBuffer = (maxSegments: number, color: THREE.Color, opacity: number): ArcBuffer => {
+    const pos = new Float32Array(maxSegments * 2 * 3)
+    const geo = new THREE.BufferGeometry()
+    const attr = new THREE.BufferAttribute(pos, 3)
+    attr.setUsage(THREE.DynamicDrawUsage)
+    geo.setAttribute('position', attr)
+    geo.setDrawRange(0, 0)
+    const mat = new THREE.LineBasicMaterial({
+      color,
+      transparent: true,
+      opacity,
+      blending: THREE.AdditiveBlending,
+      depthWrite: false,
+    })
+    const lines = new THREE.LineSegments(geo, mat)
+    lines.frustumCulled = false
+    lines.renderOrder = 6
+    arcs.add(lines)
+    return { lines, pos, attr, max: maxSegments, count: 0, mat }
+  }
+
+  const mainColor = new THREE.Color(accent).lerp(new THREE.Color('#ffffff'), 0.55).multiplyScalar(2.3)
+  const hotColor = new THREE.Color(accent2).lerp(new THREE.Color('#ffffff'), 0.25).multiplyScalar(2.1)
+  const mainArc = makeArcBuffer(180, mainColor, 0.9)
+  const hotArc = makeArcBuffer(90, hotColor, 0.78)
+
+  const pushSeg = (buf: ArcBuffer, a: THREE.Vector3, b: THREE.Vector3) => {
+    if (buf.count >= buf.max) return
+    const o = buf.count * 6
+    buf.pos[o] = a.x
+    buf.pos[o + 1] = a.y
+    buf.pos[o + 2] = a.z
+    buf.pos[o + 3] = b.x
+    buf.pos[o + 4] = b.y
+    buf.pos[o + 5] = b.z
+    buf.count++
+  }
+
+  const randomDir = () => {
+    const u = Math.random() * 2 - 1
+    const a = Math.random() * Math.PI * 2
+    const r = Math.sqrt(Math.max(0, 1 - u * u))
+    return new THREE.Vector3(r * Math.cos(a), u, r * Math.sin(a))
+  }
+
+  const makeBolt = (buf: ArcBuffer, length: number, segments: number, jitter: number, branch: boolean) => {
+    const dir = randomDir()
+    const startR = 0.42
+    const pts: THREE.Vector3[] = [dir.clone().multiplyScalar(startR)]
+    for (let i = 1; i <= segments; i++) {
+      const t = i / segments
+      const p = dir.clone().multiplyScalar(startR + (length - startR) * t)
+      const env = Math.sin(Math.PI * t) * jitter
+      p.x += (Math.random() * 2 - 1) * env
+      p.y += (Math.random() * 2 - 1) * env
+      p.z += (Math.random() * 2 - 1) * env
+      if (i === segments) p.copy(dir).multiplyScalar(length)
+      pts.push(p)
+    }
+    for (let i = 0; i < pts.length - 1; i++) pushSeg(buf, pts[i], pts[i + 1])
+
+    if (branch && pts.length > 5 && Math.random() < 0.7) {
+      const idx = 2 + Math.floor(Math.random() * (pts.length - 4))
+      let p = pts[idx].clone()
+      const bDir = dir.clone()
+      bDir.x += (Math.random() * 2 - 1) * 0.9
+      bDir.y += (Math.random() * 2 - 1) * 0.9
+      bDir.z += (Math.random() * 2 - 1) * 0.9
+      bDir.normalize()
+      const bLen = 0.35 + Math.random() * 0.55
+      const bSegs = 2 + Math.floor(Math.random() * 2)
+      for (let i = 1; i <= bSegs; i++) {
+        const t = i / bSegs
+        const next = p
+          .clone()
+          .addScaledVector(bDir, (bLen * t) / bSegs * 2.2)
+          .add(
+            new THREE.Vector3(
+              (Math.random() * 2 - 1) * 0.07,
+              (Math.random() * 2 - 1) * 0.07,
+              (Math.random() * 2 - 1) * 0.07,
+            ),
+          )
+        pushSeg(buf, p, next)
+        p = next
+      }
     }
   }
-  const lines = glowSegments(segPts, accent, 0.55, 1.7)
-  plane.add(lines)
-  const nodeGeo = new THREE.OctahedronGeometry(0.13, 0)
-  const nodes = new THREE.InstancedMesh(nodeGeo, makeEmissive(accent, 2.0), nodePos.length)
-  const dummy = new THREE.Object3D()
-  nodePos.forEach((p, i) => {
-    dummy.position.copy(p)
-    dummy.scale.setScalar(i === 12 ? 1.6 : 1)
-    dummy.updateMatrix()
-    nodes.setMatrixAt(i, dummy.matrix)
-  })
-  nodes.instanceMatrix.needsUpdate = true
-  plane.add(nodes)
 
-  // tour centrale
-  const tower = new THREE.Group()
-  const towerMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.2, 1.4, 6), makeMetal(0x3a2414, 0.3, 0.9))
-  towerMesh.position.y = 0.7
-  tower.add(towerMesh)
-  const tip = new THREE.Mesh(new THREE.OctahedronGeometry(0.24, 0), makeEmissive(accent2, 2.4))
-  tip.position.y = 1.55
-  tower.add(tip)
-  const tipGlow = makeGlowSprite(accent2, 2.8, 0.55, 2.5)
-  tipGlow.position.y = 1.55
-  tower.add(tipGlow)
-  tower.rotation.y = -0.28
-  tower.rotation.x = 0.52
-  plane.add(tower)
+  const regenerate = () => {
+    mainArc.count = 0
+    hotArc.count = 0
+    for (let i = 0; i < 8; i++) {
+      makeBolt(mainArc, 1.95 + Math.random() * 1.05, 7 + Math.floor(Math.random() * 3), 0.32, true)
+    }
+    for (let i = 0; i < 3; i++) {
+      makeBolt(hotArc, 1.5 + Math.random() * 1.1, 6 + Math.floor(Math.random() * 2), 0.26, false)
+    }
+    mainArc.attr.needsUpdate = true
+    hotArc.attr.needsUpdate = true
+    mainArc.lines.geometry.setDrawRange(0, mainArc.count * 2)
+    hotArc.lines.geometry.setDrawRange(0, hotArc.count * 2)
+  }
+  regenerate()
 
   // halo orbital
   const halo = createAdditiveRing(2.9, 0.03, accent, 0.6, 1.8)
@@ -365,19 +757,40 @@ function buildGrid(accent: string, accent2: string, _high: boolean): ArtifactBui
   g.add(halo2)
   const glow = makeGlowSprite(accent, 4.6, 0.3, 2.7)
   g.add(glow)
+  const coreGlow = makeGlowSprite(accent, 2.7, 0.62, 2.3)
+  coreGlow.position.copy(orb.position)
+  g.add(coreGlow)
+
+  let arcTimer = 0
+  const update = (t: number, dt: number, active: number) => {
+    orbMat.uniforms.uTime.value = t
+    orbMat.uniforms.uIgnite.value = 0.85 + 0.25 * Math.sin(t * 4.6) + active * 0.2
+    core.rotation.y = t * 0.35
+    shell.rotation.y = -t * 0.4
+    shell.rotation.x = t * 0.22
+    orbRing.rotation.z = t * 0.5
+
+    arcTimer += dt
+    if (arcTimer > 0.07) {
+      arcTimer = 0
+      regenerate()
+    }
+    arcs.rotation.y = t * 0.12
+    arcs.rotation.z = Math.sin(t * 0.3) * 0.12
+
+    mainArc.mat.opacity = (0.62 + 0.3 * Math.abs(Math.sin(t * 17.3))) * (0.55 + 0.45 * active)
+    hotArc.mat.opacity = (0.5 + 0.28 * Math.abs(Math.sin(t * 13.1 + 1.7))) * (0.5 + 0.5 * active)
+    halo.rotation.z = t * 0.25
+    halo2.rotation.z = -t * 0.17
+    ;(coreGlow.material as THREE.ShaderMaterial).uniforms.uOpacity.value =
+      (0.45 + 0.22 * Math.abs(Math.sin(t * 3.2))) * (0.55 + 0.45 * active)
+    ;(glow.material as THREE.ShaderMaterial).uniforms.uOpacity.value = 0.18 + active * 0.16
+  }
 
   return {
     group: g,
-    glows: [glow, tipGlow],
-    update: (t, _dt, active) => {
-      plane.rotation.y = 0.28 + Math.sin(t * 0.35) * 0.16
-      plane.rotation.x = -0.52 + Math.sin(t * 0.28) * 0.06
-      ;(lines.material as THREE.LineBasicMaterial).opacity = 0.3 + 0.25 * active + 0.1 * Math.sin(t * 2.4)
-      halo.rotation.z = t * 0.25
-      halo2.rotation.z = -t * 0.17
-      ;(tipGlow.material as THREE.ShaderMaterial).uniforms.uOpacity.value = (0.35 + 0.3 * Math.abs(Math.sin(t * 2.0))) * (0.5 + 0.5 * active)
-      ;(glow.material as THREE.ShaderMaterial).uniforms.uOpacity.value = 0.18 + active * 0.16
-    },
+    glows: [glow, coreGlow],
+    update,
   }
 }
 
