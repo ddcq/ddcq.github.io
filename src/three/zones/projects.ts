@@ -384,69 +384,90 @@ function buildGrid(accent: string, accent2: string, _high: boolean): ArtifactBui
 /* ── 04 · Vault — coffre & verrous ───────────────────────────── */
 function buildVault(accent: string, accent2: string, _high: boolean): ArtifactBuilt {
   const g = new THREE.Group()
-  const door = new THREE.Group()
-  door.rotation.y = -0.22
-  g.add(door)
+  const pivot = new THREE.Group()
+  g.add(pivot)
 
-  const outer = new THREE.Mesh(new THREE.TorusGeometry(2.15, 0.17, 10, 64), makeMetal(0x3d2f14, 0.26, 0.95))
-  door.add(outer)
-  const outerGlow = createAdditiveRing(2.32, 0.03, accent, 0.75, 1.9)
-  door.add(outerGlow)
-  const disc = new THREE.Mesh(new THREE.CylinderGeometry(1.72, 1.72, 0.34, 48), makeMetal(0x201a2e, 0.32, 0.92))
-  disc.rotation.x = Math.PI / 2
-  disc.position.z = -0.12
-  door.add(disc)
+  // Modèle GLB « banque futuriste » pour Alphée Crédit Agricole
+  let disposed = false
+  let loadedModel: THREE.Object3D | null = null
+  let cyanMat: THREE.MeshStandardMaterial | null = null
+  const loader = new GLTFLoader()
+  loader.load(
+    '/models/credit_agricole_alphee.glb',
+    (gltf) => {
+      const model = gltf.scene
+      if (disposed) {
+        disposeObject(model)
+        disposeTextures(model)
+        return
+      }
+      loadedModel = model
+      // Le modèle est modélisé en Z-up : on le redresse pour que la façade regarde +Z.
+      model.rotation.x = -Math.PI / 2
+      model.updateMatrixWorld(true)
 
-  const rimGroove = createAdditiveRing(1.52, 0.022, accent2, 0.6, 1.7)
-  rimGroove.position.z = 0.08
-  door.add(rimGroove)
+      model.traverse((obj) => {
+        const mesh = obj as THREE.Mesh
+        if (!mesh.isMesh) return
+        const mat = mesh.material
+        const mats = Array.isArray(mat) ? mat : [mat]
+        for (const m of mats) {
+          if (!(m as THREE.MeshStandardMaterial).isMeshStandardMaterial) continue
+          const std = m as THREE.MeshStandardMaterial
+          std.envMapIntensity = 1.45
+          if (std.name === 'Cyan energy lines') {
+            std.emissiveIntensity = 2.1
+            cyanMat = std
+          } else if (std.name === 'Champagne gold') {
+            std.roughness = 0.2
+            std.metalness = 0.92
+          } else if (std.name === 'Blue architectural glass') {
+            std.envMapIntensity = 2.0
+          }
+          std.needsUpdate = true
+        }
+      })
 
-  // volant à 3 branches
-  const wheel = new THREE.Group()
-  wheel.position.z = 0.2
-  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.32, 24), makeMetal(0x4a3818, 0.24, 0.95))
-  hub.rotation.x = Math.PI / 2
-  wheel.add(hub)
-  const hubRing = createAdditiveRing(0.48, 0.03, accent2, 0.8, 1.9)
-  hubRing.position.z = 0.16
-  wheel.add(hubRing)
-  const spokeGeo = new RoundedBoxGeometry(3.1, 0.22, 0.2, 2, 0.06)
-  const spokeMat = makeMetal(0x4a3818, 0.26, 0.94)
-  for (let i = 0; i < 3; i++) {
-    const spoke = new THREE.Mesh(spokeGeo, spokeMat)
-    spoke.rotation.z = (i / 3) * Math.PI * 2
-    wheel.add(spoke)
-  }
-  door.add(wheel)
+      // Normalise l'échelle et pose le bâtiment sur le socle de l'alcôve.
+      const box = new THREE.Box3().setFromObject(model)
+      const size = box.getSize(new THREE.Vector3())
+      const center = box.getCenter(new THREE.Vector3())
+      const s = 4.3 / Math.max(size.x, 1e-3)
+      model.scale.setScalar(s)
+      model.position.set(-center.x * s, -2.1 - box.min.y * s, -center.z * s)
+      pivot.add(model)
+    },
+    undefined,
+    (err) => {
+      console.warn('[projects] impossible de charger le modèle banque Alphée', err)
+    },
+  )
 
-  // boulons
-  for (let i = 0; i < 10; i++) {
-    const a = (i / 10) * Math.PI * 2
-    const bolt = new THREE.Mesh(new RoundedBoxGeometry(0.24, 0.42, 0.24, 2, 0.05), makeMetal(0x4a3a1e, 0.25, 0.95))
-    bolt.position.set(Math.cos(a) * 1.95, Math.sin(a) * 1.95, 0.08)
-    bolt.rotation.z = a
-    door.add(bolt)
-    const led = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.08), makeEmissive(i % 2 === 0 ? accent2 : accent, 2.0))
-    led.position.set(Math.cos(a) * 1.95, Math.sin(a) * 1.95, 0.22)
-    door.add(led)
-  }
   const glow = makeGlowSprite(accent, 5.4, 0.35, 2.7)
   glow.position.z = 0.4
   g.add(glow)
   const halo = createAdditiveRing(3.1, 0.025, accent, 0.5, 1.7)
   halo.rotation.x = 1.15
   g.add(halo)
+  const floorRing = createAdditiveRing(2.45, 0.032, accent2, 0.7, 1.8)
+  floorRing.rotation.x = Math.PI / 2
+  floorRing.position.y = -2.48
+  g.add(floorRing)
 
   return {
     group: g,
     glows: [glow],
     update: (t, dt, active) => {
-      wheel.rotation.z += dt * (0.18 + active * 0.22)
-      door.rotation.y = -0.22 + Math.sin(t * 0.4) * 0.14
-      rimGroove.rotation.z = -t * 0.12
+      pivot.position.y = Math.sin(t * 0.9) * 0.06
+      pivot.rotation.y = Math.sin(t * 0.28) * 0.12
       halo.rotation.z = t * 0.18
+      floorRing.rotation.z += dt * (0.12 + active * 0.15)
+      if (cyanMat) cyanMat.emissiveIntensity = 1.85 + 0.55 * Math.sin(t * 2.2) + active * 0.45
       ;(glow.material as THREE.ShaderMaterial).uniforms.uOpacity.value = 0.2 + active * 0.2
-      outerGlow.rotation.z = t * 0.1
+    },
+    dispose: () => {
+      disposed = true
+      if (loadedModel) disposeTextures(loadedModel)
     },
   }
 }

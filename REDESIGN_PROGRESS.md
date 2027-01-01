@@ -25,7 +25,9 @@ complets) et F (polish / perf / a11y / build statique) sont achevées.
     (texte), `@fontsource-variable/jetbrains-mono` (télémétrie HUD uniquement).
   - 3D de l'expérience quasi 100 % procédurale + envmap procédurale (PMREM).
     L'avion GLB Air France (`public/models/airbus_a380.glb`, CC-BY-NC-SA-4.0)
-    est chargé à la demande pour l'artefact du projet Air France Declic (zone Delta).
+    est chargé à la demande pour l'artefact du projet Air France Declic (zone Delta) ;
+    la banque futuriste GLB (`public/models/credit_agricole_alphee.glb`) est chargée
+    à la demande pour l'artefact du projet Alphée Crédit Agricole (zone Coffre).
   - SEO / no-JS / `prefers-reduced-motion` / pas de WebGL / saveData → `StaticVoyage`
     rendu au build ; le mode immersif remplace le contenu après vérification des capacités.
   - Audio optionnel, **off par défaut** et activé par geste explicite (bouton HUD) :
@@ -92,7 +94,8 @@ complets) et F (polish / perf / a11y / build statique) sont achevées.
 - **Assets** : `public/{favicon.ico,favicon.svg,apple-icon.png,og-image.jpg}`,
   `public/images/portrait-holo.webp` (portrait détouré holographique, remplace `portrait.jpg`),
   `public/Deep Space Discovery.mp3` (musique de fond, 5,8 Mo),
-  `public/models/airbus_a380.glb` (GLB tiers CC-BY-NC-SA-4.0, chargé à la demande pour l'artefact Air France Declic).
+  `public/models/airbus_a380.glb` (GLB tiers CC-BY-NC-SA-4.0, chargé à la demande pour l'artefact Air France Declic),
+  `public/models/credit_agricole_alphee.glb` (banque futuriste GLB chargée à la demande pour l'artefact Alphée Crédit Agricole).
 - **Nettoyage** : suppression des anciens composants (`src/components/{Card,LabCard,ProductCard,…}.tsx`,
   `src/sections/*`), de `public/models/tank/`, `public/img/portfolio/`, et de divers assets
   redondants ou obsolètes.
@@ -126,6 +129,8 @@ complets) et F (polish / perf / a11y / build statique) sont achevées.
 - `public/oracle`, `public/music` et les autres dossiers préexistants restent copiés dans
   `out/` (poids de déploiement préexistant) mais ne sont pas chargés par la page d'accueil ;
   seul le MP3 de fond est chargé à la demande.
+- Le GLB `public/models/credit_agricole_alphee.glb` est utilisé pour l'artefact du
+  projet Alphée Crédit Agricole (zone Coffre).
 - Le GLB `public/models/airbus_a380.glb` est utilisé pour l'artefact du projet
   Air France Declic ; sa licence CC-BY-NC-SA-4.0 impose attribution (OUTPISTON, Sketchfab),
   non-commercialité et partage à l'identique.
