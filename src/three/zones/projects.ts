@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import {
   createAdditiveRing,
   createEnergyCoreMaterial,
@@ -25,6 +26,19 @@ interface ArtifactBuilt {
   update: (t: number, dt: number, active: number) => void
   /** l'objet peut contenir des sprites à orienter vers la caméra */
   glows: THREE.Mesh[]
+  dispose?: () => void
+}
+
+function disposeTextures(root: THREE.Object3D) {
+  root.traverse((obj) => {
+    const mat = (obj as THREE.Mesh).material
+    const mats = Array.isArray(mat) ? mat : mat ? [mat] : []
+    for (const m of mats) {
+      for (const value of Object.values(m)) {
+        if (value instanceof THREE.Texture) value.dispose()
+      }
+    }
+  })
 }
 
 function makeAlcove(accent: string, accent2: string) {
@@ -437,73 +451,67 @@ function buildVault(accent: string, accent2: string, _high: boolean): ArtifactBu
   }
 }
 
-/* ── 05 · Delta — envol A380 ─────────────────────────────────── */
+/* ── 05 · Delta — envol A380 / Air France ────────────────────── */
 function buildDelta(accent: string, accent2: string, _high: boolean): ArtifactBuilt {
   const g = new THREE.Group()
   const ship = new THREE.Group()
   ship.rotation.set(0.16, -0.62, -0.2)
   g.add(ship)
 
-  // aile delta (géométrie procédurale)
-  const wingGeo = new THREE.BufferGeometry()
-  const nose = [0, 0.05, 2.6]
-  const lTip = [-2.6, -0.12, -1.9]
-  const rTip = [2.6, -0.12, -1.9]
-  const tail = [0, 0.22, -1.5]
-  const lT = [-1.3, -0.06, -2.1]
-  const rT = [1.3, -0.06, -2.1]
-  const verts = new Float32Array([
-    ...nose, ...lTip, ...tail,
-    ...nose, ...tail, ...rTip,
-    ...tail, ...lTip, ...lT,
-    ...tail, ...rT, ...rTip,
-    ...tail, ...lT, ...rT,
-    // dessous
-    ...nose, ...tail, ...lTip,
-    ...nose, ...rTip, ...tail,
-    ...tail, ...lT, ...lTip,
-    ...tail, ...rTip, ...rT,
-    ...tail, ...rT, ...lT,
-  ])
-  wingGeo.setAttribute('position', new THREE.BufferAttribute(verts, 3))
-  wingGeo.computeVertexNormals()
-  const wingMat = new THREE.MeshStandardMaterial({
-    color: 0x243a6e,
-    roughness: 0.24,
-    metalness: 0.9,
-    side: THREE.DoubleSide,
-    envMapIntensity: 1.5,
-  })
-  const wing = new THREE.Mesh(wingGeo, wingMat)
-  ship.add(wing)
-  ship.add(edgeLines(wingGeo, accent, 0.9))
+  // Modèle GLB Air France (Sketchfab, CC-BY-NC-SA-4.0)
+  let disposed = false
+  let loadedModel: THREE.Object3D | null = null
+  const loader = new GLTFLoader()
+  loader.load(
+    '/models/airbus_a380.glb',
+    (gltf) => {
+      const model = gltf.scene
+      if (disposed) {
+        disposeObject(model)
+        disposeTextures(model)
+        return
+      }
+      loadedModel = model
+      model.traverse((obj) => {
+        const name = obj.name || ''
+        // Une seule variante d'hélice (floue en vol) et train d'atterrissage rentré.
+        if (/^prop[01]_(slow|still)/.test(name) || name.includes('_gear_')) obj.visible = false
+        const mesh = obj as THREE.Mesh
+        if (!mesh.isMesh) return
+        const mat = mesh.material
+        const mats = Array.isArray(mat) ? mat : [mat]
+        for (const m of mats) {
+          if ((m as THREE.MeshStandardMaterial).isMeshStandardMaterial) {
+            const std = m as THREE.MeshStandardMaterial
+            std.metalness = 0.18
+            std.roughness = 0.46
+            std.envMapIntensity = 1.35
+            if (std.emissiveMap) std.emissiveIntensity = 1.5
+            std.needsUpdate = true
+          }
+        }
+      })
 
-  // fuselage
-  const fus = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.3, 3.6, 12), makeMetal(0x8aa6d8, 0.22, 0.95))
-  fus.rotation.x = Math.PI / 2
-  fus.position.set(0, 0.16, 0.35)
-  ship.add(fus)
-  const cockpit = new THREE.Mesh(
-    new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2),
-    makeEmissive(accent, 1.4),
+      // Normalise l'échelle (envergure ~5,2 unités) et centre le modèle sur son pivot.
+      const box = new THREE.Box3().setFromObject(model)
+      const size = box.getSize(new THREE.Vector3())
+      const center = box.getCenter(new THREE.Vector3())
+      const s = 5.2 / Math.max(size.x, 1e-3)
+      model.scale.setScalar(s)
+      model.position.set(-center.x * s, -center.y * s, -center.z * s)
+      ship.add(model)
+    },
+    undefined,
+    (err) => {
+      console.warn('[projects] impossible de charger le modèle avion Air France', err)
+    },
   )
-  cockpit.scale.set(0.9, 0.6, 1.8)
-  cockpit.position.set(0, 0.34, 1.7)
-  ship.add(cockpit)
 
-  // moteurs + traînées
+  // traînées des réacteurs (positions adaptées au modèle)
   const glows: THREE.Mesh[] = []
   for (const sx of [-1, 1]) {
-    const nacelle = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.6, 10), makeMetal(0x3a4e7c, 0.25, 0.9))
-    nacelle.rotation.x = Math.PI / 2
-    nacelle.position.set(sx * 1.25, -0.05, -1.7)
-    ship.add(nacelle)
-    const exhaust = new THREE.Mesh(new THREE.ConeGeometry(0.14, 1.2, 10, 1, true), makeEmissive(accent2, 2.2))
-    exhaust.rotation.x = -Math.PI / 2
-    exhaust.position.set(sx * 1.25, -0.05, -2.6)
-    ship.add(exhaust)
-    const eg = makeGlowSprite(accent2, 1.6, 0.6, 2.4)
-    eg.position.set(sx * 1.25, -0.05, -2.25)
+    const eg = makeGlowSprite(accent2, 1.25, 0.55, 2.4)
+    eg.position.set(sx * 0.88, -0.72, 0.56)
     ship.add(eg)
     glows.push(eg)
   }
@@ -535,6 +543,10 @@ function buildDelta(accent: string, accent2: string, _high: boolean): ArtifactBu
       glows.forEach((eg, i) => {
         ;(eg.material as THREE.ShaderMaterial).uniforms.uOpacity.value = 0.35 + 0.25 * Math.sin(t * 14 + i * 2)
       })
+    },
+    dispose: () => {
+      disposed = true
+      if (loadedModel) disposeTextures(loadedModel)
     },
   }
 }
@@ -841,7 +853,10 @@ export function createProjectsZone(quality: Quality): Zone {
     palette: { deep: '#0b0413', a: '#5b1a7a', b: '#ff4fa3', c: '#46e6ff' },
     update,
     camera,
-    dispose: () => disposeObject(group),
+    dispose: () => {
+      for (const ex of exhibits) ex.built.dispose?.()
+      disposeObject(group)
+    },
   }
 }
 

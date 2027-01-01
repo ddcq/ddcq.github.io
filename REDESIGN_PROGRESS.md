@@ -23,9 +23,9 @@ complets) et F (polish / perf / a11y / build statique) sont achevées.
     le lissage de la caméra et des overlays → navigation fiable, mobile et clavier.
   - Polices : `@fontsource-variable/unbounded` (display), `@fontsource-variable/space-grotesk`
     (texte), `@fontsource-variable/jetbrains-mono` (télémétrie HUD uniquement).
-  - 3D de l'expérience 100 % procédurale + envmap procédurale (PMREM). Un GLB d'avion
-    tier (`public/air_france_airbus_a318-100.glb`, CC-BY-NC-SA-4.0) est présent dans
-    `public/` mais **non chargé** (licence à valider, voir `ASSET_REQUIREMENTS.md`).
+  - 3D de l'expérience quasi 100 % procédurale + envmap procédurale (PMREM).
+    L'avion GLB Air France (`public/models/airbus_a380.glb`, CC-BY-NC-SA-4.0)
+    est chargé à la demande pour l'artefact du projet Air France Declic (zone Delta).
   - SEO / no-JS / `prefers-reduced-motion` / pas de WebGL / saveData → `StaticVoyage`
     rendu au build ; le mode immersif remplace le contenu après vérification des capacités.
   - Audio optionnel, **off par défaut** et activé par geste explicite (bouton HUD) :
@@ -92,7 +92,7 @@ complets) et F (polish / perf / a11y / build statique) sont achevées.
 - **Assets** : `public/{favicon.ico,favicon.svg,apple-icon.png,og-image.jpg}`,
   `public/images/portrait-holo.webp` (portrait détouré holographique, remplace `portrait.jpg`),
   `public/Deep Space Discovery.mp3` (musique de fond, 5,8 Mo),
-  `public/air_france_airbus_a318-100.glb` (GLB tiers CC-BY-NC-SA-4.0, présent mais non chargé).
+  `public/models/airbus_a380.glb` (GLB tiers CC-BY-NC-SA-4.0, chargé à la demande pour l'artefact Air France Declic).
 - **Nettoyage** : suppression des anciens composants (`src/components/{Card,LabCard,ProductCard,…}.tsx`,
   `src/sections/*`), de `public/models/tank/`, `public/img/portfolio/`, et de divers assets
   redondants ou obsolètes.
@@ -126,9 +126,9 @@ complets) et F (polish / perf / a11y / build statique) sont achevées.
 - `public/oracle`, `public/music` et les autres dossiers préexistants restent copiés dans
   `out/` (poids de déploiement préexistant) mais ne sont pas chargés par la page d'accueil ;
   seul le MP3 de fond est chargé à la demande.
-- Le GLB `public/air_france_airbus_a318-100.glb` n'est pas utilisé : sa licence
-  CC-BY-NC-SA-4.0 impose attribution, non-commercialité et partage à l'identique ; ne
-  l'intégrer qu'après validation explicite de la licence.
+- Le GLB `public/models/airbus_a380.glb` est utilisé pour l'artefact du projet
+  Air France Declic ; sa licence CC-BY-NC-SA-4.0 impose attribution (OUTPISTON, Sketchfab),
+  non-commercialité et partage à l'identique.
 - Les tests de performance ont été faits sous SwiftShader (rendu logiciel) ; les seuils
   DPR/particules adaptatifs sont en place pour les GPU réels (à re-vérifier sur matériel).
 - L'ambiance musicale, la refonte de `/clock`, la navbar simplifiée et le nettoyage des
