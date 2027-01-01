@@ -1,7 +1,7 @@
 # REDESIGN PROGRESS — « SIGNAL »
 
 > Document de continuité. À relire en entier avant toute reprise.
-> Dernière mise à jour : 2026-12-28 — **Phases A → F terminées**, expérience livrée et vérifiée en navigateur réel.
+> Dernière mise à jour : 2027-01-01 — **Phases A → F terminées**, expérience livrée et vérifiée en navigateur réel ; mises à jour post-livraison intégrées (portrait détouré, ambiance musicale, refonte horloge, nettoyage).
 
 ## Phase actuelle
 
@@ -23,11 +23,18 @@ complets) et F (polish / perf / a11y / build statique) sont achevées.
     le lissage de la caméra et des overlays → navigation fiable, mobile et clavier.
   - Polices : `@fontsource-variable/unbounded` (display), `@fontsource-variable/space-grotesk`
     (texte), `@fontsource-variable/jetbrains-mono` (télémétrie HUD uniquement).
-  - 3D 100 % procédurale + envmap procédurale (PMREM) ; **aucun asset 3D externe ajouté**.
+  - 3D de l'expérience 100 % procédurale + envmap procédurale (PMREM). Un GLB d'avion
+    tier (`public/air_france_airbus_a318-100.glb`, CC-BY-NC-SA-4.0) est présent dans
+    `public/` mais **non chargé** (licence à valider, voir `ASSET_REQUIREMENTS.md`).
   - SEO / no-JS / `prefers-reduced-motion` / pas de WebGL / saveData → `StaticVoyage`
     rendu au build ; le mode immersif remplace le contenu après vérification des capacités.
+  - Audio optionnel, **off par défaut** et activé par geste explicite (bouton HUD) :
+    musique de fond `public/Deep Space Discovery.mp3` en boucle, filtrée en temps réel
+    selon la progression du scroll (`AmbientAudio`), + couche réactive procédurale
+    (`ReactiveSoundscape` : drone, souffle, impacts métalliques liés pointeur/scroll).
   - Thème unique `cosmos` (thème DaisyUI dédié) + nouvelle feuille `styles/case-study.css`
-    pour les études de cas ; `theme-selector` et `clock` conservés fonctionnels.
+    pour les études de cas ; `theme-selector` et `clock` conservés fonctionnels, horloge
+    `/clock` refondue (nouveau design et `styles/clock.css`), navigation simplifiée.
   - Export statique avec `trailingSlash: true` (compatible GitHub Pages) dans
     `next.config.js` et `next.config.release.js` (utilisé par le workflow CI).
 
@@ -53,6 +60,13 @@ complets) et F (polish / perf / a11y / build statique) sont achevées.
     Lighthouse laisse ses visuels vides (cadres réservés) et fournit ses prompts Stable Diffusion dans `LIGHTHOUSE_PROMPTS.md`.
   - `favicon.ico` / `favicon.svg` / `apple-icon.png` créés ; `og-image.jpg` 1200×630 généré
     par capture réelle du chapitre 01 en qualité haute.
+  - Portrait détouré holographique converti en WebP alpha (`portrait-holo.webp`), intégré
+    au chapitre 02 et au fallback statique (ancien `portrait.jpg` retiré).
+  - Ambiance musicale intégrée (MP3 + chaîne Web Audio + `ReactiveSoundscape`), désactivée
+    par défaut ; horloge `/clock` refondue (`styles/clock.css`) ; navbar simplifiée.
+  - Nettoyage des anciens composants/sections inutilisés et des assets obsolètes
+    (`public/img/portfolio/`, `public/img/af/af1.webp`, `public/img/lighthouse/logo.png`,
+    `public/models/tank/`, icônes racine redondantes, etc.).
   - Tests réels desktop 1440×900 + mobile 390×844, 0 erreur console, 0 débordement horizontal.
   - Audit DOM : `lang="fr"`, title/description/OG, images avec alt, boutons/liens nommés,
     pas d'ID dupliqué, hiérarchie de titres, `inert` sur sections inactives, skip-link.
@@ -68,12 +82,20 @@ complets) et F (polish / perf / a11y / build statique) sont achevées.
 - **Expérience** : `src/experience/**` (`content.ts`, `Experience.tsx`, `ExperienceGate.tsx`,
   `StaticVoyage.tsx`, `SceneCanvas.tsx`, `VoyageEngine` côté `src/three/VoyageEngine.ts`,
   chapitres, `timelineBus.ts`, `useChapterTimeline.ts`, `scroll.ts`, `Hud.tsx`, `BootCurtain.tsx`,
-  `CursorReticle.tsx`, `AmbientAudio.tsx`, `gsap.ts`, `icons.tsx`).
+  `CursorReticle.tsx`, `AmbientAudio.ts`, `ReactiveSoundscape.ts`, `gsap.ts`, `icons.tsx`).
 - **3D** : `src/three/{VoyageEngine,camera,materials,textures,zoneFactories}.ts`,
   `src/three/zones/{types,util,awakening,creator,systems,projects,laboratory,beyond}.ts`.
-- **Styles** : `styles/{globals,experience,chapters,static,case-study}.css`.
+- **Pages** : `app/clock/page.tsx` (horloge refondue), `app/{page,layout,providers}.tsx`,
+  `app/{theme-selector,lighthouse,eveniumnet,texaitex,gedrms,caalphee,airfrancedeclic,ncr,oredis}/page.tsx`.
+- **Styles** : `styles/{globals,experience,chapters,static,case-study,clock}.css`.
 - **Études de cas** : `src/components/CaseStudyLayout.tsx`.
-- **Assets** : `public/{favicon.ico,favicon.svg,apple-icon.png,og-image.jpg}`.
+- **Assets** : `public/{favicon.ico,favicon.svg,apple-icon.png,og-image.jpg}`,
+  `public/images/portrait-holo.webp` (portrait détouré holographique, remplace `portrait.jpg`),
+  `public/Deep Space Discovery.mp3` (musique de fond, 5,8 Mo),
+  `public/air_france_airbus_a318-100.glb` (GLB tiers CC-BY-NC-SA-4.0, présent mais non chargé).
+- **Nettoyage** : suppression des anciens composants (`src/components/{Card,LabCard,ProductCard,…}.tsx`,
+  `src/sections/*`), de `public/models/tank/`, `public/img/portfolio/`, et de divers assets
+  redondants ou obsolètes.
 
 ## Vérifications effectuées (Chromium headless, SwiftShader)
 
@@ -96,11 +118,22 @@ complets) et F (polish / perf / a11y / build statique) sont achevées.
 - Le premier affichage d'une zone directement atteinte par saut de scroll peut montrer
   un court instant sombre pendant la compilation des shaders (surtout SwiftShader) ;
   le préchauffage des zones voisines (`u > 0.88` / `u < 0.12`) limite ce cas en usage réel.
-- La nappe sonore est synthétisée en Web Audio (pas de fichier audio lourd).
-- `public/oracle` et `public/music` restent copiés dans `out/` (poids de déploiement
-  préexistant) mais ne sont pas chargés par la page d'accueil.
+- L'ambiance sonore combine un MP3 (`public/Deep Space Discovery.mp3`, 5,8 Mo, chargé
+  uniquement à l'activation par le visiteur) et une synthèse Web Audio procédurale
+  (`ReactiveSoundscape`) ; le MP3 dépasse la cible de poids ≤ 2 Mo documentée et pourra
+  être transcodé en OGG/Opus. Les MP3 de `public/music/` (55 Mo, contenus Oracle) ne sont
+  pas chargés par l'expérience.
+- `public/oracle`, `public/music` et les autres dossiers préexistants restent copiés dans
+  `out/` (poids de déploiement préexistant) mais ne sont pas chargés par la page d'accueil ;
+  seul le MP3 de fond est chargé à la demande.
+- Le GLB `public/air_france_airbus_a318-100.glb` n'est pas utilisé : sa licence
+  CC-BY-NC-SA-4.0 impose attribution, non-commercialité et partage à l'identique ; ne
+  l'intégrer qu'après validation explicite de la licence.
 - Les tests de performance ont été faits sous SwiftShader (rendu logiciel) ; les seuils
   DPR/particules adaptatifs sont en place pour les GPU réels (à re-vérifier sur matériel).
+- L'ambiance musicale, la refonte de `/clock`, la navbar simplifiée et le nettoyage des
+  assets sont postérieurs à la campagne de tests initiale : revalider `npm run build` et
+  les parcours audio/horloge avant déploiement.
 - **Accès au serveur de dev depuis le réseau local** : Next 16 bloque par défaut les
   ressources `/_next/*` si l'origine diffère de `localhost`, ce qui laissait la page
   bloquée sur le rideau « SIGNAL » (contenu SSR statique inerte derrière). Corrigé par

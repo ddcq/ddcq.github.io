@@ -90,7 +90,7 @@ export default function StaticVoyage() {
 
             <div className="sv-about-grid">
               <figure className="sv-portrait">
-                <img src="/images/portrait.jpg" alt="Portrait de Denis Declercq" width={1254} height={1254} loading="lazy" />
+                <img src="/images/portrait-holo.webp" alt="Portrait de Denis Declercq" width={1199} height={1312} loading="lazy" />
                 <figcaption>
                   <span>Denis Declercq</span>
                   <span>Paris · France</span>

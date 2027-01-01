@@ -352,17 +352,16 @@
   position: relative;
   margin: 0;
   border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
-  background: #0a0f26;
+  background: radial-gradient(circle at 50% 38%, #101a3d, #060916 72%);
   overflow: hidden;
 }
 
 .sv-portrait img {
   display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 18%;
-  filter: contrast(1.08) saturate(0.78);
+  height: auto;
+  object-fit: contain;
+  filter: contrast(1.03) saturate(0.95);
 }
 
 .sv-portrait::before {
@@ -371,9 +370,9 @@
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(160deg, color-mix(in srgb, var(--accent) 32%, transparent), transparent 46%),
-    linear-gradient(0deg, rgba(5, 8, 22, 0.72) 0%, transparent 42%),
+    linear-gradient(160deg, color-mix(in srgb, var(--accent) 18%, transparent), transparent 40%),
     repeating-linear-gradient(0deg, rgba(190, 226, 255, 0.07) 0 1px, transparent 1px 4px);
+  mix-blend-mode: screen;
   pointer-events: none;
 }
 

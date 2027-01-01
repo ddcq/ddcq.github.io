@@ -103,7 +103,7 @@ export default function ChapterCreator({ active }: { active: boolean }) {
               </div>
               <div className="cr-id-grid">
                 <figure className="cr-portrait">
-                  <img src="/images/portrait.jpg" alt="Portrait de Denis Declercq" width={1254} height={1254} loading="lazy" />
+                  <img src="/images/portrait-holo.webp" alt="Portrait de Denis Declercq" width={1199} height={1312} loading="lazy" />
                   <figcaption>Paris · France</figcaption>
                 </figure>
                 <div className="cr-id-main">
